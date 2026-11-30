@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "ffe498191d7651b228744384f6cb8979c81c82a71588a013c57312f399a80aab",
+  "model": "Gemini 4 Neon",
+  "family": "gemini",
+  "definitions": [
+    {
+      "name": "ToeplitzInvolutionCounts.IsLowerTriangularToeplitz",
+      "english": "For any type R equipped with a Zero instance, any natural number n, and any n × n matrix T over R, IsLowerTriangularToeplitz T holds iff T satisfies IsToeplitz T and for all i, j ∈ {0, ..., n - 1} with i < j (strictly above the main diagonal), T_{i,j} = 0. For n = 0 or n = 1 this holds vacuously for every T."
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.IsThetaCirculant",
+      "english": "For any type R equipped with a Mul instance, any natural number n, any θ ∈ R, and any n × n matrix T over R, IsThetaCirculant θ T holds iff T satisfies IsToeplitz T and for all i, j, k, l ∈ {0, ..., n - 1} satisfying i + n + l = k + j in ℕ (equivalently (k - l) - (i - j) = n in ℤ, which forces i < j and k > l), T_{i,j} = θ * T_{k,l} (each strictly superdiagonal entry equals θ left-multiplied by the corresponding strictly subdiagonal entry n diagonals below it). For n = 0 or n = 1, the second conjunct is vacuous so IsThetaCirculant θ T holds for every T and θ."
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.IsToeplitz",
+      "english": "For any type R (no algebraic structure assumed), any natural number n, and any n × n matrix T over R, IsToeplitz T holds iff for all i, j, k, l ∈ {0, ..., n - 1} with i + l = k + j in ℕ (equivalently i - j = k - l in ℤ), T_{i,j} = T_{k,l}, i.e., T is constant along every diagonal. For n = 0 or n = 1 this holds trivially for every T."
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.IsUpperTriangularToeplitz",
+      "english": "For any type R equipped with a Zero instance, any natural number n, and any n × n matrix T over R, IsUpperTriangularToeplitz T holds iff T satisfies IsToeplitz T and for all i, j ∈ {0, ..., n - 1} with j < i (strictly below the main diagonal), T_{i,j} = 0. For n = 0 or n = 1 this holds vacuously for every T."
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.idempotentCount",
+      "english": "For any finite field F (with Field and Fintype instances) and any natural number n, idempotentCount F n is the natural number equal to the cardinality of the set of all n × n matrices T over F satisfying IsToeplitz T and T^2 = T. At the boundary n = 0 this equals 1 (the unique empty matrix); at n = 1 it equals 2 (0 and 1)."
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.involutionCount",
+      "english": "For any finite field F (with Field and Fintype instances) and any natural number n, involutionCount F n is the natural number equal to the cardinality of the set of all n × n matrices T over F satisfying IsToeplitz T and T^2 = 1 (the n × n identity matrix). At the boundary n = 0 this equals 1 (the unique empty matrix); at n = 1 it equals 2 if char(F) ≠ 2 and 1 if char(F) = 2."
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.numMonicIrreducibleFactors",
+      "english": "For any field F and any polynomial f ∈ F[X], numMonicIrreducibleFactors f is the natural number equal to the cardinality of the deduplicated Finset of UniqueFactorizationMonoid.normalizedFactors f. For nonzero f ∈ F[X], this is the number of distinct monic irreducible factors of f in F[X], ignoring multiplicities. Junk/boundary values: when f = 0 or f is a nonzero constant (unit), normalizedFactors f is empty, so numMonicIrreducibleFactors f = 0."
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.shiftMatrix",
+      "english": "For any type R with Zero and One instances, any natural number n, and any θ ∈ R, shiftMatrix n θ is the n × n matrix over R whose (i, j) entry (0-indexed, i, j ∈ {0, ..., n - 1}) is 1 if i = j + 1, else θ if i = 0 and j + 1 = n, else 0. Boundary cases: for n = 0 it is the unique empty 0 × 0 matrix; for n = 1, the first branch 0 = 0 + 1 is false and the second branch 0 = 0 ∧ 0 + 1 = 1 is true, so shiftMatrix 1 θ is the 1 × 1 matrix [θ]; for n ≥ 2 it has 1 on the first subdiagonal, θ in the top-right corner (0, n - 1), and 0 elsewhere."
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.toeplitzMatrix",
+      "english": "For any type R, any natural number n, and any function c : ℤ → R, toeplitzMatrix n c is the n × n matrix over R whose (i, j) entry (i, j ∈ {0, ..., n - 1}) is c((i : ℤ) - (j : ℤ)), using exact integer subtraction (no truncation). Values of c outside {-(n - 1), ..., n - 1} (and all values when n = 0) are unused."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.card_toeplitz_sq_toeplitz",
+      "english": "For every finite field F (of any characteristic) with cardinality q : ℕ (Fintype.card F = q) and every natural number n ≥ 2 (excluding n = 0 and n = 1), the number of n × n matrices T over F such that both T and T^2 are Toeplitz, coerced via ↑ into an elided ambient ring, equals ↑q + (↑q + 1) * (↑q ^ n - ↑q). Note: the target ring of the coercion ↑ is elided by Lean's pretty-printer; in ℤ (or any characteristic-0 ring), since q ≥ 2 and n ≥ 2 ensure q^n ≥ q with no subtraction truncation, this asserts the exact natural-number identity |{T | IsToeplitz T ∧ IsToeplitz (T^2)}| = q + (q + 1)(q^n - q) (whereas in a positive-characteristic target ring it would only assert a congruence)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.card_upper_lower_circulant",
+      "english": "For every finite field F (of any characteristic) with cardinality q : ℕ (Fintype.card F = q) and every natural number n ≥ 2 (excluding n = 0 and n = 1), three exact natural-number equalities hold: (1) the number of n × n upper-triangular Toeplitz matrices over F is q^n; (2) the number of n × n lower-triangular Toeplitz matrices over F is q^n; and (3) for every nonzero θ ∈ F (θ ≠ 0), the number of n × n θ-circulant Toeplitz matrices over F (IsThetaCirculant θ T) is q^n."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.circulant_and_circulant_iff_scalar",
+      "english": "For every field F (not required to be finite, of any characteristic), every natural number n ≥ 2 (excluding n = 0 and n = 1), every pair of distinct nonzero elements θ, θ' ∈ F (θ ≠ 0, θ' ≠ 0, θ ≠ θ'; note this hypothesis is vacuously false when |F| = 2), and every n × n matrix T over F: T is both θ-circulant and θ'-circulant if and only if there exists c ∈ F such that T is the n × n scalar matrix c · I_n (Matrix.scalar (Fin n) c)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.idempotentCount_eq",
+      "english": "For every finite field F (with Field, Fintype, and DecidableEq instances; of any characteristic, odd or even) and every natural number n ≥ 1 (excluding n = 0), the number of n × n idempotent Toeplitz matrices over F (idempotentCount F n), coerced via ↑ into an elided ambient ring, equals 2 + ∑_{θ ∈ Fˣ} (2^{r(θ)} - 2), where the sum ranges over all units θ ∈ Fˣ (coerced via ↑θ to nonzero elements of F) and r(θ) = numMonicIrreducibleFactors (X^n - C(↑θ)) is the number of distinct monic irreducible factors (without multiplicity) of X^n - θ in F[X]. Note: the target ring of the outer coercion ↑ (and of the numerals/subtraction in 2^{r(θ)} - 2) is elided by Lean's pretty-printer; since n ≥ 1, X^n - θ has degree n ≥ 1 so r(θ) ≥ 1 and 2^{r(θ)} ≥ 2, and over ℤ (or any characteristic-0 ring) this is an exact integer equality."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.idempotentCount_eq_involutionCount_of_odd",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q, i.e., char(F) ≠ 2) and every natural number n ≥ 1 (excluding n = 0), the natural-number count of n × n idempotent Toeplitz matrices over F equals the count of n × n involutory Toeplitz matrices over F: idempotentCount F n = involutionCount F n."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_char",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q, so char(F) is an odd prime) and every prime number ℓ : ℕ (Nat.Prime ℓ) equal to the characteristic of F (ℓ = ringChar F): (1) for every nonzero θ ∈ F (θ ≠ 0), the polynomial X^ℓ - θ ∈ F[X] has exactly 1 distinct monic irreducible factor (numMonicIrreducibleFactors (X^ℓ - C θ) = 1, ignoring multiplicity); and (2) the number of ℓ × ℓ involutory Toeplitz matrices over F is exactly 2 (involutionCount F ℓ = 2, in ℕ). Characteristic 2 is excluded by Odd q."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_five_ne_extrapolation",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q, including both char(F) = 5 and char(F) ≠ 5), the number of 5 × 5 involutory Toeplitz matrices over F, coerced via ↑ into an elided ambient ring, is not equal to 8 * (↑q - 1) + 2. Note: the target ring of ↑ is elided by Lean's pretty-printer; over ℤ (or any characteristic-0 ring), this states involutionCount F 5 ≠ 8(q - 1) + 2 = 8q - 6."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_five_size",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q), three implications hold: (1) if ↑q = 1 ∨ ↑q = -1, then ↑(involutionCount F 5) = 6 * (↑q - 1) + 2; (2) if ↑q = 2 ∨ ↑q = -2, then ↑(involutionCount F 5) = 2 * (↑q - 1) + 2; and (3) if ringChar F = 5, then involutionCount F 5 = 2 (in ℕ). Crucial coercion-elision note: Lean's pretty-printer omits the target type of ↑q in the hypotheses ↑q = 1 ∨ ↑q = -1 and ↑q = 2 ∨ ↑q = -2, as well as the target ring of ↑ in the conclusions of (1) and (2). If the hypothesis target type is ZMod 5, then (1) and (2) cover q ≡ ±1 (mod 5) and q ≡ ±2 (mod 5) respectively (which together with ringChar F = 5 exhaust all odd prime powers q); however, if the hypothesis target type were ℤ (or ℚ, ℝ, or F), those hypotheses would be vacuously false for every finite field of odd order q ≥ 3. In the conclusions of (1) and (2), over ℤ (or any characteristic-0 ring), the equalities assert exact integer identities involutionCount F 5 = 6(q - 1) + 2 and 2(q - 1) + 2."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_four_size",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q, no further restriction on char(F)), the number of 4 × 4 involutory Toeplitz matrices over F, coerced via ↑ into an elided ambient ring, equals 4 * ↑q - 2. Note: the target ring of ↑ is elided by Lean's pretty-printer; over ℤ (or any characteristic-0 ring), since q ≥ 3, this asserts the exact natural-number identity involutionCount F 4 = 4q - 2."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_of_even_of_even",
+      "english": "For every finite field F with even cardinality q : ℕ (Fintype.card F = q and Even q, i.e., char(F) = 2 and q = 2^k with k ≥ 1) and all natural numbers n, t : ℕ with 1 ≤ n and n = 2 * t (i.e., even n ≥ 2, t ≥ 1; excluding n = 0, t = 0), two equalities hold after coercing via ↑ into an elided ambient ring: (1) ↑(involutionCount F n) = 2 * ↑q ^ t - 1 + (↑q - 1) * (↑q ^ t - 1), and (2) ↑(involutionCount F n) = (↑q + 1) * ↑q ^ t - ↑q. Note: the target ring of ↑ is elided by Lean's pretty-printer; over ℤ (or any characteristic-0 ring), since q ≥ 2 and t ≥ 1, all subtractions are nonnegative and both conjuncts assert the exact natural-number identity involutionCount F (2t) = (q + 1) q^t - q."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_of_even_of_odd",
+      "english": "For every finite field F with even cardinality q : ℕ (Fintype.card F = q and Even q, i.e., char(F) = 2) and all natural numbers n, t : ℕ with n = 2 * t + 1 (all odd n ≥ 1, including t = 0, n = 1), the number of n × n involutory Toeplitz matrices over F, coerced via ↑ into an elided ambient ring, equals 2 * ↑q ^ t - 1. Note: the target ring of ↑ is elided by Lean's pretty-printer; over ℤ (or any characteristic-0 ring), since 2 q^t ≥ 2, this asserts the exact natural-number identity involutionCount F (2t + 1) = 2 q^t - 1."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_of_odd",
+      "english": "For every finite field F (with Field, Fintype, and DecidableEq instances) with odd cardinality q : ℕ (Fintype.card F = q and Odd q, i.e., char(F) ≠ 2) and every natural number n ≥ 1 (excluding n = 0), the number of n × n involutory Toeplitz matrices over F, coerced via ↑ into an elided ambient ring, equals 2 + ∑_{θ ∈ Fˣ} (2^{r(θ)} - 2), where the sum ranges over all units θ ∈ Fˣ (coerced via ↑θ to nonzero elements of F) and r(θ) = numMonicIrreducibleFactors (X^n - C(↑θ)) is the number of distinct monic irreducible factors (without multiplicity) of X^n - θ in F[X]. Note: the target ring of the outer coercion ↑ is elided by Lean's pretty-printer; since n ≥ 1 implies r(θ) ≥ 1 and 2^{r(θ)} ≥ 2, over ℤ (or any characteristic-0 ring) this is an exact integer equality."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_prime_dvd",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q), every prime ℓ : ℕ (Nat.Prime ℓ; note ℓ = 2 is permitted) with ℓ ≠ ringChar F, and every natural number k : ℕ satisfying q = ℓ * k + 1 (i.e., ℓ ∣ (q - 1) with quotient k), the number of ℓ × ℓ involutory Toeplitz matrices over F, coerced via ↑ into an elided ambient ring, equals 2 + ↑k * (2 ^ ℓ - 2). Note: the target ring of ↑ is elided by Lean's pretty-printer; over ℤ (or any characteristic-0 ring), since ℓ ≥ 2 ensures 2^ℓ ≥ 4, this asserts the exact natural-number identity involutionCount F ℓ = 2 + k(2^ℓ - 2)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_prime_not_dvd",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q), every prime ℓ : ℕ (Nat.Prime ℓ) with ℓ ≠ ringChar F such that ¬(↑ℓ ∣ ↑q - 1) in an elided ambient ring (which excludes ℓ = 2 when over ℤ, since q is odd), every natural number o : ℕ with o = orderOf ↑q, and every natural number s : ℕ with ℓ = o * s + 1 (which forces o ≥ 1 and s ≥ 1 since ℓ ≥ 2), the number of ℓ × ℓ involutory Toeplitz matrices over F, coerced via ↑ into an elided ambient ring, equals 2 + (↑q - 1) * (2 ^ (1 + s) - 2). Crucial coercion-elision note: Lean's pretty-printer omits the target types of ↑ at three sites: (a) in ¬↑ℓ ∣ ↑q - 1 (presumably ℤ, meaning ℓ ∤ (q - 1)); (b) in o = orderOf ↑q (in ZMod ℓ, o is the multiplicative order of q mod ℓ; if the target monoid were ℤ or F, orderOf ↑q would be 0, forcing ℓ = 1 and making the theorem vacuously true); and (c) in the conclusion equality (over ℤ or any characteristic-0 ring, this asserts the exact natural-number identity involutionCount F ℓ = 2 + (q - 1)(2^{1 + s} - 2))."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_three_of_card_four",
+      "english": "For every finite field F of cardinality 4 (Fintype.card F = 4): (1) the number of 3 × 3 involutory Toeplitz matrices over F equals 7 (involutionCount F 3 = 7, in ℕ); and (2) coerced via ↑ into an elided ambient ring, ↑(involutionCount F 3) ≠ 2 + 1 * (2 ^ 3 - 2) (over ℤ, where the right-hand side equals 8, this states 7 ≠ 8)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_three_of_card_two",
+      "english": "For every finite field F of cardinality 2 (Fintype.card F = 2): (1) the number of 3 × 3 involutory Toeplitz matrices over F equals 3 (involutionCount F 3 = 3, in ℕ); and (2) coerced via ↑ into an elided ambient ring, ↑(involutionCount F 3) ≠ 2 + (2 - 1) * (2 ^ (1 + 1) - 2) (over ℤ, where the right-hand side equals 4, this states 3 ≠ 4)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_three_size",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q), two exact natural-number implications hold: (1) if ringChar F ≠ 3, then involutionCount F 3 = 2 * q; and (2) if ringChar F = 3, then involutionCount F 3 = 2."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_two_of_even",
+      "english": "For every finite field F of cardinality 2 (Fintype.card F = 2) and all natural numbers n, t : ℕ with n = 2 * t and 1 ≤ t (even n ≥ 2; excluding t = 0, n = 0), the number of n × n involutory Toeplitz matrices over F, coerced via ↑ into an elided ambient ring, equals 3 * 2 ^ t - 2. Note: the target ring of ↑ is elided by Lean's pretty-printer; over ℤ (or any characteristic-0 ring), since t ≥ 1 ensures 3 · 2^t ≥ 6, this asserts the exact natural-number identity involutionCount F (2t) = 3 · 2^t - 2."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_two_of_odd",
+      "english": "For every finite field F of cardinality 2 (Fintype.card F = 2) and all natural numbers n, t : ℕ with n = 2 * t + 1 (all odd n ≥ 1, including t = 0, n = 1), the number of n × n involutory Toeplitz matrices over F, coerced via ↑ into an elided ambient ring, equals 2 ^ (t + 1) - 1. Note: the target ring of ↑ is elided by Lean's pretty-printer; over ℤ (or any characteristic-0 ring), since 2^{t+1} ≥ 2, this asserts the exact natural-number identity involutionCount F (2t + 1) = 2^{t+1} - 1."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_two_recurrence",
+      "english": "For every finite field F of cardinality 2 (Fintype.card F = 2), two exact natural-number statements hold: (1) involutionCount F 2 = 4; and (2) for every natural number t ≥ 1 (excluding t = 0), involutionCount F (2 * (t + 1)) = 2 * involutionCount F (2 * t) + 2."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_two_size",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q), the number of 2 × 2 involutory Toeplitz matrices over F, coerced via ↑ into an elided ambient ring, equals ↑q + 1. Note: the target ring of ↑ is elided by Lean's pretty-printer; over ℤ (or any characteristic-0 ring), this asserts the exact natural-number identity involutionCount F 2 = q + 1."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.isThetaCirculant_zero_iff",
+      "english": "For every field F (not required to be finite, of any characteristic), every natural number n (including n = 0 and n = 1), and every n × n matrix T over F: T is 0-circulant (IsThetaCirculant 0 T) if and only if T is lower-triangular Toeplitz (IsLowerTriangularToeplitz T)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.isToeplitz_iff_exists_coeff",
+      "english": "For every nonempty type R (no algebraic structure assumed, only Nonempty R), every natural number n (including n = 0 and n = 1), and every n × n matrix T over R: T satisfies IsToeplitz T if and only if there exists a function c : ℤ → R such that T = toeplitzMatrix n c (i.e., T_{i,j} = c((i : ℤ) - (j : ℤ)) for all i, j ∈ {0, ..., n - 1})."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.isToeplitz_iff_shift",
+      "english": "For every type R (not even required to be nonempty, no algebraic structure assumed), every natural number n (including n = 0 and n = 1, where both sides hold vacuously), and every n × n matrix T over R: T satisfies IsToeplitz T if and only if for all i, j ∈ {0, ..., n - 1} such that i + 1 < n and j + 1 < n, T_{i+1, j+1} = T_{i,j}."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.isToeplitz_sq_iff",
+      "english": "For every field F (not required to be finite, of any characteristic), every natural number n ≥ 2 (excluding n = 0 and n = 1), and every n × n Toeplitz matrix T over F (IsToeplitz T): T^2 is Toeplitz (IsToeplitz (T^2)) if and only if T is upper-triangular Toeplitz, or T is lower-triangular Toeplitz, or there exists a nonzero scalar θ ∈ F (θ ≠ 0) such that T is θ-circulant (IsThetaCirculant θ T)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.lower_and_circulant_iff_scalar",
+      "english": "For every field F (not required to be finite, of any characteristic), every natural number n ≥ 2 (excluding n = 0 and n = 1), every nonzero scalar θ ∈ F (θ ≠ 0), and every n × n matrix T over F: T is both lower-triangular Toeplitz and θ-circulant if and only if there exists c ∈ F such that T is the n × n scalar matrix c · I_n (Matrix.scalar (Fin n) c)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.shiftMatrix_aeval",
+      "english": "For every field F (not required to be finite, of any characteristic), every natural number n ≥ 1 (including n = 1; excluding n = 0), and every θ ∈ F (including θ = 0), let φ = Polynomial.aeval (shiftMatrix n θ) : F[X] →ₐ[F] Matrix (Fin n) (Fin n) F be evaluation at shiftMatrix n θ. Then four properties hold: (1) φ(X^n - C θ) = 0; (2) the ring-homomorphism kernel RingHom.ker φ equals the principal ideal Ideal.span {X^n - C θ} in F[X]; (3) the set-theoretic image Set.range φ equals the set of all n × n θ-circulant Toeplitz matrices over F ({T | IsThetaCirculant θ T}); and (4) for every a ∈ F, φ(C a) = Matrix.scalar (Fin n) a (the scalar matrix a · I_n)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.toeplitz_mul_isToeplitz_iff",
+      "english": "For every commutative ring R (not required to be a field, domain, or finite), every natural number n ≥ 1 (including n = 1, where the right-hand condition is vacuous; excluding n = 0), and all functions α, β : ℤ → R: the matrix product (toeplitzMatrix n α) * (toeplitzMatrix n β) satisfies IsToeplitz if and only if for all integers i, j ∈ ℤ with 1 ≤ i ≤ (n : ℤ) - 1 and 1 ≤ j ≤ (n : ℤ) - 1, α(i) * β(-j) = α(i - n) * β(n - j) (all index arithmetic is exact in ℤ, with no truncation)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.transpose_lower_upper",
+      "english": "For every field F (not required to be finite, of any characteristic) and every natural number n ≥ 1 (excluding n = 0), three statements hold: (1) for every n × n matrix T over F, T is lower-triangular Toeplitz if and only if its transpose Tᵀ is upper-triangular Toeplitz; (2) for all n × n lower-triangular Toeplitz matrices A, B over F, (A * B)ᵀ = Aᵀ * Bᵀ (order-preserving on this subalgebra); and (3) for every c ∈ F, the scalar matrix c · I_n equals its own transpose, (Matrix.scalar (Fin n) c)ᵀ = Matrix.scalar (Fin n) c."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.upper_and_circulant_iff_scalar",
+      "english": "For every field F (not required to be finite, of any characteristic), every natural number n ≥ 2 (excluding n = 0 and n = 1), every nonzero scalar θ ∈ F (θ ≠ 0), and every n × n matrix T over F: T is both upper-triangular Toeplitz and θ-circulant if and only if there exists c ∈ F such that T is the n × n scalar matrix c · I_n (Matrix.scalar (Fin n) c)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.upper_and_lower_iff_scalar",
+      "english": "For every field F (not required to be finite, of any characteristic), every natural number n ≥ 2 (excluding n = 0 and n = 1), and every n × n matrix T over F: T is both upper-triangular Toeplitz and lower-triangular Toeplitz if and only if there exists c ∈ F such that T is the n × n scalar matrix c · I_n (Matrix.scalar (Fin n) c)."
+    },
+    {
+      "lean_theorem": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable",
+      "english": "For every finite field F with odd cardinality q : ℕ (Fintype.card F = q and Odd q — note characteristic 2 is explicitly excluded by Odd q), all natural numbers n, a, m : ℕ satisfying 1 ≤ n, n = (ringChar F)^a * m, and ¬(ringChar F ∣ m) (note a = 0 is allowed, and 1 ≤ n implies 1 ≤ m), and every nonzero θ ∈ F (θ ≠ 0): (1) there exists a unique β ∈ F such that β ^ ((ringChar F)^a) = θ; and (2) for every β ∈ F satisfying β ^ ((ringChar F)^a) = θ, four properties hold simultaneously: (a) β ≠ 0; (b) X^n - C θ = (X^m - C β) ^ ((ringChar F)^a) in F[X]; (c) X^m - C β is squarefree in F[X] (Squarefree (X^m - C β)); and (d) X^n - C θ and X^m - C β have the same number of distinct monic irreducible factors in F[X] (numMonicIrreducibleFactors (X^n - C θ) = numMonicIrreducibleFactors (X^m - C β), ignoring multiplicities)."
+    }
+  ]
+}

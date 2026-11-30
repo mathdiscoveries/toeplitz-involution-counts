@@ -1,0 +1,228 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import ToeplitzInvolutionCounts
+
+/-!
+# ToeplitzInvolutionCounts Verification Entrypoint
+
+Every theorem of the frozen specification (published as `Challenge.lean`) is
+proved in the library with the same name and type; its axiom footprint is
+printed below and must be within `{propext, Classical.choice, Quot.sound}`
+(`allow_native_decide: false`). The declarations of `KmsRemark`
+(Proposition 25, the KMS `n = 3` step) are printed last under the same rule.
+
+Attribution: AI research agents built and directed by Tyler B. Hughes.
+-/
+
+#print axioms ToeplitzInvolutionCounts.isToeplitz_iff_exists_coeff
+#print axioms ToeplitzInvolutionCounts.isToeplitz_iff_shift
+#print axioms ToeplitzInvolutionCounts.toeplitz_mul_isToeplitz_iff
+#print axioms ToeplitzInvolutionCounts.isThetaCirculant_zero_iff
+#print axioms ToeplitzInvolutionCounts.isToeplitz_sq_iff
+#print axioms ToeplitzInvolutionCounts.upper_and_lower_iff_scalar
+#print axioms ToeplitzInvolutionCounts.upper_and_circulant_iff_scalar
+#print axioms ToeplitzInvolutionCounts.lower_and_circulant_iff_scalar
+#print axioms ToeplitzInvolutionCounts.circulant_and_circulant_iff_scalar
+#print axioms ToeplitzInvolutionCounts.card_upper_lower_circulant
+#print axioms ToeplitzInvolutionCounts.card_toeplitz_sq_toeplitz
+#print axioms ToeplitzInvolutionCounts.shiftMatrix_aeval
+#print axioms ToeplitzInvolutionCounts.transpose_lower_upper
+#print axioms ToeplitzInvolutionCounts.involutionCount_of_odd
+#print axioms ToeplitzInvolutionCounts.xPow_sub_C_inseparable
+#print axioms ToeplitzInvolutionCounts.involutionCount_of_even_of_even
+#print axioms ToeplitzInvolutionCounts.involutionCount_of_even_of_odd
+#print axioms ToeplitzInvolutionCounts.involutionCount_two_of_even
+#print axioms ToeplitzInvolutionCounts.involutionCount_two_recurrence
+#print axioms ToeplitzInvolutionCounts.involutionCount_two_of_odd
+#print axioms ToeplitzInvolutionCounts.involutionCount_char
+#print axioms ToeplitzInvolutionCounts.involutionCount_prime_dvd
+#print axioms ToeplitzInvolutionCounts.involutionCount_prime_not_dvd
+#print axioms ToeplitzInvolutionCounts.involutionCount_three_of_card_two
+#print axioms ToeplitzInvolutionCounts.involutionCount_three_of_card_four
+#print axioms ToeplitzInvolutionCounts.involutionCount_two_size
+#print axioms ToeplitzInvolutionCounts.involutionCount_three_size
+#print axioms ToeplitzInvolutionCounts.involutionCount_four_size
+#print axioms ToeplitzInvolutionCounts.involutionCount_five_size
+#print axioms ToeplitzInvolutionCounts.involutionCount_five_ne_extrapolation
+#print axioms ToeplitzInvolutionCounts.idempotentCount_eq
+#print axioms ToeplitzInvolutionCounts.idempotentCount_eq_involutionCount_of_odd
+
+/-! Supporting forms: without `Nonempty R` Definition 1's first form fails at
+`R = Empty`, `n = 0`; the `1 ≤ n` variant needs no `Nonempty` hypothesis. -/
+#print axioms ToeplitzInvolutionCounts.not_forall_isToeplitz_iff_exists_coeff
+#print axioms ToeplitzInvolutionCounts.isToeplitz_iff_exists_coeff_of_nonempty
+#print axioms ToeplitzInvolutionCounts.isToeplitz_iff_exists_coeff_of_pos
+
+-- Full-closure supporting lemmas & theorems (131 additional public declarations; 166/166 = 100% coverage)
+#print axioms ToeplitzInvolutionCounts.CountTools.aeval_quadratic
+#print axioms ToeplitzInvolutionCounts.CountTools.aeval_quadratic_eq_zero_iff
+#print axioms ToeplitzInvolutionCounts.CountTools.card_fin_one
+#print axioms ToeplitzInvolutionCounts.CountTools.card_ne_zero_eq
+#print axioms ToeplitzInvolutionCounts.CountTools.eval_quadratic_eq_zero_iff
+#print axioms ToeplitzInvolutionCounts.CountTools.isToeplitz_fin_one
+#print axioms ToeplitzInvolutionCounts.CountTools.isToeplitz_one
+#print axioms ToeplitzInvolutionCounts.CountTools.isToeplitz_smul_add_smul_one
+#print axioms ToeplitzInvolutionCounts.CountTools.sum_units_eq_sum_ne_zero
+#print axioms ToeplitzInvolutionCounts.CountTools.two_eq_zero_of_even
+#print axioms ToeplitzInvolutionCounts.CountTools.two_ne_zero_of_odd
+#print axioms ToeplitzInvolutionCounts.EvenChar.card_invol_scalar
+#print axioms ToeplitzInvolutionCounts.EvenChar.card_invol_scalar_alt
+#print axioms ToeplitzInvolutionCounts.EvenChar.filter_quadratic_eq
+#print axioms ToeplitzInvolutionCounts.EvenChar.involutionCount_char_two
+#print axioms ToeplitzInvolutionCounts.EvenChar.involutionCount_eq_card
+#print axioms ToeplitzInvolutionCounts.EvenChar.involutionCount_one_char_two
+#print axioms ToeplitzInvolutionCounts.EvenPolyAux.card_filter_dvd
+#print axioms ToeplitzInvolutionCounts.EvenPolyAux.card_filter_sub_one
+#print axioms ToeplitzInvolutionCounts.EvenPolyAux.charP_two
+#print axioms ToeplitzInvolutionCounts.EvenPolyAux.comp_involution
+#print axioms ToeplitzInvolutionCounts.EvenPolyAux.exists_sq_eq
+#print axioms ToeplitzInvolutionCounts.EvenPolyAux.polyOfCoeffs_add
+#print axioms ToeplitzInvolutionCounts.EvenPolyAux.polyOfCoeffs_single_zero
+#print axioms ToeplitzInvolutionCounts.EvenPolyAux.polyOfCoeffs_sub
+#print axioms ToeplitzInvolutionCounts.EvenPolyAux.polySolCount_eq
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.card_idempotent_residues
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.comp_eq
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.dvd_idem_of_dvd_sub
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.dvd_sub_modByMonic
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.dvd_sub_of_same
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.exists_idempotent
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.not_dvd_both
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.pow_dvd_or_dvd
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.primary_coprime
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.primary_dvd
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.primary_dvd_or
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.primary_not_isUnit
+#print axioms ToeplitzInvolutionCounts.IdempotentPolyAux.prod_primary
+#print axioms ToeplitzInvolutionCounts.Idempotents.card_idem_scalar
+#print axioms ToeplitzInvolutionCounts.Idempotents.filter_quadratic_eq
+#print axioms ToeplitzInvolutionCounts.Idempotents.idempotentCount_eq_card
+#print axioms ToeplitzInvolutionCounts.Idempotents.idempotentCount_of_two_le
+#print axioms ToeplitzInvolutionCounts.Idempotents.numMonicIrreducibleFactors_X_sub_C
+#print axioms ToeplitzInvolutionCounts.LineClassification.circ_above
+#print axioms ToeplitzInvolutionCounts.LineClassification.circ_below
+#print axioms ToeplitzInvolutionCounts.LineClassification.circ_iff_coeff
+#print axioms ToeplitzInvolutionCounts.LineClassification.eq_scalar_of_offDiag
+#print axioms ToeplitzInvolutionCounts.LineClassification.isCirc_scalar
+#print axioms ToeplitzInvolutionCounts.LineClassification.isLower_scalar
+#print axioms ToeplitzInvolutionCounts.LineClassification.isToeplitz_scalar
+#print axioms ToeplitzInvolutionCounts.LineClassification.isUpper_scalar
+#print axioms ToeplitzInvolutionCounts.LineClassification.lower_iff_coeff
+#print axioms ToeplitzInvolutionCounts.LineClassification.offDiag_of_lt
+#print axioms ToeplitzInvolutionCounts.LineClassification.scalar_apply_of_ne
+#print axioms ToeplitzInvolutionCounts.LineClassification.sq_criterion
+#print axioms ToeplitzInvolutionCounts.LineClassification.upper_iff_coeff
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.aeval_scalar_eq_zero_iff
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.aeval_transpose
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.card_biUnion_core
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.card_circ
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.card_circ_sol
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.card_pieces
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.card_scalar
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.card_upper_eq_card_lower
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.isScalar_of_piece
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.isToeplitz_of_piece
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.isToeplitz_one
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.isToeplitz_sq_iff_piece
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.isToeplitz_sq_of_aeval
+#print axioms ToeplitzInvolutionCounts.MasterCountAux.piece_scalar
+#print axioms ToeplitzInvolutionCounts.PrimeSizeAux.natCast_ne_zero_of_ne_ringChar
+#print axioms ToeplitzInvolutionCounts.PrimeSizeAux.natDegree_factor_eq_orderOf
+#print axioms ToeplitzInvolutionCounts.PrimeSizeAux.numMonicIrreducibleFactors_of_irreducible
+#print axioms ToeplitzInvolutionCounts.PrimeSizeAux.one_add_orderOf_mul
+#print axioms ToeplitzInvolutionCounts.ProductCriterion.eq_toeplitzMatrix_coeffOf
+#print axioms ToeplitzInvolutionCounts.ProductCriterion.isToeplitz_toeplitzMatrix
+#print axioms ToeplitzInvolutionCounts.ProductCriterion.mul_apply_eq_sum
+#print axioms ToeplitzInvolutionCounts.ProductCriterion.shift_add
+#print axioms ToeplitzInvolutionCounts.ProductCriterion.sum_shift
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.aeval_X_pow_sub_C
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.aeval_eq_circMat
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.aeval_eq_zero_iff
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.aeval_modByMonic
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.aeval_polyOfCoeffs
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.circMat_colZero
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.circMat_isThetaCirculant
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.eq_circMat
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.eq_polyOfCoeffs_modByMonic
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.isThetaCirculant_zero_of_lower
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.lower_commute
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.shiftMatrix_mul_apply
+#print axioms ToeplitzInvolutionCounts.ShiftAlgebraAux.shiftMatrix_pow_apply
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.card_pow_eq_one
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.irreducible_X_sq_add_C
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.mem_factors_iff
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.natDegree_dvd_iff_pow_eq_one
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.natDegree_dvd_iff_root_pow
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.neg_one_pow_ne_one
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.numMonicIrreducibleFactors_eq_one_of_forall
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.numMonicIrreducibleFactors_eq_three_of_forall
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.numMonicIrreducibleFactors_mul_of_forall
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.of_eq_one_iff
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.pow_eq_one_of_natDegree_dvd
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.r4_of_card_eq_four_mul_add_one
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.r4_of_card_eq_four_mul_add_three
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.ringChar_eq_iff_dvd_card
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.ringChar_eq_iff_natCast_eq_zero
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.ringChar_ne_two
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.root_pow_of_dvd
+#print axioms ToeplitzInvolutionCounts.SmallSizesAux.squarefree_X_pow_four_sub_C
+#print axioms ToeplitzInvolutionCounts.aeval_shiftMatrix_eq_zero_iff
+#print axioms ToeplitzInvolutionCounts.bijOn_aeval_shiftMatrix
+#print axioms ToeplitzInvolutionCounts.card_pow_eq_mul
+#print axioms ToeplitzInvolutionCounts.card_toeplitz_aeval_quadratic
+#print axioms ToeplitzInvolutionCounts.coeff_polyOfCoeffs
+#print axioms ToeplitzInvolutionCounts.coeff_polyOfCoeffs_fin
+#print axioms ToeplitzInvolutionCounts.degree_polyOfCoeffs_lt
+#print axioms ToeplitzInvolutionCounts.exists_polyOfCoeffs_eq
+#print axioms ToeplitzInvolutionCounts.exists_pow_eq_iff_pow_eq_one
+#print axioms ToeplitzInvolutionCounts.mem_normalizedFactors_iff_monic_irreducible_dvd
+#print axioms ToeplitzInvolutionCounts.natDegree_eq_sum_natDegree_normalizedFactors
+#print axioms ToeplitzInvolutionCounts.numMonicIrreducibleFactors_X_pow
+#print axioms ToeplitzInvolutionCounts.polyOfCoeffs_coeff_of_degree_lt
+#print axioms ToeplitzInvolutionCounts.polyOfCoeffs_injective
+#print axioms ToeplitzInvolutionCounts.polyOfCoeffs_zero
+#print axioms ToeplitzInvolutionCounts.polySolCount_idempotent
+#print axioms ToeplitzInvolutionCounts.polySolCount_involution_X_pow_of_two_eq_zero
+#print axioms ToeplitzInvolutionCounts.polySolCount_involution_even_of_two_eq_zero
+#print axioms ToeplitzInvolutionCounts.polySolCount_involution_odd_of_two_eq_zero
+#print axioms ToeplitzInvolutionCounts.root_pow_card_pow_eq_root_iff
+
+-- Proposition 25 (KMS n = 3 step), `KmsRemark.lean`
+#print axioms ToeplitzInvolutionCounts.KmsRemark.isToeplitz_mat3
+#print axioms ToeplitzInvolutionCounts.KmsRemark.eq_mat3
+#print axioms ToeplitzInvolutionCounts.KmsRemark.mat3_sq
+#print axioms ToeplitzInvolutionCounts.KmsRemark.mat3_sq_eq_one_iff
+#print axioms ToeplitzInvolutionCounts.KmsRemark.toeplitz3_sq_eq_one_iff
+#print axioms ToeplitzInvolutionCounts.KmsRemark.scalar_eq_mat3
+#print axioms ToeplitzInvolutionCounts.KmsRemark.sq_eq_one_iff_of_corner
+#print axioms ToeplitzInvolutionCounts.KmsRemark.nonzero_of_nonscalar
+#print axioms ToeplitzInvolutionCounts.KmsRemark.sq_eq_one_iff_of_nonscalar
+#print axioms ToeplitzInvolutionCounts.KmsRemark.natCast_ne_zero_of_lt
+#print axioms ToeplitzInvolutionCounts.KmsRemark.two_ne_zero_of_five_le
+#print axioms ToeplitzInvolutionCounts.KmsRemark.three_ne_zero_of_five_le
+#print axioms ToeplitzInvolutionCounts.KmsRemark.card_kms_triples
+#print axioms ToeplitzInvolutionCounts.KmsRemark.nine_sq_eq_one
+#print axioms ToeplitzInvolutionCounts.KmsRemark.card_nonscalar_involution
+#print axioms ToeplitzInvolutionCounts.KmsRemark.counterexamples_zmod_seven
+#print axioms ToeplitzInvolutionCounts.kms_n3_breakdown
+
+-- Proposition 26 (size-2 involutory MDS Toeplitz matrices, characteristic 2), MdsTwo.lean
+#print axioms ToeplitzInvolutionCounts.MdsTwo.isToeplitz_mat2
+#print axioms ToeplitzInvolutionCounts.MdsTwo.eq_mat2_of
+#print axioms ToeplitzInvolutionCounts.MdsTwo.isToeplitz_two_iff
+#print axioms ToeplitzInvolutionCounts.MdsTwo.mat2_sq
+#print axioms ToeplitzInvolutionCounts.MdsTwo.mat2_sq_eq_one_iff
+#print axioms ToeplitzInvolutionCounts.MdsTwo.toeplitz2_sq_eq_one_iff
+#print axioms ToeplitzInvolutionCounts.MdsTwo.mds2_involution_iff
+#print axioms ToeplitzInvolutionCounts.MdsTwo.mds2_involution_iff_tuncay
+#print axioms ToeplitzInvolutionCounts.MdsTwo.omega_witness
+#print axioms ToeplitzInvolutionCounts.MdsTwo.card_mds2_involution
+#print axioms ToeplitzInvolutionCounts.MdsTwo.charP_two_of_card_even
+#print axioms ToeplitzInvolutionCounts.MdsTwo.exists_omega_of_card_four
+#print axioms ToeplitzInvolutionCounts.MdsTwo.card_mds2_involution_of_card_four
+#print axioms ToeplitzInvolutionCounts.MdsTwo.card_mds2_involution_of_card_eight
+#print axioms ToeplitzInvolutionCounts.mds_two_breakdown

@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ToeplitzInvolutionCountsChallenge.involutionCount_of_odd",
+    "ToeplitzInvolutionCountsChallenge.xPow_sub_C_inseparable",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_of_even_of_even",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_of_even_of_odd",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_two_of_even",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_two_recurrence",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_two_of_odd",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_char",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_prime_dvd",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_prime_not_dvd",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_two_size",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_three_size",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_four_size",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_five_size",
+    "ToeplitzInvolutionCountsChallenge.involutionCount_five_ne_extrapolation",
+    "ToeplitzInvolutionCountsChallenge.idempotentCount_eq",
+    "ToeplitzInvolutionCountsChallenge.idempotentCount_eq_involutionCount_of_odd"
+  ],
+  "definition_names": [
+    "ToeplitzInvolutionCountsChallenge.IsToeplitz",
+    "ToeplitzInvolutionCountsChallenge.involutionCount",
+    "ToeplitzInvolutionCountsChallenge.idempotentCount",
+    "ToeplitzInvolutionCountsChallenge.numMonicIrreducibleFactors"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

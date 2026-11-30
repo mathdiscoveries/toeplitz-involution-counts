@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. AI systems generated and checked this formalization. No human mathematician has yet refereed the proof."
+title: "Exact Enumeration of Involutory Toeplitz Matrices over Finite Fields"
+abstract: "Let phi(n,q) count n x n Toeplitz matrices T over F_q with T^2 = I_n. For odd q and n >= 1, phi(n,q) = 2 + sum_{theta in F_q^*} (2^{r_n(theta)} - 2), where r_n(theta) counts distinct monic irreducible factors of x^n - theta, with a Frobenius reduction when p | n. For even q, phi(n,q) = (q+1)q^{n/2} - q for even n and 2q^{(n-1)/2} - 1 for odd n. At q = 2, the even-size formula settles Conjecture 3.2 of Kucerovsky, Mousavand, and Sarraf (2016), and the odd-size formula recovers their Theorem 3.1(i), phi(2t+1,2) = 2^{t+1} - 1. For odd q and prime l we give closed forms for l = p, l | q-1, and via ord_l(q), evaluate n = 2, 3, 4, 5, and show 8(q-1)+2 fails at n = 5. Idempotent counts iota(n,q) obey the odd-q factor sum for every q. Palomar compares 17 of 17 main results (16 of 16 abstract claims); the Lean 4 library also proves all 7 supporting statements (24 formal statements, 198 theorems, 0 sorry). https://mathdiscoveries.org/results/toeplitz-involution-counts"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v1.0.0"
+date-released: "2026-11-30"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/toeplitz-involution-counts"
+url: "https://mathdiscoveries.org/results/toeplitz-involution-counts"

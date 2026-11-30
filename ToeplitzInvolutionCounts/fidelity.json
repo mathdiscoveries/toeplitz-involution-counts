@@ -1,0 +1,476 @@
+{
+  "schema_version": 2,
+  "target": "ToeplitzInvolutionCounts",
+  "spec": "ToeplitzInvolutionCounts/Spec.lean",
+  "sanity": "ToeplitzInvolutionCounts/Sanity.lean",
+  "report": "../theoretician/report.md",
+  "sources_sha256": "7b2575372f087f1ba8b73a6d7731634f6feafcbea74a402c2ca1ad874b5a3a40",
+  "spec_author": {
+    "model": "claude-opus-5-5",
+    "family": "claude",
+    "role": "lean-spec",
+    "date": "2026-11-26"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor",
+      "blind": true,
+      "model": "gemini-4-neon-xhigh",
+      "family": "gemini",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "notes": "Independent adversarial audit of Spec.lean, Defs.lean, Basic.lean, proof modules, Sanity.lean, Verify.lean, fidelity-packet.json, and backtranslation.json (packet_sha256 ffe498191d7651b228744384f6cb8979c81c82a71588a013c57312f399a80aab) against theoretician/report.md and charter.md. All 32 of 32 Section 1 statements (17 of 17 main conclusions across Theorems 1-2, Corollaries 1-2, and Proposition 1, plus 15 of 15 supporting Definition 1, Lemmas 1-3, and Theorem 2 domain-restriction statements) are proved exact in Lean with 0 comparator mismatches across 43 checked declarations, 32 kernel-bound non-vacuity witnesses, 0 kernel footguns, 0 orphan instances, and only the 3 standard Lean axioms. All coercion-elision notes raised in backtranslation.json were verified directly against Spec.lean and kernel theorem types (all count equations/inequalities elaborate in Int, mod-5 congruences in involutionCount_five_size elaborate in ZMod 5, and orderOf in involutionCount_prime_not_dvd elaborates in ZMod l). The 1 secondary Section 3 literature remark R1 (diagnosing cancelling intermediate errors in Kucerovsky-Mousavand-Sarraf 2016 Theorem 3.1(iii) for n = 3, p >= 7) was scoped out of frozen Spec.lean and is recorded honestly as unformalized (counts_as_lean: false), giving 32 of 33 total claims exact in Lean."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "D1_coeff",
+      "is_main": false,
+      "informal_statement": "A matrix $T \\in M_n(R)$ is *Toeplitz* if there exist elements $c_d \\in R$ for $-(n-1) \\le d \\le n-1$ such that $T_{i,j} = c_{i-j}$ for all $0 \\le i, j \\le n - 1$;",
+      "lean_theorem": "ToeplitzInvolutionCounts.isToeplitz_iff_exists_coeff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.isToeplitz_iff_exists_coeff_nonvacuous",
+      "lean_statement_sha256": "d041b87946eb2d6085f7c96a53feae46ba1e5ac3d3afde9ba8abfde6feb1bf28",
+      "auditor_note": "Verified exact against report.md Definition 1 and backtranslation.json. Every commutative ring R in report.md is nonempty (0 in R), so [Nonempty R] is strictly more general than CommRing R and holds for all n : Nat (including n = 0; without Nonempty R, R = Empty, n = 0 is a genuine counterexample, also proved in ProductCriterion.lean alongside the n >= 1 variant without Nonempty). toeplitzMatrix uses exact Int subtraction (i : Int) - (j : Int) and reads c only on [-(n-1), n-1]."
+    },
+    {
+      "claim_id": "D1_shift",
+      "is_main": false,
+      "informal_statement": "equivalently, $T_{i+1,j+1} = T_{i,j}$ for all $0 \\le i, j \\le n - 2$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.isToeplitz_iff_shift",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.isToeplitz_iff_shift_nonvacuous",
+      "lean_statement_sha256": "1ebef8e6fc47d602c29787cb1d11fba584dda7084c34a2ee1a6dc01568836075",
+      "auditor_note": "Verified exact against report.md Definition 1 and backtranslation.json. Quantifying over i j : Fin n with i + 1 < n and j + 1 < n captures 0 <= i, j <= n - 2 without Nat truncating subtraction and holds vacuously for n = 0, 1."
+    },
+    {
+      "claim_id": "L1",
+      "is_main": false,
+      "informal_statement": "Let $R$ be a commutative ring, let $n \\ge 1$, and let $A = (\\alpha_{i-j})$ and $B = (\\beta_{i-j})$ be $n \\times n$ Toeplitz matrices over $R$. Then $AB$ is Toeplitz if and only if $$\\alpha_i \\beta_{-j} = \\alpha_{i-n} \\beta_{n-j} \\quad \\text{for all } 1 \\le i, j \\le n - 1.$$",
+      "lean_theorem": "ToeplitzInvolutionCounts.toeplitz_mul_isToeplitz_iff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.toeplitz_mul_isToeplitz_iff_nonvacuous",
+      "lean_statement_sha256": "7a22292758d9ae2ed5a00ed27f4daba28e0023d14c5af5c695c1c1e5363778de",
+      "auditor_note": "Verified exact against report.md Lemma 1 and backtranslation.json. Holds over any CommRing R for all n >= 1 (including n = 1, where 1 <= i <= 0 is vacuous); all index arithmetic i - n, n - j, -j is exact in Int."
+    },
+    {
+      "claim_id": "L2_1",
+      "is_main": false,
+      "informal_statement": "A Toeplitz matrix $T \\in M_n(F)$ satisfies \"$T^2$ is Toeplitz\" if and only if $T \\in \\mathcal{U} \\cup \\mathcal{L} \\cup \\bigcup_{\\theta \\in F^\\times} \\mathcal{C}_\\theta$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.isToeplitz_sq_iff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.isToeplitz_sq_iff_nonvacuous",
+      "lean_statement_sha256": "58813ce351c9b5813a57450837e9d3e5911af3a88d824e4267db5c7e9480d3bb",
+      "auditor_note": "Verified exact against report.md Lemma 2(1) and backtranslation.json. Quantifies over any field F (not restricted to finite fields), n >= 2, and any Toeplitz T; the disjunction matches U, L, and C_theta for nonzero theta in F."
+    },
+    {
+      "claim_id": "L2_2_UL",
+      "is_main": false,
+      "informal_statement": "Any two distinct subspaces in $\\{\\mathcal{U}, \\mathcal{L}\\} \\cup \\{\\mathcal{C}_\\theta : \\theta \\in F^\\times\\}$ intersect precisely in the scalar matrices $F \\cdot I_n$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.upper_and_lower_iff_scalar",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.upper_and_lower_iff_scalar_nonvacuous",
+      "lean_statement_sha256": "592a9e6ff976071c6e9b6d0ef30c03100e9c710afcd0a68c48631383b1d8bab9",
+      "auditor_note": "Verified exact for the {U, L} pair of Lemma 2(2) against report.md and backtranslation.json. Matrix.scalar (Fin n) c is exact c * I_n. Together with L2_2_UC, L2_2_LC, and L2_2_CC, all pairs of distinct subspaces are covered."
+    },
+    {
+      "claim_id": "L2_2_UC",
+      "is_main": false,
+      "informal_statement": "Any two distinct subspaces in $\\{\\mathcal{U}, \\mathcal{L}\\} \\cup \\{\\mathcal{C}_\\theta : \\theta \\in F^\\times\\}$ intersect precisely in the scalar matrices $F \\cdot I_n$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.upper_and_circulant_iff_scalar",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.upper_and_circulant_iff_scalar_nonvacuous",
+      "lean_statement_sha256": "8a28f17dd05a185a693365a18e9d16b931081facab80111e3ac68c1dec87af77",
+      "auditor_note": "Verified exact for the {U, C_theta} (theta != 0) pair of Lemma 2(2) against report.md and backtranslation.json."
+    },
+    {
+      "claim_id": "L2_2_LC",
+      "is_main": false,
+      "informal_statement": "Any two distinct subspaces in $\\{\\mathcal{U}, \\mathcal{L}\\} \\cup \\{\\mathcal{C}_\\theta : \\theta \\in F^\\times\\}$ intersect precisely in the scalar matrices $F \\cdot I_n$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.lower_and_circulant_iff_scalar",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.lower_and_circulant_iff_scalar_nonvacuous",
+      "lean_statement_sha256": "2cd7a7cd131fd5e7eed69fccde811e700fe019ff30cb822326f7eb36e96c5e92",
+      "auditor_note": "Verified exact for the {L, C_theta} (theta != 0) pair of Lemma 2(2) against report.md and backtranslation.json."
+    },
+    {
+      "claim_id": "L2_2_CC",
+      "is_main": false,
+      "informal_statement": "Any two distinct subspaces in $\\{\\mathcal{U}, \\mathcal{L}\\} \\cup \\{\\mathcal{C}_\\theta : \\theta \\in F^\\times\\}$ intersect precisely in the scalar matrices $F \\cdot I_n$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.circulant_and_circulant_iff_scalar",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.circulant_and_circulant_iff_scalar_nonvacuous",
+      "lean_statement_sha256": "f81f8ab77a898ee9365c2baf80e2d2c465fabe4e55095422c8781daf807cc096",
+      "auditor_note": "Verified exact for the {C_theta, C_theta'} (theta, theta' != 0, theta != theta') pair of Lemma 2(2) against report.md and backtranslation.json. Vacuity at |F| = 2 is mathematically faithful because F_2^x has only one element; non-vacuity is witnessed over ZMod 3."
+    },
+    {
+      "claim_id": "L2_3a",
+      "is_main": false,
+      "informal_statement": "When $F = \\mathbb{F}_q$, each of the $q + 1$ subspaces has cardinality $q^n$,",
+      "lean_theorem": "ToeplitzInvolutionCounts.card_upper_lower_circulant",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.card_upper_lower_circulant_nonvacuous",
+      "lean_statement_sha256": "7441256e47feee87a73d69a94b35a8c4cd28353361c9af2a1727f490d4d55909",
+      "auditor_note": "Verified exact against report.md Lemma 2(3) first half and backtranslation.json. Exact Nat equalities for U, L, and every C_theta (theta != 0) over any finite field F of order q and n >= 2."
+    },
+    {
+      "claim_id": "L2_3b",
+      "is_main": false,
+      "informal_statement": "and the total number of $n \\times n$ Toeplitz matrices $T$ whose square $T^2$ is Toeplitz is $q + (q + 1)(q^n - q)$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.card_toeplitz_sq_toeplitz",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.card_toeplitz_sq_toeplitz_nonvacuous",
+      "lean_statement_sha256": "b1b0c621b2b02c1b4fab57ddd2329f4a900909f1ddfe6dd875d0a95fbb78ba53",
+      "auditor_note": "Verified exact against report.md Lemma 2(3) second half and backtranslation.json. Coercion-elision note resolved directly from Spec.lean:213-215: the ambient ring of the coercion is explicitly Int (exact integer equality, no truncation)."
+    },
+    {
+      "claim_id": "L3_0",
+      "is_main": false,
+      "informal_statement": "Set $\\mathcal{C}_0 := \\mathcal{L}$",
+      "lean_theorem": "ToeplitzInvolutionCounts.isThetaCirculant_zero_iff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.isThetaCirculant_zero_iff_nonvacuous",
+      "lean_statement_sha256": "852e8e225c418460fe2ecaa3bd2c227cfba39cb72e9b293340bafdb23febf34e",
+      "auditor_note": "Verified exact against report.md Lemma 3 setup and backtranslation.json: extending IsThetaCirculant to theta = 0 coincides identically with IsLowerTriangularToeplitz for all fields F and all n : Nat."
+    },
+    {
+      "claim_id": "L3_1",
+      "is_main": false,
+      "informal_statement": "For every $\\theta \\in F$, the map $\\Phi_\\theta \\colon R_\\theta \\to \\mathcal{C}_\\theta$ sending $\\sum_{d=0}^{n-1} g_d x^d \\bmod (x^n - \\theta)$ to $\\sum_{d=0}^{n-1} g_d Z_\\theta^d$ is an $F$-algebra isomorphism carrying the constant subalgebra $F \\subset R_\\theta$ onto the scalar matrices $F \\cdot I_n$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.shiftMatrix_aeval",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.shiftMatrix_aeval_nonvacuous",
+      "lean_statement_sha256": "0bb5e97d437f67dbfd7ce64c49914c6ca92eab3e8d0a3fcdc1822b71e5cd3ac2",
+      "auditor_note": "Verified exact against report.md Lemma 3(1) and backtranslation.json. Polynomial.aeval (shiftMatrix n theta) is the F-algebra homomorphism F[X] ->_a[F] M_n(F) sending X^d to Z_theta^d; proving ker = Ideal.span {X^n - C theta}, range = {T | IsThetaCirculant theta T} (with C_0 = L via isThetaCirculant_zero_iff), and aeval (C a) = Matrix.scalar (Fin n) a is equivalent by the First Isomorphism Theorem to Phi_theta : F[X]/(X^n - theta) ~= C_theta carrying F onto F * I_n for all n >= 1 and all theta in F."
+    },
+    {
+      "claim_id": "L3_2",
+      "is_main": false,
+      "informal_statement": "Matrix transposition $T \\mapsto T^\\top$ restricts to an $F$-algebra isomorphism $\\mathcal{L} \\xrightarrow{\\sim} \\mathcal{U}$ fixing every scalar matrix.",
+      "lean_theorem": "ToeplitzInvolutionCounts.transpose_lower_upper",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.transpose_lower_upper_nonvacuous",
+      "lean_statement_sha256": "4c94665a93a32532ec9bc6fdedc4e058f30f0c8ddfb0b5149e1c2e0eb83a0bdd",
+      "auditor_note": "Verified exact against report.md Lemma 3(2) and backtranslation.json. Since matrix transposition is an involutive F-linear bijection on M_n(F), proving T in L <-> T^T in U, (A * B)^T = A^T * B^T on L, and (c * I_n)^T = c * I_n (including 1^T = 1) establishes that transposition restricts to an F-algebra isomorphism L ~= U fixing scalars for all n >= 1."
+    },
+    {
+      "claim_id": "T1a",
+      "is_main": true,
+      "informal_statement": "For every prime power $q = p^k$ ($p$ prime, $k \\ge 1$) and every integer $n \\ge 1$: - **(a) Odd $q$:** $$\\phi(n, q) = 2 + \\sum_{\\theta \\in \\mathbb{F}_q^\\times} \\left(2^{r_n(\\theta)} - 2\\right).$$",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_of_odd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_of_odd_nonvacuous",
+      "lean_statement_sha256": "26fc0b503cab9ac1032a6d855d89f1fcd7c3e253feee791278e44ad4b53929a1",
+      "auditor_note": "Verified exact against report.md Theorem 1(a) and backtranslation.json. Finite fields F of odd cardinality q are precisely the fields F_q for all odd prime powers q = p^k; [DecidableEq F] is non-restrictive (classical decidability exists on every type); F^x is F_q^x; boundary n = 1 is included (1 <= n). Coercion-elision note resolved from Spec.lean:251-252: ambient ring is explicitly Int."
+    },
+    {
+      "claim_id": "T1a_insep",
+      "is_main": true,
+      "informal_statement": "Moreover, writing $n = p^a m$ with $a \\ge 0$ and $p \\nmid m$, let $\\beta \\in \\mathbb{F}_q^\\times$ be the unique element satisfying $\\beta^{p^a} = \\theta$. Then $x^n - \\theta = (x^m - \\beta)^{p^a}$, the polynomial $x^m - \\beta$ is squarefree over $\\mathbb{F}_q$, and $r_n(\\theta)$ equals the number of distinct monic irreducible factors of $x^m - \\beta$ in $\\mathbb{F}_q[x]$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable_nonvacuous",
+      "lean_statement_sha256": "88c79b2b9cdb2983365806df2f241a192603013919cc76a258e6dd4e1efa863a",
+      "auditor_note": "Verified exact against report.md Theorem 1(a) inseparability clause and backtranslation.json. Captures odd q, n >= 1, n = p^a * m with a : Nat and p not dividing m, theta != 0, unique beta in F with beta^(p^a) = theta (and beta != 0), factorization (X^m - C beta)^(p^a), Squarefree (X^m - C beta), and equality of distinct monic irreducible factor counts."
+    },
+    {
+      "claim_id": "T1b",
+      "is_main": true,
+      "informal_statement": "**(b) Even $q$ and even $n$:** $$\\phi(n, q) = 2q^{n/2} - 1 + (q - 1)(q^{n/2} - 1) = (q + 1)q^{n/2} - q.$$",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_of_even_of_even",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_of_even_of_even_nonvacuous",
+      "lean_statement_sha256": "ca548b4f2fbc45a800032a387b8a14043bcbf7d294924f46fd7b56649c6c699b",
+      "auditor_note": "Verified exact against report.md Theorem 1(b) and backtranslation.json. Finite fields with Even q are precisely F_{2^k} (k >= 1); 1 <= n and n = 2 * t captures every even integer n >= 1 (i.e. even n >= 2) with exact t = n / 2; both algebraic forms are asserted in Int (confirmed in Spec.lean:276-278)."
+    },
+    {
+      "claim_id": "T1c",
+      "is_main": true,
+      "informal_statement": "**(c) Even $q$ and odd $n$:** $$\\phi(n, q) = 2q^{(n-1)/2} - 1.$$",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_of_even_of_odd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_of_even_of_odd_nonvacuous",
+      "lean_statement_sha256": "d0fdb0edfe1bbb3fa6c519826fe325b90da66667e5f101e486b26342e9dd1a78",
+      "auditor_note": "Verified exact against report.md Theorem 1(c) and backtranslation.json. n = 2 * t + 1 (t : Nat) covers every odd integer n >= 1 including boundary n = 1 (t = 0), with exact t = (n - 1) / 2 and equality in Int (confirmed in Spec.lean:285)."
+    },
+    {
+      "claim_id": "C1_even",
+      "is_main": true,
+      "informal_statement": "For $q = 2$ and every even integer $n \\ge 2$, $$\\phi(n, 2) = 3 \\cdot 2^{n/2} - 2,$$",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_two_of_even",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_two_of_even_nonvacuous",
+      "lean_statement_sha256": "58ac716371830163155effe40baacd246a907bb78bc8f7e924000273c83f2720",
+      "auditor_note": "Verified exact against report.md Corollary 1 (Conjecture 3.2 of Kucerovsky-Mousavand-Sarraf 2016) and backtranslation.json. n = 2 * t with 1 <= t captures all even n >= 2 with exact t = n / 2; equality is in Int (Spec.lean:294)."
+    },
+    {
+      "claim_id": "C1_rec",
+      "is_main": true,
+      "informal_statement": "equivalently $\\phi(n, 2) = 2\\phi(n - 2, 2) + 2$ for all even $n \\ge 4$ with $\\phi(2, 2) = 4$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_two_recurrence",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_two_recurrence_nonvacuous",
+      "lean_statement_sha256": "640507a1f96aeebae5c0f16298790f0eca514be1cbafbf026f1ca2f1a17d617c",
+      "auditor_note": "Verified exact against report.md Corollary 1 recurrence and backtranslation.json. 2 * (t + 1) for 1 <= t covers all even n >= 4 with n - 2 = 2 * t and base case phi(2, 2) = 4 in Nat."
+    },
+    {
+      "claim_id": "C1_odd",
+      "is_main": true,
+      "informal_statement": "For $q = 2$ and every odd integer $n \\ge 1$, $\\phi(n, 2) = 2^{(n+1)/2} - 1$, recovering Theorem 3.1(i) of Kucerovsky, Mousavand, and Sarraf (2016).",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_two_of_odd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_two_of_odd_nonvacuous",
+      "lean_statement_sha256": "7d3c31dfec9202b5bf970b3242d4256522a188af992db7f1c7b7795f9454213f",
+      "auditor_note": "Verified exact against report.md Corollary 1 odd-n clause and backtranslation.json. n = 2 * t + 1 covers all odd n >= 1 with (n + 1) / 2 = t + 1; equality is in Int (Spec.lean:309)."
+    },
+    {
+      "claim_id": "T2a",
+      "is_main": true,
+      "informal_statement": "If $\\ell = p$, then $r_p(\\theta) = 1$ for every $\\theta \\in \\mathbb{F}_q^\\times$, and $\\phi(p, q) = 2$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_char",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_char_nonvacuous",
+      "lean_statement_sha256": "781176a03645eab4871244a62bf6e74d46f9bb48c8b88f2d62a2e2f65a26eb99",
+      "auditor_note": "Verified exact against report.md Theorem 2(a) and backtranslation.json. Under Odd q, Nat.Prime l, and l = ringChar F, asserts both r_l(theta) = 1 for all theta != 0 and involutionCount F l = 2 in Nat."
+    },
+    {
+      "claim_id": "T2b",
+      "is_main": true,
+      "informal_statement": "If $\\ell \\ne p$ and $\\ell \\mid (q - 1)$, then $$\\phi(\\ell, q) = 2 + \\frac{q - 1}{\\ell}\\left(2^\\ell - 2\\right).$$",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_prime_dvd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_prime_dvd_nonvacuous",
+      "lean_statement_sha256": "88f467553e95041fdb687726318c33bf743bbb9f183b7b703bd27d0eff4526f6",
+      "auditor_note": "Verified exact against report.md Theorem 2(b) and backtranslation.json. Writing q = l * k + 1 captures l | (q - 1) and k = (q - 1) / l with zero truncating division; ambient ring of conclusion is explicitly Int (Spec.lean:328)."
+    },
+    {
+      "claim_id": "T2c",
+      "is_main": true,
+      "informal_statement": "If $\\ell \\ne p$ and $\\ell \\nmid (q - 1)$, then $$\\phi(\\ell, q) = 2 + (q - 1)\\left(2^{1 + (\\ell - 1)/o} - 2\\right),$$ where $o = \\operatorname{ord}_\\ell(q)$ is the multiplicative order of $q$ modulo $\\ell$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_prime_not_dvd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_prime_not_dvd_nonvacuous",
+      "lean_statement_sha256": "cadf56fcd0f21096f9b3b1cfd5fcbfecc77f903fa4e85bed3515cd1329f26fa7",
+      "auditor_note": "Verified exact against report.md Theorem 2(c) and backtranslation.json. All three coercion-elision sites noted by backtranslation.json were verified directly in Spec.lean:336-338: (a) hndvd is `not ((l : Int) | (q : Int) - 1)` in Int; (b) ho is `o = orderOf (q : ZMod l)` in ZMod l (a finite field since l is prime, and l != ringChar F guarantees l does not divide q, so (q : ZMod l) is a unit whose order divides l - 1, ensuring s with l = o * s + 1 always exists uniquely); (c) conclusion equality is in Int."
+    },
+    {
+      "claim_id": "T2_dom2",
+      "is_main": false,
+      "informal_statement": "at $(\\ell, q) = (3, 2)$ the formula in (c) evaluates to $2 + 1 \\cdot (2^{1 + 2/2} - 2) = 4$ whereas $\\phi(3, 2) = 3$,",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_three_of_card_two",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_three_of_card_two_nonvacuous",
+      "lean_statement_sha256": "11739db32dfe197b96bbcf55e9bbd165c4b6ecf93b61ba0df99cb5fe075c76f4",
+      "auditor_note": "Verified exact against report.md Theorem 2 domain restriction at (l, q) = (3, 2) and backtranslation.json. Target ring of coercion is explicitly Int (Spec.lean:346)."
+    },
+    {
+      "claim_id": "T2_dom4",
+      "is_main": false,
+      "informal_statement": "and at $(\\ell, q) = (3, 4)$ the formula in (b) evaluates to $2 + \\frac{3}{3}(2^3 - 2) = 8$ whereas $\\phi(3, 4) = 7$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_three_of_card_four",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_three_of_card_four_nonvacuous",
+      "lean_statement_sha256": "33cdc069b397bca332b00e0bec3bb2164b520252dd14536d8a124ce7d32d5ac8",
+      "auditor_note": "Verified exact against report.md Theorem 2 domain restriction at (l, q) = (3, 4) and backtranslation.json. Target ring of coercion is explicitly Int (Spec.lean:354); non-vacuity witnessed via GaloisField 2 2."
+    },
+    {
+      "claim_id": "C2_2",
+      "is_main": true,
+      "informal_statement": "$\\phi(2, q) = q + 1$;",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_two_size",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_two_size_nonvacuous",
+      "lean_statement_sha256": "3b54e84ae6df8cb39caec4ae6f5baf76d7c2e41f9739cae8834a6de6b7093e49",
+      "auditor_note": "Verified exact against report.md Corollary 2(1) and backtranslation.json. Ambient ring of coercion is explicitly Int (Spec.lean:362)."
+    },
+    {
+      "claim_id": "C2_3",
+      "is_main": true,
+      "informal_statement": "$\\phi(3, q) = 2q$ if $p \\ne 3$, and $\\phi(3, q) = 2$ if $p = 3$;",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_three_size",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_three_size_nonvacuous",
+      "lean_statement_sha256": "abee8791037cd59e6ff57d00d83b4e855afc2dd489e576e4c772144bef9d069f",
+      "auditor_note": "Verified exact against report.md Corollary 2(2) and backtranslation.json. Exact Nat equalities for both ringChar F != 3 and ringChar F = 3 under Odd q."
+    },
+    {
+      "claim_id": "C2_4",
+      "is_main": true,
+      "informal_statement": "$\\phi(4, q) = 4q - 2$;",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_four_size",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_four_size_nonvacuous",
+      "lean_statement_sha256": "acecefb0f2e609cc26a8c2d2727efe857465c22c84eb334571d5b3c4fc1e8f66",
+      "auditor_note": "Verified exact against report.md Corollary 2(3) and backtranslation.json. Ambient ring of coercion is explicitly Int (Spec.lean:376)."
+    },
+    {
+      "claim_id": "C2_5",
+      "is_main": true,
+      "informal_statement": "$\\phi(5, q) = 6(q - 1) + 2$ if $q \\equiv \\pm 1 \\pmod 5$, $\\phi(5, q) = 2(q - 1) + 2$ if $q \\equiv \\pm 2 \\pmod 5$, and $\\phi(5, q) = 2$ if $p = 5$.",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_five_size",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_five_size_nonvacuous",
+      "lean_statement_sha256": "46ba768e4f214e435ddd34524dd8d854126adb57bf3f80852288e0d974446de0",
+      "auditor_note": "Verified exact against report.md Corollary 2(4) and backtranslation.json. Crucial coercion-elision note resolved directly in Spec.lean:384-388 and SmallSizes.lean:396-400: the congruence hypotheses explicitly elaborate in ZMod 5 (`(q : ZMod 5) = 1 or -1`, `(q : ZMod 5) = 2 or -2`), and the conclusion equalities explicitly elaborate in Int (and Nat for p = 5)."
+    },
+    {
+      "claim_id": "C2_5ne",
+      "is_main": true,
+      "informal_statement": "while the extrapolated expression $2^{n-2}(q - 1) + 2 = 8(q - 1) + 2$ fails at $n = 5$ for every odd prime power $q$ (e.g., $\\phi(5, 3) = 6 \\ne 18$ and $\\phi(5, 11) = 62 \\ne 82$).",
+      "lean_theorem": "ToeplitzInvolutionCounts.involutionCount_five_ne_extrapolation",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.involutionCount_five_ne_extrapolation_nonvacuous",
+      "lean_statement_sha256": "9b5454452497f0be7a7a4e6e3bda4acb380fdcb6d7c09e7827d0ff24fdf3cc39",
+      "auditor_note": "Verified exact against report.md Corollary 2 n = 5 breakdown clause and backtranslation.json. Ambient ring of coercion is explicitly Int (Spec.lean:395), asserting phi(5, q) != 8(q - 1) + 2 for every odd prime power q."
+    },
+    {
+      "claim_id": "P1",
+      "is_main": true,
+      "informal_statement": "For every prime power $q$ (both odd and even) and every integer $n \\ge 1$, $$\\iota(n, q) = 2 + \\sum_{\\theta \\in \\mathbb{F}_q^\\times} \\left(2^{r_n(\\theta)} - 2\\right).$$",
+      "lean_theorem": "ToeplitzInvolutionCounts.idempotentCount_eq",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.idempotentCount_eq_nonvacuous",
+      "lean_statement_sha256": "c9d8343c817603e8c9ccbab580b6d0d408fa19828b3f6b49f62f0a33bb176cb5",
+      "auditor_note": "Verified exact against report.md Proposition 1 and backtranslation.json. Quantifies over all finite fields F (no parity restriction, covering both odd and even q) and all n >= 1; ambient ring of coercion is explicitly Int (Spec.lean:404-405)."
+    },
+    {
+      "claim_id": "P1_odd",
+      "is_main": true,
+      "informal_statement": "When $q$ is odd, the affine bijection $T \\mapsto (T + I_n)/2$ gives $\\iota(n, q) = \\phi(n, q)$ directly;",
+      "lean_theorem": "ToeplitzInvolutionCounts.idempotentCount_eq_involutionCount_of_odd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ToeplitzInvolutionCounts.idempotentCount_eq_involutionCount_of_odd_nonvacuous",
+      "lean_statement_sha256": "b5fc9ad551e60260abd20712c50f0da05d1f43244ba600dfab5083399ee0676d",
+      "auditor_note": "Verified exact against report.md Proposition 1 odd-q equality and backtranslation.json. Exact Nat equality for all odd finite fields F and all n >= 1, proved directly in Idempotents.lean via the affine bijection E |-> 2E - 1 with inverse T |-> (T + 1) / 2."
+    },
+    {
+      "claim_id": "R1",
+      "is_main": false,
+      "informal_statement": "Both intermediate claims in this sentence fail for every prime $p \\ge 7$ (at $p = 5$ they happen to hold because $(5 - 3)(5 - 1) = 8 = 2(5 - 1)$ and $\\mathbb{F}_5 \\setminus \\{0, 1, -1\\} = \\{\\pm 3^{-1}\\} = \\{2, 3\\}$), though the two errors cancel to preserve the final count $2(p - 1) + 2 = 2p$ for all $p \\ge 5$: 1. Over $\\mathbb{F}_p$ ($p \\ge 5$), the single equation $t_0^2 + 2t_1 t_{-1} = 1$ with $t_0, t_1, t_{-1} \\in \\mathbb{F}_p^\\times$ has $(p - 3)(p - 1)$ solutions (which strictly exceeds $2(p - 1)$ for every $p \\ge 7$): any $t_0 \\in \\mathbb{F}_p \\setminus \\{0, 1, -1\\}$ ($p - 3$ choices) and any $t_1 \\in \\mathbb{F}_p^\\times$ ($p - 1$ choices) uniquely determine $t_{-1} = (1 - t_0^2)/(2t_1) \\in \\mathbb{F}_p^\\times$. 2. For every $p \\ge 7$, determining $t_2 = -t_1^2/(2t_0)$ and $t_{-2} = -t_{-1}^2/(2t_0)$ from such a triple does *not* in general yield an involution.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_barrier": "Secondary expository/literature remark in report.md Section 3 analyzing an intermediate proof step in Kucerovsky, Mousavand, and Sarraf (2016, Theorem 3.1(iii), n = 3, p >= 7). It was excluded from the frozen S3a Spec.lean specification (which covers 100% of Section 1: Definition 1, Lemmas 1-3, Theorems 1-2, Corollaries 1-2, and Proposition 1); amending frozen Spec.lean after S3a/S3b is outside the scope of the blind auditor seat. The remark is verified by the written proof in report.md Section 3 and the Stage-2 exact verifier, while the final count phi(3, q) = 2q for p != 3 is proved exact in Lean (involutionCount_three_size).",
+      "auditor_note": "Recorded transparently as an unformalized secondary claim under G1-G3/G11 so downstream paper and Palomar copy do not claim Lean coverage for the Section 3 literature remark."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.toeplitzMatrix",
+      "justification": "Static-regex false positive: subtraction `((i : Int) - (j : Int))` at Spec.lean:62 is exact subtraction in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.toeplitz_mul_isToeplitz_iff",
+      "justification": "Static-regex false positive: all subtractions `(n : Int) - 1`, `i - (n : Int)`, and `(n : Int) - j` at Spec.lean:144-145 are exact subtractions in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.card_toeplitz_sq_toeplitz",
+      "justification": "Static-regex false positive: subtraction `(q : Int) ^ n - (q : Int)` at Spec.lean:215 is exact subtraction in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.shiftMatrix_aeval",
+      "justification": "Static-regex false positive: `X ^ n - C theta` at Spec.lean:226,228 is subtraction in the polynomial ring F[X], not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_of_odd",
+      "justification": "Static-regex false positive: `X ^ n - C (theta : F)` is in F[X] and `(2 : Int) ^ r - 2` at Spec.lean:252 is exact subtraction in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable",
+      "justification": "Static-regex false positive: `X ^ n - C theta` and `X ^ m - C beta` at Spec.lean:265-268 are subtractions in the polynomial ring F[X], not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_of_even_of_even",
+      "justification": "Static-regex false positive: all subtractions at Spec.lean:277-278 (`2 * (q : Int) ^ t - 1`, `(q : Int) - 1`, `(q : Int) ^ t - 1`, `((q : Int) + 1) * (q : Int) ^ t - (q : Int)`) are exact subtractions in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_of_even_of_odd",
+      "justification": "Static-regex false positive: `2 * (q : Int) ^ t - 1` at Spec.lean:285 is exact subtraction in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_two_of_even",
+      "justification": "Static-regex false positive: `3 * 2 ^ t - 2` at Spec.lean:294 has expected type Int (matching LHS `(involutionCount F n : Int)`), so subtraction is exact in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_two_of_odd",
+      "justification": "Static-regex false positive: `2 ^ (t + 1) - 1` at Spec.lean:309 has expected type Int (matching LHS `(involutionCount F n : Int)`), so subtraction is exact in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_char",
+      "justification": "Static-regex false positive: `X ^ l - C theta` at Spec.lean:319 is subtraction in the polynomial ring F[X], not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_prime_dvd",
+      "justification": "Static-regex false positive: `2 ^ l - 2` at Spec.lean:328 has expected type Int (matching `(k : Int)` and LHS `(involutionCount F l : Int)`), so subtraction is exact in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_prime_not_dvd",
+      "justification": "Static-regex false positive: `(q : Int) - 1` and `2 ^ (1 + s) - 2` at Spec.lean:336,338 are exact subtractions in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_four_size",
+      "justification": "Static-regex false positive: `4 * (q : Int) - 2` at Spec.lean:376 is exact subtraction in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_five_size",
+      "justification": "Static-regex false positive: `(q : Int) - 1` at Spec.lean:385,387 is exact subtraction in Int, and `-1`, `-2` are unary negations in ZMod 5, not Nat subtraction. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.involutionCount_five_ne_extrapolation",
+      "justification": "Static-regex false positive: `(q : Int) - 1` at Spec.lean:395 is exact subtraction in Int, not Nat. Kernel walker reports 0 footguns."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ToeplitzInvolutionCounts.idempotentCount_eq",
+      "justification": "Static-regex false positive: `X ^ n - C (theta : F)` is in F[X] and `(2 : Int) ^ r - 2` at Spec.lean:405 is exact subtraction in Int, not Nat. Kernel walker reports 0 footguns."
+    }
+  ]
+}
