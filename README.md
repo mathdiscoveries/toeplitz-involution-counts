@@ -25,6 +25,15 @@ lake build
 lake env lean ToeplitzInvolutionCounts/Verify.lean
 ```
 
+## Prior Work and Antecedents
+
+- **Dan Kucerovsky, Kaveh Mousavand, and Aydin Sarraf**, *"On some properties of Toeplitz matrices"* (`doi:10.1080/23311835.2016.1154705`) — Primary problem origin (read in full in the corrected online version). This package independently proves Theorem 3.1(i)-(iii) (binary odd sizes and small prime-field cases, extended here to all prime powers q = p^w), settles Conjecture 3.2 (phi(2t, 2) = 3...
+- **Mohammed Elhassani Charkani and Joël Kabore**, *"Primitive idempotents and constacyclic codes over finite chain rings"* (`arXiv:1908.07368`) — Read in full (arXiv:1908.07368, Section 3, Theorem 3.1 and Proposition 3.1). Theorem 3.1 and Proposition 3.1 imply the finite-field count of idempotents via subset sums of primitive orthogonal idempotents. In IdempotentPoly.lean, this package independently...
+- **Muhammad Ahsan Khan and Dan Timotin**, *"Algebras of block Toeplitz matrices with commuting entries"* (`arXiv:1811.04252`) — Read in full (arXiv:1811.04252v2). Section 2 recalls Shalom's classification of maximal scalar Toeplitz algebras over C. Example 2.3(2) identifies the triangular cases. Lemma 3.1(i) recalls the block product criterion. Applying its scalar form to a square...
+- **Tamir Shalom**, *"On algebras of Toeplitz matrices"* (`doi:10.1016/0024-3795(87)90345-4`) — Original classification of maximal scalar Toeplitz algebras Pi_alpha over C (credited secondhand via Khan and Timotin arXiv:1811.04252, read in full; publisher PDF returned HTTP 403 and primary text remains unread).
+- **OEIS Foundation Inc.**, *"OEIS A033484"* (`https://oeis.org/A033484`) — Numerical sequence 3 * 2^t - 2 matching phi(2t, 2); inspected in full, no Toeplitz involution attribution.
+- **OEIS Foundation Inc.**, *"OEIS A000225"* (`https://oeis.org/A000225`) — Mersenne numbers 2^(t+1) - 1 matching phi(2t+1, 2); inspected in full, no Toeplitz involution attribution.
+
 ## Provenance and Review Status
 
 AI systems generated and checked this formalization. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
