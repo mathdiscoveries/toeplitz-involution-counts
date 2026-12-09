@@ -1,0 +1,55 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "31520bd22df466dc847b8c64004d82374bd98cf016d8751d21ac0ec5b3f4f35a",
+      "source_lines": 39,
+      "reader_sha256": "645cc19838191af8688f765bcd5d5401cf50c6c506b0b1b6cd2dd7e58c980578",
+      "reader_lines": 41,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/Verify.lean",
+      "source_sha256": "97edf11b2205e85a4837ba46078e5e6a3a3f90f23fbccd21a32b1877330ba7c0",
+      "source_lines": 231,
+      "reader_sha256": "97edf11b2205e85a4837ba46078e5e6a3a3f90f23fbccd21a32b1877330ba7c0",
+      "reader_lines": 231,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a8ca9f957c3a1ac623a5e68da483c183fdc0a86a6e610f8ba76d1df5c1e5ed36"
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/fidelity-packet.json",
+      "source_sha256": "cc842629fc3c20da6fa9b9c0b36e26e188f82bd8d4e8750f56177b81be119542",
+      "source_lines": 314,
+      "reader_sha256": "1c211c44fd19a634f6649d1561359e32ee072b5417da36c889723849f2357d84",
+      "reader_lines": 313,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/fidelity.json",
+      "source_sha256": "15442ff3c1d0cc9cc5e5fac899ff71483efe4898f791389463ce705dcc44f6d7",
+      "source_lines": 556,
+      "reader_sha256": "0516c24e009d7061d9e5a07e95f39651cc4c8fa45f2e110b50a4fdfd1a90bfcc",
+      "reader_lines": 461,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/receipt.json",
+      "source_sha256": "14b800e5e289ed5d4ee2e5d2d9bbb8e8a81bc0a143ba3cdade7fada846f684dd",
+      "source_lines": 3475,
+      "reader_sha256": "b51328a57ec2f9c826ceedddf5c608bc8630c9afcdeeb0ee943f97d67d0a48e7",
+      "reader_lines": 2874,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "b13a16ebf8fb34fb524eb3c1ddb019d63d3fb5924bb44212388af96dc27f09e9",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

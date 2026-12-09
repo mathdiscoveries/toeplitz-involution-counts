@@ -10,13 +10,16 @@ public import ToeplitzInvolutionCounts
 /-!
 # ToeplitzInvolutionCounts Verification Entrypoint
 
-Every theorem of the frozen specification (published as `Challenge.lean`) is
+Every theorem of the historical frozen specification (an internal audit file of 32 theorems and
+nine definitions, not shipped in this export; the published `Challenge.lean` compares a selection of 17 of
+those theorems and four of the definitions) is
 proved in the library with the same name and type; its axiom footprint is
 printed below and must be within `{propext, Classical.choice, Quot.sound}`
 (`allow_native_decide: false`). The declarations of `KmsRemark`
-(Proposition 25, the KMS `n = 3` step) are printed last under the same rule.
+(Proposition 25, the KMS `n = 3` step) and `MdsTwo` (Proposition 26, size-2
+binary involutory MDS Toeplitz matrices) are printed last under the same rule.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 #print axioms ToeplitzInvolutionCounts.isToeplitz_iff_exists_coeff
@@ -58,7 +61,7 @@ Attribution: AI research agents built and directed by Tyler B. Hughes.
 #print axioms ToeplitzInvolutionCounts.isToeplitz_iff_exists_coeff_of_nonempty
 #print axioms ToeplitzInvolutionCounts.isToeplitz_iff_exists_coeff_of_pos
 
--- Full-closure supporting lemmas & theorems (131 additional public declarations; 166/166 = 100% coverage)
+-- Full-closure supporting lemmas & theorems (131 additional theorems and lemmas; with the 35 queries above, 166 theorem queries in this block)
 #print axioms ToeplitzInvolutionCounts.CountTools.aeval_quadratic
 #print axioms ToeplitzInvolutionCounts.CountTools.aeval_quadratic_eq_zero_iff
 #print axioms ToeplitzInvolutionCounts.CountTools.card_fin_one

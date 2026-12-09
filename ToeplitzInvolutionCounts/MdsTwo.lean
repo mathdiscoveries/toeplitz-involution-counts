@@ -40,7 +40,7 @@ Matrix coordinates: `T 0 0 = t₀`, `T 1 0 = t₁`, `T 0 1 = t₋₁`, matching
 `T i j = t_{i-j}`. The bundled statement is
 `ToeplitzInvolutionCounts.mds_two_breakdown`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 No human mathematician has yet refereed the proof.
 -/
 

@@ -16,7 +16,7 @@ public import Mathlib.FieldTheory.Finite.Basic
 
 `X ^ (p ^ a m) - θ = (X ^ m - β) ^ (p ^ a)` with `X ^ m - β` squarefree.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

@@ -32,8 +32,8 @@ sources:
     id: "doi:10.1080/23311835.2016.1154705"
     type: paper
     location: "https://doi.org/10.1080/23311835.2016.1154705"
-    relationship: independently-proves
-    note: "Primary problem origin (read in full in the corrected online version). This package independently proves Theorem 3.1(i)-(iii) (binary odd sizes and small prime-field cases, extended here to all prime powers q = p^w), settles Conjecture 3.2 (phi(2t, 2) = 3 * 2^t - 2), and also proves Theorem 2.1 (product criterion) inside the underlying library."
+    relationship: background
+    note: "Primary problem origin (read in full in the corrected online version). It poses Conjecture 3.2 (phi(2t, 2) = 3 * 2^t - 2), which this package proves (Corollary 5). The paper proves Theorem 3.1(i)-(iii) (binary odd sizes and small prime-field cases); this package gives an independent Lean proof of those cases, extended to all prime powers q = p^w, and also proves the paper's Theorem 2.1 (product criterion) inside the underlying library."
   - title: "Primitive idempotents and constacyclic codes over finite chain rings"
     authors:
       - "Mohammed Elhassani Charkani"
@@ -88,16 +88,16 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["claude-opus-5-5", "gemini-4-neon-xhigh"]
+      models: []
       framework: "AI systems"
-      tool_setup: "Statement-first Lean 4 formalization with frozen specification, disjoint cross-model blind back-translation and audit, and kernel-Expr comparator verification."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and a local kernel-level specification comparison; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery, dual-blind falsification, and Lean 4 + Mathlib formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level comparison against the frozen specification, recorded in ToeplitzInvolutionCounts/receipt.json. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision."
   spend_usd: "not tracked"
-  notes: "AI systems generated and checked this formalization. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level comparison against the frozen specification, recorded in ToeplitzInvolutionCounts/receipt.json performed local mechanical proof checking. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None across the 17 compared main results (100% of main results and 16 of 16 abstract claims); all 17 Challenge.lean and Solution.lean signatures agree and formalize the corresponding companion-preprint statements."
@@ -105,8 +105,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems"
-  notes: "Checked via ToeplitzInvolutionCounts/Verify.lean (198 of 198 public theorems; zero sorry, zero native_decide, standard axioms only) and independent cross-model blind back-translation and audit. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via ToeplitzInvolutionCounts/Verify.lean (198 of 198 public theorems; zero sorry, zero native_decide, standard axioms only). Palomar's independent Comparator check and automated editorial review take place only after registry submission and have not yet run on this revision. An automated statement-fidelity assessment mapped all 34 internal frozen-specification Lean theorem statements against their informal mathematical statements (including Propositions 25 and 26 in KmsRemark.lean and MdsTwo.lean); the pinned ToeplitzInvolutionCounts/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ToeplitzInvolutionCountsChallenge"

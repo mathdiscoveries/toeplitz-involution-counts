@@ -17,7 +17,7 @@ public import ToeplitzInvolutionCounts.PrimeSize
 `X ^ 4 - θ`: by the Frobenius criterion, a factor `g` with root `α` (`α ^ 4 = θ`) has
 `deg g ∣ d` iff `α ^ (q ^ d - 1) = 1`, a power of `θ` whenever `4 ∣ q ^ d - 1`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

@@ -14,7 +14,7 @@ public import ToeplitzInvolutionCounts.ShiftAlgebra
 Cardinalities of `𝒰`, `ℒ`, `𝒞_θ`, of the Toeplitz matrices with Toeplitz square, and the
 inclusion-exclusion count of Toeplitz solutions of a monic quadratic.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

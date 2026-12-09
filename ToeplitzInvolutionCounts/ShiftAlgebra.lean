@@ -12,7 +12,7 @@ public import ToeplitzInvolutionCounts.PolyCoeffs
 
 `g ↦ g(Z_θ)` identifies `F[X] ⧸ (X ^ n - θ)` with `𝒞_θ`; transposition swaps `ℒ` and `𝒰`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

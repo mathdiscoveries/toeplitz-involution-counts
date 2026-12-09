@@ -15,7 +15,7 @@ Even `q` (characteristic 2): one scalar involution, `N_0 = q ^ ⌊n/2⌋`, and
 `N_θ = q ^ (n/2)` or `1`; the master decomposition gives
 `φ(2t, q) = (q + 1) q ^ t - q` and `φ(2t + 1, q) = 2 q ^ t - 1`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

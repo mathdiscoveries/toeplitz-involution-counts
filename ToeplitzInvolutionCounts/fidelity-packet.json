@@ -4,66 +4,84 @@
       "kind": "def",
       "name": "ToeplitzInvolutionCounts.IsLowerTriangularToeplitz",
       "type": "{R : Type u_1} → [Zero R] → {n : ℕ} → Matrix (Fin n) (Fin n) R → Prop",
-      "value": "fun {R} [Zero R] {n} T => ToeplitzInvolutionCounts.IsToeplitz T ∧ ∀ (i j : Fin n), ↑i < ↑j → T i j = 0"
+      "value": "fun {R : Type u_1} [Zero R] {n : ℕ} (T : Matrix (Fin n) (Fin n) R) =>\n  ToeplitzInvolutionCounts.IsToeplitz T ∧ ∀ (i j : Fin n), ↑i < ↑j → T i j = 0",
+      "value_typed": "fun {R : Type u_1} [Zero R] {n : ℕ} (T : Matrix (Fin n) (Fin n) R) =>\n  ToeplitzInvolutionCounts.IsToeplitz T ∧ ∀ (i j : Fin n), (↑i : ℕ) < (↑j : ℕ) → T i j = 0"
     },
     {
       "kind": "def",
       "name": "ToeplitzInvolutionCounts.IsThetaCirculant",
       "type": "{R : Type u_1} → [Mul R] → {n : ℕ} → R → Matrix (Fin n) (Fin n) R → Prop",
-      "value": "fun {R} [Mul R] {n} θ T =>\n  ToeplitzInvolutionCounts.IsToeplitz T ∧ ∀ (i j k l : Fin n), ↑i + n + ↑l = ↑k + ↑j → T i j = θ * T k l"
+      "value": "fun {R : Type u_1} [Mul R] {n : ℕ} (θ : R) (T : Matrix (Fin n) (Fin n) R) =>\n  ToeplitzInvolutionCounts.IsToeplitz T ∧ ∀ (i j k l : Fin n), ↑i + n + ↑l = ↑k + ↑j → T i j = θ * T k l",
+      "value_typed": "fun {R : Type u_1} [Mul R] {n : ℕ} (θ : R) (T : Matrix (Fin n) (Fin n) R) =>\n  ToeplitzInvolutionCounts.IsToeplitz T ∧\n    ∀ (i j k l : Fin n), (↑i : ℕ) + n + (↑l : ℕ) = (↑k : ℕ) + (↑j : ℕ) → T i j = θ * T k l"
     },
     {
       "kind": "def",
       "name": "ToeplitzInvolutionCounts.IsToeplitz",
       "type": "{R : Type u_1} → {n : ℕ} → Matrix (Fin n) (Fin n) R → Prop",
-      "value": "fun {R} {n} T => ∀ (i j k l : Fin n), ↑i + ↑l = ↑k + ↑j → T i j = T k l"
+      "value": "fun {R : Type u_1} {n : ℕ} (T : Matrix (Fin n) (Fin n) R) => ∀ (i j k l : Fin n), ↑i + ↑l = ↑k + ↑j → T i j = T k l",
+      "value_typed": "fun {R : Type u_1} {n : ℕ} (T : Matrix (Fin n) (Fin n) R) =>\n  ∀ (i j k l : Fin n), (↑i : ℕ) + (↑l : ℕ) = (↑k : ℕ) + (↑j : ℕ) → T i j = T k l"
     },
     {
       "kind": "def",
       "name": "ToeplitzInvolutionCounts.IsUpperTriangularToeplitz",
       "type": "{R : Type u_1} → [Zero R] → {n : ℕ} → Matrix (Fin n) (Fin n) R → Prop",
-      "value": "fun {R} [Zero R] {n} T => ToeplitzInvolutionCounts.IsToeplitz T ∧ ∀ (i j : Fin n), ↑j < ↑i → T i j = 0"
+      "value": "fun {R : Type u_1} [Zero R] {n : ℕ} (T : Matrix (Fin n) (Fin n) R) =>\n  ToeplitzInvolutionCounts.IsToeplitz T ∧ ∀ (i j : Fin n), ↑j < ↑i → T i j = 0",
+      "value_typed": "fun {R : Type u_1} [Zero R] {n : ℕ} (T : Matrix (Fin n) (Fin n) R) =>\n  ToeplitzInvolutionCounts.IsToeplitz T ∧ ∀ (i j : Fin n), (↑j : ℕ) < (↑i : ℕ) → T i j = 0"
     },
     {
       "kind": "def",
       "name": "ToeplitzInvolutionCounts.idempotentCount",
       "type": "(F : Type u_1) → [Field F] → [Fintype F] → ℕ → ℕ",
-      "value": "fun F [Field F] [Fintype F] n => {T | ToeplitzInvolutionCounts.IsToeplitz T ∧ T ^ 2 = T}.card"
+      "value": "fun (F : Type u_1) [Field F] [Fintype F] (n : ℕ) =>\n  {T : Matrix (Fin n) (Fin n) F | ToeplitzInvolutionCounts.IsToeplitz T ∧ T ^ 2 = T}.card"
     },
     {
       "kind": "def",
       "name": "ToeplitzInvolutionCounts.involutionCount",
       "type": "(F : Type u_1) → [Field F] → [Fintype F] → ℕ → ℕ",
-      "value": "fun F [Field F] [Fintype F] n => {T | ToeplitzInvolutionCounts.IsToeplitz T ∧ T ^ 2 = 1}.card"
+      "value": "fun (F : Type u_1) [Field F] [Fintype F] (n : ℕ) =>\n  {T : Matrix (Fin n) (Fin n) F | ToeplitzInvolutionCounts.IsToeplitz T ∧ T ^ 2 = 1}.card"
     },
     {
+      "equations": [
+        {
+          "name": "ToeplitzInvolutionCounts.numMonicIrreducibleFactors.eq_1",
+          "statement": "∀ {F : Type u_1} [inst : Field F] (f : Polynomial F), ToeplitzInvolutionCounts.numMonicIrreducibleFactors f = (UniqueFactorizationMonoid.normalizedFactors f).toFinset.card"
+        }
+      ],
       "kind": "def",
       "name": "ToeplitzInvolutionCounts.numMonicIrreducibleFactors",
       "type": "{F : Type u_1} → [inst : Field F] → Polynomial F → ℕ",
-      "value": "fun {F} [Field F] f => (UniqueFactorizationMonoid.normalizedFactors f).toFinset.card"
+      "value": "fun {F : Type u_1} [Field F] (f : Polynomial F) => (UniqueFactorizationMonoid.normalizedFactors f).toFinset.card"
     },
     {
       "kind": "def",
       "name": "ToeplitzInvolutionCounts.shiftMatrix",
       "type": "{R : Type u_1} → [Zero R] → [One R] → (n : ℕ) → R → Matrix (Fin n) (Fin n) R",
-      "value": "fun {R} [Zero R] [One R] n θ => Matrix.of fun i j => if ↑i = ↑j + 1 then 1 else if ↑i = 0 ∧ ↑j + 1 = n then θ else 0"
+      "value": "fun {R : Type u_1} [Zero R] [One R] (n : ℕ) (θ : R) =>\n  Matrix.of fun (i j : Fin n) => if ↑i = ↑j + 1 then 1 else if ↑i = 0 ∧ ↑j + 1 = n then θ else 0",
+      "value_typed": "fun {R : Type u_1} [Zero R] [One R] (n : ℕ) (θ : R) =>\n  (Matrix.of : (Fin n → Fin n → R) → Matrix (Fin n) (Fin n) R) fun (i j : Fin n) =>\n    if (↑i : ℕ) = (↑j : ℕ) + 1 then 1 else if (↑i : ℕ) = 0 ∧ (↑j : ℕ) + 1 = n then θ else 0"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "kind": "def",
       "name": "ToeplitzInvolutionCounts.toeplitzMatrix",
       "type": "{R : Type u_1} → (n : ℕ) → (ℤ → R) → Matrix (Fin n) (Fin n) R",
-      "value": "fun {R} n c => Matrix.of fun i j => c (↑↑i - ↑↑j)"
+      "value": "fun {R : Type u_1} (n : ℕ) (c : ℤ → R) => Matrix.of fun (i j : Fin n) => c (↑↑i - ↑↑j)",
+      "value_typed": "fun {R : Type u_1} (n : ℕ) (c : ℤ → R) =>\n  (Matrix.of : (Fin n → Fin n → R) → Matrix (Fin n) (Fin n) R) fun (i j : Fin n) =>\n    c ((↑(↑i : ℕ) : ℤ) - (↑(↑j : ℕ) : ℤ))"
     }
   ],
   "footguns": [],
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "schema_version": 1,
-  "spec_module": "ToeplitzInvolutionCounts.Spec",
   "theorems": [
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.card_toeplitz_sq_toeplitz",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → ∀ (n : ℕ), 2 ≤ n → ↑{T : Matrix (Fin n) (Fin n) F | ToeplitzInvolutionCounts.IsToeplitz T ∧ ToeplitzInvolutionCounts.IsToeplitz (T ^ 2)}.card = ↑q + (↑q + 1) * (↑q ^ n - ↑q)",
-      "statement_sha256": "b1b0c621b2b02c1b4fab57ddd2329f4a900909f1ddfe6dd875d0a95fbb78ba53"
+      "statement_sha256": "b1b0c621b2b02c1b4fab57ddd2329f4a900909f1ddfe6dd875d0a95fbb78ba53",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → ∀ (n : ℕ), 2 ≤ n → (↑{T : Matrix (Fin n) (Fin n) F | ToeplitzInvolutionCounts.IsToeplitz T ∧ ToeplitzInvolutionCounts.IsToeplitz (T ^ 2)}.card : ℤ) = (↑q : ℤ) + ((↑q : ℤ) + 1) * ((↑q : ℤ) ^ n - (↑q : ℤ))"
     },
     {
       "name": "ToeplitzInvolutionCounts.card_upper_lower_circulant",
@@ -73,12 +91,17 @@
     {
       "name": "ToeplitzInvolutionCounts.circulant_and_circulant_iff_scalar",
       "statement": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 2 ≤ n → ∀ (θ θ' : F), θ ≠ 0 → θ' ≠ 0 → θ ≠ θ' → ∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsThetaCirculant θ T ∧ ToeplitzInvolutionCounts.IsThetaCirculant θ' T ↔ ∃ (c : F), T = (Matrix.scalar (Fin n)) c",
-      "statement_sha256": "f81f8ab77a898ee9365c2baf80e2d2c465fabe4e55095422c8781daf807cc096"
+      "statement_sha256": "f81f8ab77a898ee9365c2baf80e2d2c465fabe4e55095422c8781daf807cc096",
+      "statement_typed": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 2 ≤ n → ∀ (θ θ' : F), θ ≠ 0 → θ' ≠ 0 → θ ≠ θ' → ∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsThetaCirculant θ T ∧ ToeplitzInvolutionCounts.IsThetaCirculant θ' T ↔ ∃ (c : F), T = (Matrix.scalar (Fin n) : F → Matrix (Fin n) (Fin n) F) c"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.idempotentCount_eq",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), 1 ≤ n → ↑(ToeplitzInvolutionCounts.idempotentCount F n) = 2 + ∑ θ : Fˣ, (2 ^ ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ n - Polynomial.C ↑θ) - 2)",
-      "statement_sha256": "c9d8343c817603e8c9ccbab580b6d0d408fa19828b3f6b49f62f0a33bb176cb5"
+      "statement_sha256": "c9d8343c817603e8c9ccbab580b6d0d408fa19828b3f6b49f62f0a33bb176cb5",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), 1 ≤ n → (↑(ToeplitzInvolutionCounts.idempotentCount F n) : ℤ) = 2 + ∑ θ : Fˣ, (2 ^ ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ n - (Polynomial.C : F → Polynomial F) (↑θ : F)) - 2)"
     },
     {
       "name": "ToeplitzInvolutionCounts.idempotentCount_eq_involutionCount_of_odd",
@@ -88,57 +111,100 @@
     {
       "name": "ToeplitzInvolutionCounts.involutionCount_char",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ = ringChar F → (∀ (θ : F), θ ≠ 0 → ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ ℓ - Polynomial.C θ) = 1) ∧ ToeplitzInvolutionCounts.involutionCount F ℓ = 2",
-      "statement_sha256": "781176a03645eab4871244a62bf6e74d46f9bb48c8b88f2d62a2e2f65a26eb99"
+      "statement_sha256": "781176a03645eab4871244a62bf6e74d46f9bb48c8b88f2d62a2e2f65a26eb99",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ = ringChar F → (∀ (θ : F), θ ≠ 0 → ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ ℓ - (Polynomial.C : F → Polynomial F) θ) = 1) ∧ ToeplitzInvolutionCounts.involutionCount F ℓ = 2"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_five_ne_extrapolation",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ↑(ToeplitzInvolutionCounts.involutionCount F 5) ≠ 8 * (↑q - 1) + 2",
-      "statement_sha256": "9b5454452497f0be7a7a4e6e3bda4acb380fdcb6d7c09e7827d0ff24fdf3cc39"
+      "statement_sha256": "9b5454452497f0be7a7a4e6e3bda4acb380fdcb6d7c09e7827d0ff24fdf3cc39",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → (↑(ToeplitzInvolutionCounts.involutionCount F 5) : ℤ) ≠ 8 * ((↑q : ℤ) - 1) + 2"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod 5",
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_five_size",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → (↑q = 1 ∨ ↑q = -1 → ↑(ToeplitzInvolutionCounts.involutionCount F 5) = 6 * (↑q - 1) + 2) ∧ (↑q = 2 ∨ ↑q = -2 → ↑(ToeplitzInvolutionCounts.involutionCount F 5) = 2 * (↑q - 1) + 2) ∧ (ringChar F = 5 → ToeplitzInvolutionCounts.involutionCount F 5 = 2)",
-      "statement_sha256": "46ba768e4f214e435ddd34524dd8d854126adb57bf3f80852288e0d974446de0"
+      "statement_sha256": "46ba768e4f214e435ddd34524dd8d854126adb57bf3f80852288e0d974446de0",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ((↑q : ZMod 5) = 1 ∨ (↑q : ZMod 5) = -1 → (↑(ToeplitzInvolutionCounts.involutionCount F 5) : ℤ) = 6 * ((↑q : ℤ) - 1) + 2) ∧ ((↑q : ZMod 5) = 2 ∨ (↑q : ZMod 5) = -2 → (↑(ToeplitzInvolutionCounts.involutionCount F 5) : ℤ) = 2 * ((↑q : ℤ) - 1) + 2) ∧ (ringChar F = 5 → ToeplitzInvolutionCounts.involutionCount F 5 = 2)"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_four_size",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ↑(ToeplitzInvolutionCounts.involutionCount F 4) = 4 * ↑q - 2",
-      "statement_sha256": "acecefb0f2e609cc26a8c2d2727efe857465c22c84eb334571d5b3c4fc1e8f66"
+      "statement_sha256": "acecefb0f2e609cc26a8c2d2727efe857465c22c84eb334571d5b3c4fc1e8f66",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → (↑(ToeplitzInvolutionCounts.involutionCount F 4) : ℤ) = 4 * (↑q : ℤ) - 2"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_of_even_of_even",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Even q → ∀ (n t : ℕ), 1 ≤ n → n = 2 * t → ↑(ToeplitzInvolutionCounts.involutionCount F n) = 2 * ↑q ^ t - 1 + (↑q - 1) * (↑q ^ t - 1) ∧ ↑(ToeplitzInvolutionCounts.involutionCount F n) = (↑q + 1) * ↑q ^ t - ↑q",
-      "statement_sha256": "ca548b4f2fbc45a800032a387b8a14043bcbf7d294924f46fd7b56649c6c699b"
+      "statement_sha256": "ca548b4f2fbc45a800032a387b8a14043bcbf7d294924f46fd7b56649c6c699b",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Even q → ∀ (n t : ℕ), 1 ≤ n → n = 2 * t → (↑(ToeplitzInvolutionCounts.involutionCount F n) : ℤ) = 2 * (↑q : ℤ) ^ t - 1 + ((↑q : ℤ) - 1) * ((↑q : ℤ) ^ t - 1) ∧ (↑(ToeplitzInvolutionCounts.involutionCount F n) : ℤ) = ((↑q : ℤ) + 1) * (↑q : ℤ) ^ t - (↑q : ℤ)"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_of_even_of_odd",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Even q → ∀ (n t : ℕ), n = 2 * t + 1 → ↑(ToeplitzInvolutionCounts.involutionCount F n) = 2 * ↑q ^ t - 1",
-      "statement_sha256": "d0fdb0edfe1bbb3fa6c519826fe325b90da66667e5f101e486b26342e9dd1a78"
+      "statement_sha256": "d0fdb0edfe1bbb3fa6c519826fe325b90da66667e5f101e486b26342e9dd1a78",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Even q → ∀ (n t : ℕ), n = 2 * t + 1 → (↑(ToeplitzInvolutionCounts.involutionCount F n) : ℤ) = 2 * (↑q : ℤ) ^ t - 1"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_of_odd",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (n : ℕ), 1 ≤ n → ↑(ToeplitzInvolutionCounts.involutionCount F n) = 2 + ∑ θ : Fˣ, (2 ^ ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ n - Polynomial.C ↑θ) - 2)",
-      "statement_sha256": "26fc0b503cab9ac1032a6d855d89f1fcd7c3e253feee791278e44ad4b53929a1"
+      "statement_sha256": "26fc0b503cab9ac1032a6d855d89f1fcd7c3e253feee791278e44ad4b53929a1",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (n : ℕ), 1 ≤ n → (↑(ToeplitzInvolutionCounts.involutionCount F n) : ℤ) = 2 + ∑ θ : Fˣ, (2 ^ ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ n - (Polynomial.C : F → Polynomial F) (↑θ : F)) - 2)"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_prime_dvd",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ≠ ringChar F → ∀ (k : ℕ), q = ℓ * k + 1 → ↑(ToeplitzInvolutionCounts.involutionCount F ℓ) = 2 + ↑k * (2 ^ ℓ - 2)",
-      "statement_sha256": "88f467553e95041fdb687726318c33bf743bbb9f183b7b703bd27d0eff4526f6"
+      "statement_sha256": "88f467553e95041fdb687726318c33bf743bbb9f183b7b703bd27d0eff4526f6",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ≠ ringChar F → ∀ (k : ℕ), q = ℓ * k + 1 → (↑(ToeplitzInvolutionCounts.involutionCount F ℓ) : ℤ) = 2 + (↑k : ℤ) * (2 ^ ℓ - 2)"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod ℓ",
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_prime_not_dvd",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ≠ ringChar F → ¬↑ℓ ∣ ↑q - 1 → ∀ (o : ℕ), o = orderOf ↑q → ∀ (s : ℕ), ℓ = o * s + 1 → ↑(ToeplitzInvolutionCounts.involutionCount F ℓ) = 2 + (↑q - 1) * (2 ^ (1 + s) - 2)",
-      "statement_sha256": "cadf56fcd0f21096f9b3b1cfd5fcbfecc77f903fa4e85bed3515cd1329f26fa7"
+      "statement_sha256": "cadf56fcd0f21096f9b3b1cfd5fcbfecc77f903fa4e85bed3515cd1329f26fa7",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ≠ ringChar F → ¬(↑ℓ : ℤ) ∣ (↑q : ℤ) - 1 → ∀ (o : ℕ), o = orderOf (↑q : ZMod ℓ) → ∀ (s : ℕ), ℓ = o * s + 1 → (↑(ToeplitzInvolutionCounts.involutionCount F ℓ) : ℤ) = 2 + ((↑q : ℤ) - 1) * (2 ^ (1 + s) - 2)"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_three_of_card_four",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F], Fintype.card F = 4 → ToeplitzInvolutionCounts.involutionCount F 3 = 7 ∧ ↑(ToeplitzInvolutionCounts.involutionCount F 3) ≠ 2 + 1 * (2 ^ 3 - 2)",
-      "statement_sha256": "33cdc069b397bca332b00e0bec3bb2164b520252dd14536d8a124ce7d32d5ac8"
+      "statement_sha256": "33cdc069b397bca332b00e0bec3bb2164b520252dd14536d8a124ce7d32d5ac8",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F], Fintype.card F = 4 → ToeplitzInvolutionCounts.involutionCount F 3 = 7 ∧ (↑(ToeplitzInvolutionCounts.involutionCount F 3) : ℤ) ≠ 2 + 1 * (2 ^ 3 - 2)"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_three_of_card_two",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F], Fintype.card F = 2 → ToeplitzInvolutionCounts.involutionCount F 3 = 3 ∧ ↑(ToeplitzInvolutionCounts.involutionCount F 3) ≠ 2 + (2 - 1) * (2 ^ (1 + 1) - 2)",
-      "statement_sha256": "11739db32dfe197b96bbcf55e9bbd165c4b6ecf93b61ba0df99cb5fe075c76f4"
+      "statement_sha256": "11739db32dfe197b96bbcf55e9bbd165c4b6ecf93b61ba0df99cb5fe075c76f4",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F], Fintype.card F = 2 → ToeplitzInvolutionCounts.involutionCount F 3 = 3 ∧ (↑(ToeplitzInvolutionCounts.involutionCount F 3) : ℤ) ≠ 2 + (2 - 1) * (2 ^ (1 + 1) - 2)"
     },
     {
       "name": "ToeplitzInvolutionCounts.involutionCount_three_size",
@@ -146,14 +212,22 @@
       "statement_sha256": "abee8791037cd59e6ff57d00d83b4e855afc2dd489e576e4c772144bef9d069f"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_two_of_even",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F], Fintype.card F = 2 → ∀ (n t : ℕ), n = 2 * t → 1 ≤ t → ↑(ToeplitzInvolutionCounts.involutionCount F n) = 3 * 2 ^ t - 2",
-      "statement_sha256": "58ac716371830163155effe40baacd246a907bb78bc8f7e924000273c83f2720"
+      "statement_sha256": "58ac716371830163155effe40baacd246a907bb78bc8f7e924000273c83f2720",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F], Fintype.card F = 2 → ∀ (n t : ℕ), n = 2 * t → 1 ≤ t → (↑(ToeplitzInvolutionCounts.involutionCount F n) : ℤ) = 3 * 2 ^ t - 2"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_two_of_odd",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F], Fintype.card F = 2 → ∀ (n t : ℕ), n = 2 * t + 1 → ↑(ToeplitzInvolutionCounts.involutionCount F n) = 2 ^ (t + 1) - 1",
-      "statement_sha256": "7d3c31dfec9202b5bf970b3242d4256522a188af992db7f1c7b7795f9454213f"
+      "statement_sha256": "7d3c31dfec9202b5bf970b3242d4256522a188af992db7f1c7b7795f9454213f",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F], Fintype.card F = 2 → ∀ (n t : ℕ), n = 2 * t + 1 → (↑(ToeplitzInvolutionCounts.involutionCount F n) : ℤ) = 2 ^ (t + 1) - 1"
     },
     {
       "name": "ToeplitzInvolutionCounts.involutionCount_two_recurrence",
@@ -161,9 +235,13 @@
       "statement_sha256": "640507a1f96aeebae5c0f16298790f0eca514be1cbafbf026f1ca2f1a17d617c"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.involutionCount_two_size",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ↑(ToeplitzInvolutionCounts.involutionCount F 2) = ↑q + 1",
-      "statement_sha256": "3b54e84ae6df8cb39caec4ae6f5baf76d7c2e41f9739cae8834a6de6b7093e49"
+      "statement_sha256": "3b54e84ae6df8cb39caec4ae6f5baf76d7c2e41f9739cae8834a6de6b7093e49",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → (↑(ToeplitzInvolutionCounts.involutionCount F 2) : ℤ) = (↑q : ℤ) + 1"
     },
     {
       "name": "ToeplitzInvolutionCounts.isThetaCirculant_zero_iff",
@@ -178,7 +256,8 @@
     {
       "name": "ToeplitzInvolutionCounts.isToeplitz_iff_shift",
       "statement": "∀ {R : Type u_1} {n : ℕ} (T : Matrix (Fin n) (Fin n) R), ToeplitzInvolutionCounts.IsToeplitz T ↔ ∀ (i j : Fin n) (hi : ↑i + 1 < n) (hj : ↑j + 1 < n), T ⟨↑i + 1, hi⟩ ⟨↑j + 1, hj⟩ = T i j",
-      "statement_sha256": "1ebef8e6fc47d602c29787cb1d11fba584dda7084c34a2ee1a6dc01568836075"
+      "statement_sha256": "1ebef8e6fc47d602c29787cb1d11fba584dda7084c34a2ee1a6dc01568836075",
+      "statement_typed": "∀ {R : Type u_1} {n : ℕ} (T : Matrix (Fin n) (Fin n) R), ToeplitzInvolutionCounts.IsToeplitz T ↔ ∀ (i j : Fin n) (hi : (↑i : ℕ) + 1 < n) (hj : (↑j : ℕ) + 1 < n), T ⟨(↑i : ℕ) + 1, hi⟩ ⟨(↑j : ℕ) + 1, hj⟩ = T i j"
     },
     {
       "name": "ToeplitzInvolutionCounts.isToeplitz_sq_iff",
@@ -188,37 +267,47 @@
     {
       "name": "ToeplitzInvolutionCounts.lower_and_circulant_iff_scalar",
       "statement": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 2 ≤ n → ∀ (θ : F), θ ≠ 0 → ∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsLowerTriangularToeplitz T ∧ ToeplitzInvolutionCounts.IsThetaCirculant θ T ↔ ∃ (c : F), T = (Matrix.scalar (Fin n)) c",
-      "statement_sha256": "2cd7a7cd131fd5e7eed69fccde811e700fe019ff30cb822326f7eb36e96c5e92"
+      "statement_sha256": "2cd7a7cd131fd5e7eed69fccde811e700fe019ff30cb822326f7eb36e96c5e92",
+      "statement_typed": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 2 ≤ n → ∀ (θ : F), θ ≠ 0 → ∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsLowerTriangularToeplitz T ∧ ToeplitzInvolutionCounts.IsThetaCirculant θ T ↔ ∃ (c : F), T = (Matrix.scalar (Fin n) : F → Matrix (Fin n) (Fin n) F) c"
     },
     {
       "name": "ToeplitzInvolutionCounts.shiftMatrix_aeval",
       "statement": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 1 ≤ n → ∀ (θ : F), (Polynomial.aeval (ToeplitzInvolutionCounts.shiftMatrix n θ)) (Polynomial.X ^ n - Polynomial.C θ) = 0 ∧ RingHom.ker (Polynomial.aeval (ToeplitzInvolutionCounts.shiftMatrix n θ)) = Ideal.span {Polynomial.X ^ n - Polynomial.C θ} ∧ Set.range ⇑(Polynomial.aeval (ToeplitzInvolutionCounts.shiftMatrix n θ)) = {T : Matrix (Fin n) (Fin n) F | ToeplitzInvolutionCounts.IsThetaCirculant θ T} ∧ ∀ (a : F), (Polynomial.aeval (ToeplitzInvolutionCounts.shiftMatrix n θ)) (Polynomial.C a) = (Matrix.scalar (Fin n)) a",
-      "statement_sha256": "0bb5e97d437f67dbfd7ce64c49914c6ca92eab3e8d0a3fcdc1822b71e5cd3ac2"
+      "statement_sha256": "0bb5e97d437f67dbfd7ce64c49914c6ca92eab3e8d0a3fcdc1822b71e5cd3ac2",
+      "statement_typed": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 1 ≤ n → ∀ (θ : F), (Polynomial.aeval (ToeplitzInvolutionCounts.shiftMatrix n θ) : Polynomial F → Matrix (Fin n) (Fin n) F) (Polynomial.X ^ n - (Polynomial.C : F → Polynomial F) θ) = 0 ∧ RingHom.ker (Polynomial.aeval (ToeplitzInvolutionCounts.shiftMatrix n θ)) = Ideal.span {Polynomial.X ^ n - (Polynomial.C : F → Polynomial F) θ} ∧ Set.range (⇑(Polynomial.aeval (ToeplitzInvolutionCounts.shiftMatrix n θ)) : Polynomial F → Matrix (Fin n) (Fin n) F) = {T : Matrix (Fin n) (Fin n) F | ToeplitzInvolutionCounts.IsThetaCirculant θ T} ∧ ∀ (a : F), (Polynomial.aeval (ToeplitzInvolutionCounts.shiftMatrix n θ) : Polynomial F → Matrix (Fin n) (Fin n) F) ((Polynomial.C : F → Polynomial F) a) = (Matrix.scalar (Fin n) : F → Matrix (Fin n) (Fin n) F) a"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
       "name": "ToeplitzInvolutionCounts.toeplitz_mul_isToeplitz_iff",
       "statement": "∀ {R : Type u_1} [inst : CommRing R] (n : ℕ), 1 ≤ n → ∀ (α β : ℤ → R), ToeplitzInvolutionCounts.IsToeplitz (ToeplitzInvolutionCounts.toeplitzMatrix n α * ToeplitzInvolutionCounts.toeplitzMatrix n β) ↔ ∀ (i j : ℤ), 1 ≤ i → i ≤ ↑n - 1 → 1 ≤ j → j ≤ ↑n - 1 → α i * β (-j) = α (i - ↑n) * β (↑n - j)",
-      "statement_sha256": "7a22292758d9ae2ed5a00ed27f4daba28e0023d14c5af5c695c1c1e5363778de"
+      "statement_sha256": "7a22292758d9ae2ed5a00ed27f4daba28e0023d14c5af5c695c1c1e5363778de",
+      "statement_typed": "∀ {R : Type u_1} [inst : CommRing R] (n : ℕ), 1 ≤ n → ∀ (α β : ℤ → R), ToeplitzInvolutionCounts.IsToeplitz (ToeplitzInvolutionCounts.toeplitzMatrix n α * ToeplitzInvolutionCounts.toeplitzMatrix n β) ↔ ∀ (i j : ℤ), 1 ≤ i → i ≤ (↑n : ℤ) - 1 → 1 ≤ j → j ≤ (↑n : ℤ) - 1 → α i * β (-j) = α (i - (↑n : ℤ)) * β ((↑n : ℤ) - j)"
     },
     {
       "name": "ToeplitzInvolutionCounts.transpose_lower_upper",
       "statement": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 1 ≤ n → (∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsLowerTriangularToeplitz T ↔ ToeplitzInvolutionCounts.IsUpperTriangularToeplitz T.transpose) ∧ (∀ (A B : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsLowerTriangularToeplitz A → ToeplitzInvolutionCounts.IsLowerTriangularToeplitz B → (A * B).transpose = A.transpose * B.transpose) ∧ ∀ (c : F), ((Matrix.scalar (Fin n)) c).transpose = (Matrix.scalar (Fin n)) c",
-      "statement_sha256": "4c94665a93a32532ec9bc6fdedc4e058f30f0c8ddfb0b5149e1c2e0eb83a0bdd"
+      "statement_sha256": "4c94665a93a32532ec9bc6fdedc4e058f30f0c8ddfb0b5149e1c2e0eb83a0bdd",
+      "statement_typed": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 1 ≤ n → (∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsLowerTriangularToeplitz T ↔ ToeplitzInvolutionCounts.IsUpperTriangularToeplitz T.transpose) ∧ (∀ (A B : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsLowerTriangularToeplitz A → ToeplitzInvolutionCounts.IsLowerTriangularToeplitz B → (A * B).transpose = A.transpose * B.transpose) ∧ ∀ (c : F), ((Matrix.scalar (Fin n) : F → Matrix (Fin n) (Fin n) F) c).transpose = (Matrix.scalar (Fin n) : F → Matrix (Fin n) (Fin n) F) c"
     },
     {
       "name": "ToeplitzInvolutionCounts.upper_and_circulant_iff_scalar",
       "statement": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 2 ≤ n → ∀ (θ : F), θ ≠ 0 → ∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsUpperTriangularToeplitz T ∧ ToeplitzInvolutionCounts.IsThetaCirculant θ T ↔ ∃ (c : F), T = (Matrix.scalar (Fin n)) c",
-      "statement_sha256": "8a28f17dd05a185a693365a18e9d16b931081facab80111e3ac68c1dec87af77"
+      "statement_sha256": "8a28f17dd05a185a693365a18e9d16b931081facab80111e3ac68c1dec87af77",
+      "statement_typed": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 2 ≤ n → ∀ (θ : F), θ ≠ 0 → ∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsUpperTriangularToeplitz T ∧ ToeplitzInvolutionCounts.IsThetaCirculant θ T ↔ ∃ (c : F), T = (Matrix.scalar (Fin n) : F → Matrix (Fin n) (Fin n) F) c"
     },
     {
       "name": "ToeplitzInvolutionCounts.upper_and_lower_iff_scalar",
       "statement": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 2 ≤ n → ∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsUpperTriangularToeplitz T ∧ ToeplitzInvolutionCounts.IsLowerTriangularToeplitz T ↔ ∃ (c : F), T = (Matrix.scalar (Fin n)) c",
-      "statement_sha256": "592a9e6ff976071c6e9b6d0ef30c03100e9c710afcd0a68c48631383b1d8bab9"
+      "statement_sha256": "592a9e6ff976071c6e9b6d0ef30c03100e9c710afcd0a68c48631383b1d8bab9",
+      "statement_typed": "∀ {F : Type u_1} [inst : Field F] (n : ℕ), 2 ≤ n → ∀ (T : Matrix (Fin n) (Fin n) F), ToeplitzInvolutionCounts.IsUpperTriangularToeplitz T ∧ ToeplitzInvolutionCounts.IsLowerTriangularToeplitz T ↔ ∃ (c : F), T = (Matrix.scalar (Fin n) : F → Matrix (Fin n) (Fin n) F) c"
     },
     {
       "name": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable",
       "statement": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (n a m : ℕ), 1 ≤ n → n = ringChar F ^ a * m → ¬ringChar F ∣ m → ∀ (θ : F), θ ≠ 0 → (∃! β : F, β ^ ringChar F ^ a = θ) ∧ ∀ (β : F), β ^ ringChar F ^ a = θ → β ≠ 0 ∧ Polynomial.X ^ n - Polynomial.C θ = (Polynomial.X ^ m - Polynomial.C β) ^ ringChar F ^ a ∧ Squarefree (Polynomial.X ^ m - Polynomial.C β) ∧ ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ n - Polynomial.C θ) = ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ m - Polynomial.C β)",
-      "statement_sha256": "88c79b2b9cdb2983365806df2f241a192603013919cc76a258e6dd4e1efa863a"
+      "statement_sha256": "88c79b2b9cdb2983365806df2f241a192603013919cc76a258e6dd4e1efa863a",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F] (q : ℕ), Fintype.card F = q → Odd q → ∀ (n a m : ℕ), 1 ≤ n → n = ringChar F ^ a * m → ¬ringChar F ∣ m → ∀ (θ : F), θ ≠ 0 → (∃! β : F, β ^ ringChar F ^ a = θ) ∧ ∀ (β : F), β ^ ringChar F ^ a = θ → β ≠ 0 ∧ Polynomial.X ^ n - (Polynomial.C : F → Polynomial F) θ = (Polynomial.X ^ m - (Polynomial.C : F → Polynomial F) β) ^ ringChar F ^ a ∧ Squarefree (Polynomial.X ^ m - (Polynomial.C : F → Polynomial F) β) ∧ ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ n - (Polynomial.C : F → Polynomial F) θ) = ToeplitzInvolutionCounts.numMonicIrreducibleFactors (Polynomial.X ^ m - (Polynomial.C : F → Polynomial F) β)"
     }
   ]
 }

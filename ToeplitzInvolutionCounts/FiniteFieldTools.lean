@@ -19,7 +19,7 @@ monic irreducible factors, the degree sum of a squarefree polynomial, the
 Frobenius criterion for the degree of an irreducible polynomial over `𝔽_q`,
 and the count of `d`-th powers in `𝔽_q^×`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

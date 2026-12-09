@@ -21,7 +21,7 @@ residue is fixed by the set of primary parts dividing `g` (every other primary p
 `g - 1`), and every subset arises by the Bezout identity for two coprime products. So the
 idempotent residues are in bijection with the subsets of the factors.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

@@ -17,7 +17,7 @@ The two equivalent forms of "Toeplitz" and the product criterion.
 `isToeplitz_iff_exists_coeff` carries `[Nonempty R]` (without it the
 statement fails at `R = Empty`, `n = 0`: `not_forall_isToeplitz_iff_exists_coeff`).
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

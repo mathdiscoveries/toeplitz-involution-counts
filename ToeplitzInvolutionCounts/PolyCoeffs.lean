@@ -18,7 +18,7 @@ the vectors `c` for which `f ∣ Q ∘ (∑ i, c i X ^ i)`. Over the residue sys
 of degree `< n` polynomials modulo a monic `f` of degree `n`, this is the number
 of solutions of `Q(g) = 0` in `F[X] ⧸ (f)`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

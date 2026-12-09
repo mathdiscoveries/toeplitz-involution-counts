@@ -20,11 +20,13 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 /-!
 # Definitions (verbatim copy of the nine frozen-specification definitions)
 
-The frozen specification (published as `Challenge.lean`) cannot be imported
-by the proof modules (its theorems are `sorry`), so the nine custom
+The historical frozen specification (an internal audit file of 32 theorems and
+nine definitions, not shipped in this export; the published `Challenge.lean` compares a selection of 17 of
+those theorems and four of the definitions)
+cannot be imported by the proof modules (its theorems are `sorry`), so the nine custom
 definitions are copied here character for character; the kernel-`Expr`
 comparator checks that they agree.
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

@@ -25,8 +25,10 @@ public import ToeplitzInvolutionCounts.SmallSizes
 /-!
 # Involutory Toeplitz matrices over `𝔽_q` (`ToeplitzInvolutionCounts`)
 
-Entry point collecting every proof module. The 32 theorems of the frozen
-specification (published as `Challenge.lean`) are proved, with identical
+Entry point collecting every proof module. The 32 theorems of the
+historical frozen specification (an internal audit file of 32 theorems and
+nine definitions, not shipped in this export; the published `Challenge.lean` compares a selection of 17 of
+those theorems and four of the definitions) are proved, with identical
 names and types, in:
 
 * `ProductCriterion` — Definition 1 forms, Lemma 1;
@@ -38,5 +40,5 @@ names and types, in:
 * `PrimeSize` — Theorem 2; `SmallSizes` — Corollary 2;
 * `Idempotents` — Proposition 1.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/

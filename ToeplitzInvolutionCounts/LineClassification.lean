@@ -12,7 +12,7 @@ public import ToeplitzInvolutionCounts.ProductCriterion
 
 Toeplitz matrices with Toeplitz square lie in `𝒰 ∪ ℒ ∪ ⋃ 𝒞_θ`; pairwise intersections are scalar.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

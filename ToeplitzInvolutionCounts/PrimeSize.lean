@@ -15,7 +15,7 @@ public import Mathlib.FieldTheory.KummerPolynomial
 
 `r_ℓ(θ)` for prime `ℓ` via Frobenius orbits / degrees of irreducible factors.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

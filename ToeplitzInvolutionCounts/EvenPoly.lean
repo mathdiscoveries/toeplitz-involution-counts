@@ -17,7 +17,7 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 
 `g = 1 + h` with `h ^ 2 = 0`: the counts `N_0 = q ^ ⌊n/2⌋`, `N_θ = q ^ (n/2)` or `1`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

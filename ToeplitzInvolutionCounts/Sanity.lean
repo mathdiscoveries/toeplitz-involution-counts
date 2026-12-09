@@ -17,17 +17,17 @@ public import Mathlib.Tactic.NormNum.Prime
 # Sanity theorems for the frozen specification
 
 Named theorems only, every proof complete and kernel-checked:
-* one non-vacuity theorem per `Challenge.lean` theorem, whose type is
+* one non-vacuity theorem per specification theorem, whose type is
   `∃ b₁, …, ∃ bₙ, True` over every binder, hypotheses included (the
-  canonical proposition of the ourotrix kernel audit, with `Type`
+  canonical proposition of the pure-kernel audit, with `Type`
   instantiating `Type u_1`);
-* for each of the nine custom definitions, affirmative theorems (ground
+* for each of the ten custom definitions, affirmative theorems (ground
   truth) and negative theorems (planted mutants it rejects).
 
 Witness fields: `ZMod 2` (`q = 2`), `ZMod 3` (`q = 3`, characteristic 3) and
 `GaloisField 2 2` (`q = 4`).
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section
@@ -36,7 +36,7 @@ open Polynomial
 
 namespace ToeplitzInvolutionCounts
 
-/-! ## Non-vacuity of every `Challenge.lean` theorem -/
+/-! ## Non-vacuity of internal frozen-specification theorems -/
 
 theorem isToeplitz_iff_exists_coeff_nonvacuous :
     ∃ R : Type, ∃ _ : Nonempty R, ∃ n : ℕ, ∃ _ : Matrix (Fin n) (Fin n) R, True :=
@@ -417,6 +417,22 @@ theorem numMonicIrreducibleFactors_X_sub_one_zmod_three :
 theorem numMonicIrreducibleFactors_X_sub_one_zmod_three_ne_two :
     numMonicIrreducibleFactors (X - C (1 : ZMod 3)) ≠ 2 := by
   rw [numMonicIrreducibleFactors_X_sub_C]
+  decide
+
+/-- Non-vacuity witness for Proposition 26 (`mds_two_breakdown`): `ZMod 2` is a finite field. -/
+theorem mds_two_breakdown_nonvacuous :
+    ∃ F : Type, ∃ _ : Field F, ∃ _ : Fintype F, True :=
+  ⟨ZMod 2, inferInstance, inferInstance, trivial⟩
+
+/-- Affirmative test for `IsMDS2`: `[[1, 1], [1, 2]]` over `ZMod 3` has all entries and determinant nonzero. -/
+theorem isMDS2_zmod_three_pos : IsMDS2 !![(1 : ZMod 3), 1; 1, 2] := by
+  refine ⟨fun i j => ?_, by decide⟩
+  fin_cases i <;> fin_cases j <;> decide
+
+/-- Mutant test for `IsMDS2`: `[[1, 1], [1, 1]]` over `ZMod 3` has zero determinant. -/
+theorem isMDS2_zmod_three_neg : ¬ IsMDS2 !![(1 : ZMod 3), 1; 1, 1] := by
+  rintro ⟨_, hdet⟩
+  revert hdet
   decide
 
 end ToeplitzInvolutionCounts

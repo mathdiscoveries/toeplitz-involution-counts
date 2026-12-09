@@ -12,7 +12,7 @@ public import ToeplitzInvolutionCounts.Idempotents
 
 `φ(n, q) = 2 + ∑_θ (2 ^ r_n(θ) - 2)` for odd `q`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

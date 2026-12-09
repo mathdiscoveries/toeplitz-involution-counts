@@ -16,7 +16,7 @@ The idempotent count for every finite field (master decomposition with
 `Q = X ^ 2 - X`, `2 ^ r` idempotents in each `F[X] ⧸ (X ^ n - θ)`), and
 `ι = φ` for odd `q` through `E ↦ 2E - 1`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section

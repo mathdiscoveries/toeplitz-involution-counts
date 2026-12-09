@@ -15,7 +15,7 @@ Glue shared by `Idempotents` and `EvenChar`: sums over `𝔽_q^×` as sums over 
 nonzero elements, the quadratic `Q(T) = 0` form of `T ^ 2 = a T + b`, closure of
 Toeplitz matrices under `a • T + b • 1`, the `1 × 1` case, and the parity of `q`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Generated and checked by AI systems.
 -/
 
 @[expose] public section
