@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24689544"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint proving all 17 compared main results in writing (Theorems 1, 3, 4, 8–10; Propositions 2, 16; Corollaries 5–7, 11–15, 17). Main results: 17 of 17 in Lean (100%), abstract claims: 16 of 16 in Lean, plus 7 supporting statements (Lemmas 19, 20, 22, 23 and Propositions 21, 25, 26) also proved in the library (24 of 24 formal manuscript statements; 198 of 198 public theorems verified in Verify.lean). AI systems generated and checked this formalization. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/toeplitz-involution-counts."
+    note: "Companion preprint proving all 17 compared main results in writing (Theorems 1, 3, 4, 8–10; Propositions 2, 16; Corollaries 5–7, 11–15, 17). Main results: 17 of 17 in Lean (100%), abstract claims: 16 of 16 in Lean, plus 7 supporting statements (Lemmas 19, 20, 22, 23 and Propositions 21, 25, 26) also proved in the library (24 of 24 formal manuscript statements; 198 explicitly listed declarations verified in Verify.lean). AI systems generated and checked this formalization. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/toeplitz-involution-counts."
   - title: "On some properties of Toeplitz matrices"
     authors:
       - "Dan Kucerovsky"
@@ -80,7 +80,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Main results: 17 of 17 in Lean (100%) · abstract claims: 16 of 16 in Lean — all 17 main results are compared in this package's Palomar comparison (comparator.json / Challenge.lean). The underlying ToeplitzInvolutionCounts library additionally proves all 7 supporting statements of the companion preprint (Lemmas 19, 20, 22, and 23 and Propositions 21, 25, and 26, including KmsRemark.lean and MdsTwo.lean) for 24 of 24 companion-preprint formal statements and 198 of 198 public theorems verified in Verify.lean (zero sorry, zero native_decide, standard axioms only)."
+  scope: "Main results: 17 of 17 in Lean (100%) · abstract claims: 16 of 16 in Lean — all 17 main results are compared in this package's Palomar comparison (comparator.json / Challenge.lean). The underlying ToeplitzInvolutionCounts library additionally proves all 7 supporting statements of the companion preprint (Lemmas 19, 20, 22, and 23 and Propositions 21, 25, and 26, including KmsRemark.lean and MdsTwo.lean) for 24 of 24 companion-preprint formal statements and 198 explicitly listed declarations verified in Verify.lean (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -90,14 +90,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and a local kernel-level specification comparison; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level comparison against the frozen specification, recorded in ToeplitzInvolutionCounts/receipt.json. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level comparison against the frozen specification, recorded in ToeplitzInvolutionCounts/receipt.json performed local mechanical proof checking. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None across the 17 compared main results (100% of main results and 16 of 16 abstract claims); all 17 Challenge.lean and Solution.lean signatures agree and formalize the corresponding companion-preprint statements."
@@ -106,7 +106,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via ToeplitzInvolutionCounts/Verify.lean (198 of 198 public theorems; zero sorry, zero native_decide, standard axioms only). Palomar's independent Comparator check and automated editorial review take place only after registry submission and have not yet run on this revision. An automated statement-fidelity assessment mapped all 34 internal frozen-specification Lean theorem statements against their informal mathematical statements (including Propositions 25 and 26 in KmsRemark.lean and MdsTwo.lean); the pinned ToeplitzInvolutionCounts/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked via ToeplitzInvolutionCounts/Verify.lean (198 explicitly listed declarations; zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only). Palomar's independent Comparator check and automated editorial review take place only after registry submission and have not yet run on this revision. An automated statement-fidelity assessment mapped all 34 internal frozen-specification Lean theorem statements against their informal mathematical statements (including Propositions 25 and 26 in KmsRemark.lean and MdsTwo.lean); the pinned ToeplitzInvolutionCounts/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ToeplitzInvolutionCountsChallenge"

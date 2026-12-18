@@ -1,14 +1,1284 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
       "path": "README.md",
-      "source_sha256": "31520bd22df466dc847b8c64004d82374bd98cf016d8751d21ac0ec5b3f4f35a",
+      "source_sha256": "77044660fc0eb2f2d4cdeb344a52750723ca5e209acaac86d884d30346771cfc",
       "source_lines": 39,
-      "reader_sha256": "645cc19838191af8688f765bcd5d5401cf50c6c506b0b1b6cd2dd7e58c980578",
+      "reader_sha256": "bae5b473063a14fefef784b3cad78336fc15cd6b58623a9a751a72fad427d929",
       "reader_lines": 41,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "ToeplitzInvolutionCounts.lean",
+      "source_sha256": "ee14b480a93811216344fb05a454da455ecfabad8671d8a43f33d543fd50f077",
+      "source_lines": 22,
+      "reader_sha256": "ee14b480a93811216344fb05a454da455ecfabad8671d8a43f33d543fd50f077",
+      "reader_lines": 22,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "28f3a0b619cb681f6b28ff5d343253a3684f32d0ac975bda491034565a1f07a5",
+      "dossier_code_sha256": "f9e1d1f255c4e74559665f3ba2bb715c2447f8c05088b9791e26fc535e4000bf",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/Basic.lean",
+      "source_sha256": "b54119e49d392490b71512bd3afc8993b4c665401bde1f39ce802757ce06be5f",
+      "source_lines": 44,
+      "reader_sha256": "b54119e49d392490b71512bd3afc8993b4c665401bde1f39ce802757ce06be5f",
+      "reader_lines": 44,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7da1088894f7ade15ce7e3ce89a848e38051bb2ad40ee28ba389d4ab1dcf347b",
+      "dossier_code_sha256": "049cdca5cbcbdc691d505b68d682cfcbaed95cdf4ec9c45ce87b8661cf51db3a",
+      "dossier_doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/CountTools.lean",
+      "source_sha256": "0bf341b276a10c50ec7ceeaa81e291061ddb274415d093369ea14e02948bbb75",
+      "source_lines": 124,
+      "reader_sha256": "0bf341b276a10c50ec7ceeaa81e291061ddb274415d093369ea14e02948bbb75",
+      "reader_lines": 124,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0039dc2cc28852342a2116286e18f4e7dd62035961608b6d7c3b1303be193f73",
+      "dossier_code_sha256": "e503ba96e89c488bd072b7c6da462c4785d7fefc4a6908efe8dd1ac3d8e85014",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/Defs.lean",
+      "source_sha256": "521057081025287a0fd9c9e4b569b8115324d6f2aecea2776458242c26ce5547",
+      "source_lines": 107,
+      "reader_sha256": "521057081025287a0fd9c9e4b569b8115324d6f2aecea2776458242c26ce5547",
+      "reader_lines": 107,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7a9d84d1f9ef82fbd3c78e2f434965e7159dac9aaa5e910fa97db52971750f9d",
+      "dossier_code_sha256": "faa31e97d08aac03d464aa105d0377d0be52dcddcc17c9f4ffa7d03ea5029f0d",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/EvenChar.lean",
+      "source_sha256": "e3ef38bde02c4d52ab7ea3f694397ababc4ec46eeef5d5f74c7eb9bc3d5fdd24",
+      "source_lines": 197,
+      "reader_sha256": "e3ef38bde02c4d52ab7ea3f694397ababc4ec46eeef5d5f74c7eb9bc3d5fdd24",
+      "reader_lines": 197,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e2ceca1a28ac10662f05e5831d0cccdde5c6f15bad901abf80fd3b3337892a51",
+      "dossier_code_sha256": "a0eb19e595b331039d405a676564e8d1c9b1d37568e4714d20aaf71b31273e37",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/EvenPoly.lean",
+      "source_sha256": "e10c9d0fb63f01c655e895ab993cf6ce38c1406ef0272ec300569902188a1c1d",
+      "source_lines": 207,
+      "reader_sha256": "e10c9d0fb63f01c655e895ab993cf6ce38c1406ef0272ec300569902188a1c1d",
+      "reader_lines": 207,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "48444061c67a9577536aa381abd19d3962d4cd4f772c147e80d38c220d08e0a0",
+      "dossier_code_sha256": "28853002d85da2ec887b28583774294c1bbad89071e6c42d9b26a10449632dbb",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/FiniteFieldTools.lean",
+      "source_sha256": "a5db68d523ec09e82392ac02157454a2100ecfeb343fac8e7d81c6b2939fa669",
+      "source_lines": 165,
+      "reader_sha256": "a5db68d523ec09e82392ac02157454a2100ecfeb343fac8e7d81c6b2939fa669",
+      "reader_lines": 165,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f576eb2c43a8b6fd0f47276084f4644c84fc8f1a32e02e9b2450476cd2988292",
+      "dossier_code_sha256": "bee0cc5303764fd670d6a8d570eea97c1838b3113117440e7c34a6351e2cbd00",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/IdempotentPoly.lean",
+      "source_sha256": "c16466557c52ecbc96dd83177cd7a00f8b8357489a1bf2d5cb2cc30cd346728d",
+      "source_lines": 212,
+      "reader_sha256": "c16466557c52ecbc96dd83177cd7a00f8b8357489a1bf2d5cb2cc30cd346728d",
+      "reader_lines": 212,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d87da5a478a9103263317090aa02e2c230bb2c8ae8d0950642098204c0b9e19d",
+      "dossier_code_sha256": "9fa1473a7631ad5d9338e65186e536a7bc8a7212e29a94cbf792c4c000b82db8",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/Idempotents.lean",
+      "source_sha256": "158e211450cd87e5a5af5250764bfb5017b46cc8ab68e504e18c3450d83e3742",
+      "source_lines": 154,
+      "reader_sha256": "158e211450cd87e5a5af5250764bfb5017b46cc8ab68e504e18c3450d83e3742",
+      "reader_lines": 154,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "475ad1b4528b465a1537ac882e69f00832b27165106bb79dd25d38a8f1b97af1",
+      "dossier_code_sha256": "f675576149f4f29a004f1d24e9c17b8198d35333c719236054769df76a17db42",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/Inseparable.lean",
+      "source_sha256": "19eedb1761500ebef1406ddec0a449dab22c04312799b42984b175705ff0df37",
+      "source_lines": 64,
+      "reader_sha256": "19eedb1761500ebef1406ddec0a449dab22c04312799b42984b175705ff0df37",
+      "reader_lines": 64,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2ff61c54facdaa87adc306dea62d7c5d50fa7e8cd203e85bc6b610f796a4eb8a",
+      "dossier_code_sha256": "e499884721b9ae52d4c9e357c43bdad2c81a1b7f61cd92159282a3b1146078fd",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/KmsRemark.lean",
+      "source_sha256": "7b95a8653f6a2ee4219ad210085e8d83798693d28f4a0b390eaed84cafff73c0",
+      "source_lines": 531,
+      "reader_sha256": "7b95a8653f6a2ee4219ad210085e8d83798693d28f4a0b390eaed84cafff73c0",
+      "reader_lines": 531,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "43ab1b532ab6caf69af9977c33fece4f973d2b617ddfae0b593d58f01d3f4ccf",
+      "dossier_code_sha256": "a6ad553ef10851679895c567f3b7a0da2e32ace88b5fd6de18bdf45bd8891661",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "mod_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          331,
+          false,
+          "mod_doc"
+        ],
+        [
+          331,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/LineClassification.lean",
+      "source_sha256": "f5eb1e903729552b1a56f5790d860285e6d3c2c8db1ee1228b417b33a3e18271",
+      "source_lines": 271,
+      "reader_sha256": "f5eb1e903729552b1a56f5790d860285e6d3c2c8db1ee1228b417b33a3e18271",
+      "reader_lines": 271,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d22689c1d0ca0906523411a61d969a1c938f94dec8750875dcf310fcfc8d250e",
+      "dossier_code_sha256": "d4cb275f734426dc88005c966b94e7fbb8b0b3a43c16c33817e45afa4d98a2dc",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/MasterCount.lean",
+      "source_sha256": "8c19e7edcc4b50fcc2125d6e94418071ef297e751f8cc654fcb1069903a90201",
+      "source_lines": 380,
+      "reader_sha256": "8c19e7edcc4b50fcc2125d6e94418071ef297e751f8cc654fcb1069903a90201",
+      "reader_lines": 380,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "209dbe3a03fb2a25eab90ad499956fa089371f0ac4dcad4223e2b8f27b181e6d",
+      "dossier_code_sha256": "b9a4452e4c1f1e4c30a6e54eb6c8086829fdee4a117d01c1f9669a32a3c21974",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "mod_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "mod_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "mod_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/MdsTwo.lean",
+      "source_sha256": "c5581000e14e113fe3b97e9806049a8b974e1b27fc13bb69720b94765b6b2ac0",
+      "source_lines": 371,
+      "reader_sha256": "c5581000e14e113fe3b97e9806049a8b974e1b27fc13bb69720b94765b6b2ac0",
+      "reader_lines": 371,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "acdd53b3d107c271881da5c7be93a1daec17d23da5fcd1364509547fb0239e38",
+      "dossier_code_sha256": "80efbb55ae83bc45c50c36a2b86b44ed8c04480a2d7d7483921ec2ffbe03039e",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "mod_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/OddChar.lean",
+      "source_sha256": "28c2693fb387c98e129a768d55c87fb89068d91e7617ae7f38593b48331f1321",
+      "source_lines": 33,
+      "reader_sha256": "28c2693fb387c98e129a768d55c87fb89068d91e7617ae7f38593b48331f1321",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "65497106f8c52b11d95e34dfda38c5448869bb8dac7ed5b0d23ef118890de318",
+      "dossier_code_sha256": "8068cd3333638d77c56d2c81eb26f0706a5313ad1c4410ece7ed7d4af71a31de",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/PolyCoeffs.lean",
+      "source_sha256": "2ff903619dda3722be5ea07533bb8346482db8db55e8edd901eb495f987af939",
+      "source_lines": 92,
+      "reader_sha256": "2ff903619dda3722be5ea07533bb8346482db8db55e8edd901eb495f987af939",
+      "reader_lines": 92,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ad8607f27249a8cf987336088ad29e44340d24051941530b37a09bf74ad8bef7",
+      "dossier_code_sha256": "7253d91a221b0c2c42a7d1c83c3858e5ffe8a5a1351463fbd1eeb8c0b09880b1",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/PrimeSize.lean",
+      "source_sha256": "a86f4759783e05a14f972c8696592e16914415f2e137f9fbe0a558cf84518bad",
+      "source_lines": 224,
+      "reader_sha256": "a86f4759783e05a14f972c8696592e16914415f2e137f9fbe0a558cf84518bad",
+      "reader_lines": 224,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6324bd915486a3a35eeaf3f7e1ec58d56ad68a0ca149fc6c69ec5c954e556f52",
+      "dossier_code_sha256": "16983fca7d0821d84f06e0d738a4bc35237a1f017de42874db10cb9b6c3dfc25",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/ProductCriterion.lean",
+      "source_sha256": "b71cf506ad2923707c236b2fbc69275a17773f2170285b19efa9c526601584fc",
+      "source_lines": 205,
+      "reader_sha256": "b71cf506ad2923707c236b2fbc69275a17773f2170285b19efa9c526601584fc",
+      "reader_lines": 205,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8018cf61a63dcb7ee017fcc3350a350b69c0703b1a0c74069a3b53d8348fe0aa",
+      "dossier_code_sha256": "50ec9b9e1ac2c7d3316240dfd7e0fb2643b9959dadd402f606421393384594a7",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/ShiftAlgebra.lean",
+      "source_sha256": "d446fac74f7d74d5b097dbc7f798daa5c7f19d70c5ff9fb4c207b8d3452fbae5",
+      "source_lines": 279,
+      "reader_sha256": "d446fac74f7d74d5b097dbc7f798daa5c7f19d70c5ff9fb4c207b8d3452fbae5",
+      "reader_lines": 279,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4ed1a364c065324817b152c81267e9f59480de880c79f7f5bf389ad550e51a0f",
+      "dossier_code_sha256": "19714b81a37ce2beb74d0bc76ba3320c6c0bcd9b0ee20f3c91ca78dee0bb59f5",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ToeplitzInvolutionCounts/SmallSizes.lean",
+      "source_sha256": "aa2521942f9ec575ed38bd3f0912cab76b41687e1743e8d5b595063a5366159a",
+      "source_lines": 459,
+      "reader_sha256": "aa2521942f9ec575ed38bd3f0912cab76b41687e1743e8d5b595063a5366159a",
+      "reader_lines": 459,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "86dc787d63a8bfdd46b7eb260df5b3cf1417f7679e622e67db34f1d09930f6d3",
+      "dossier_code_sha256": "d59fccbd9da2d5dd8cea0313605bcdd75d0d29fca225e8e0b36c385654453428",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "mod_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "ToeplitzInvolutionCounts/Verify.lean",
@@ -17,7 +1287,20 @@
       "reader_sha256": "97edf11b2205e85a4837ba46078e5e6a3a3f90f23fbccd21a32b1877330ba7c0",
       "reader_lines": 231,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "a8ca9f957c3a1ac623a5e68da483c183fdc0a86a6e610f8ba76d1df5c1e5ed36"
+      "dossier_sha256": "342ad17a9c94730bc0bf11a96a2028959b56447116a90bcc7a348cf5d2f4856c",
+      "dossier_code_sha256": "23758a5f7d768ae1b6f59de044fb966d8f69ffa688c3eba4878e7dd6e6eb045a",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          34,
+          false,
+          "mod_doc"
+        ]
+      ]
     },
     {
       "path": "ToeplitzInvolutionCounts/fidelity-packet.json",
@@ -42,6 +1325,14 @@
       "reader_sha256": "b51328a57ec2f9c826ceedddf5c608bc8630c9afcdeeb0ee943f97d67d0a48e7",
       "reader_lines": 2874,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "dc6618d6f45d54cb91ee437c9d55733e346c13dcbcd48c6de2a2a830dff376dd",
+      "source_lines": 147,
+      "reader_sha256": "cf376f11d5e752390416aae391faca01af36adf4b1087842caa2f99c332a2626",
+      "reader_lines": 147,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",
