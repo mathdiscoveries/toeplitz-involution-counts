@@ -1,0 +1,2127 @@
+{
+  "schema_version": 2,
+  "paper_title": "Exact Enumeration of Involutory Toeplitz Matrices over Finite Fields",
+  "human_referee_status": "pending",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "ToeplitzInvolutionCounts",
+    "root_module": "ToeplitzInvolutionCounts.Verify",
+    "verify_file": "ToeplitzInvolutionCounts/Verify.lean",
+    "axioms_out": "ToeplitzInvolutionCounts/axioms.out",
+    "receipt_json": "ToeplitzInvolutionCounts/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": true,
+    "closure_hashes": {
+      "ToeplitzInvolutionCounts.lean": "ee14b480a93811216344fb05a454da455ecfabad8671d8a43f33d543fd50f077",
+      "ToeplitzInvolutionCounts/Basic.lean": "b54119e49d392490b71512bd3afc8993b4c665401bde1f39ce802757ce06be5f",
+      "ToeplitzInvolutionCounts/CountTools.lean": "0bf341b276a10c50ec7ceeaa81e291061ddb274415d093369ea14e02948bbb75",
+      "ToeplitzInvolutionCounts/Defs.lean": "521057081025287a0fd9c9e4b569b8115324d6f2aecea2776458242c26ce5547",
+      "ToeplitzInvolutionCounts/EvenChar.lean": "e3ef38bde02c4d52ab7ea3f694397ababc4ec46eeef5d5f74c7eb9bc3d5fdd24",
+      "ToeplitzInvolutionCounts/EvenPoly.lean": "e10c9d0fb63f01c655e895ab993cf6ce38c1406ef0272ec300569902188a1c1d",
+      "ToeplitzInvolutionCounts/FiniteFieldTools.lean": "a5db68d523ec09e82392ac02157454a2100ecfeb343fac8e7d81c6b2939fa669",
+      "ToeplitzInvolutionCounts/IdempotentPoly.lean": "c16466557c52ecbc96dd83177cd7a00f8b8357489a1bf2d5cb2cc30cd346728d",
+      "ToeplitzInvolutionCounts/Idempotents.lean": "158e211450cd87e5a5af5250764bfb5017b46cc8ab68e504e18c3450d83e3742",
+      "ToeplitzInvolutionCounts/Inseparable.lean": "19eedb1761500ebef1406ddec0a449dab22c04312799b42984b175705ff0df37",
+      "ToeplitzInvolutionCounts/KmsRemark.lean": "7b95a8653f6a2ee4219ad210085e8d83798693d28f4a0b390eaed84cafff73c0",
+      "ToeplitzInvolutionCounts/LineClassification.lean": "f5eb1e903729552b1a56f5790d860285e6d3c2c8db1ee1228b417b33a3e18271",
+      "ToeplitzInvolutionCounts/MasterCount.lean": "8c19e7edcc4b50fcc2125d6e94418071ef297e751f8cc654fcb1069903a90201",
+      "ToeplitzInvolutionCounts/MdsTwo.lean": "c5581000e14e113fe3b97e9806049a8b974e1b27fc13bb69720b94765b6b2ac0",
+      "ToeplitzInvolutionCounts/OddChar.lean": "28c2693fb387c98e129a768d55c87fb89068d91e7617ae7f38593b48331f1321",
+      "ToeplitzInvolutionCounts/PolyCoeffs.lean": "2ff903619dda3722be5ea07533bb8346482db8db55e8edd901eb495f987af939",
+      "ToeplitzInvolutionCounts/PrimeSize.lean": "a86f4759783e05a14f972c8696592e16914415f2e137f9fbe0a558cf84518bad",
+      "ToeplitzInvolutionCounts/ProductCriterion.lean": "b71cf506ad2923707c236b2fbc69275a17773f2170285b19efa9c526601584fc",
+      "ToeplitzInvolutionCounts/ShiftAlgebra.lean": "d446fac74f7d74d5b097dbc7f798daa5c7f19d70c5ff9fb4c207b8d3452fbae5",
+      "ToeplitzInvolutionCounts/SmallSizes.lean": "aa2521942f9ec575ed38bd3f0912cab76b41687e1743e8d5b595063a5366159a",
+      "ToeplitzInvolutionCounts/Verify.lean": "97edf11b2205e85a4837ba46078e5e6a3a3f90f23fbccd21a32b1877330ba7c0"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "lakefile_stanzas": "06afe2161e7d492d06fb57ac0c9e5c9c0bf1dcaac731c057cfc9df763700cfa2"
+    },
+    "closure_code_signatures": {
+      "ToeplitzInvolutionCounts.lean": {
+        "code_sha256": "f9e1d1f255c4e74559665f3ba2bb715c2447f8c05088b9791e26fc535e4000bf",
+        "code_lines": 4,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/Basic.lean": {
+        "code_sha256": "049cdca5cbcbdc691d505b68d682cfcbaed95cdf4ec9c45ce87b8661cf51db3a",
+        "code_lines": 17,
+        "doc_slots": [
+          [
+            17,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/CountTools.lean": {
+        "code_sha256": "e503ba96e89c488bd072b7c6da462c4785d7fefc4a6908efe8dd1ac3d8e85014",
+        "code_lines": 87,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/Defs.lean": {
+        "code_sha256": "faa31e97d08aac03d464aa105d0377d0be52dcddcc17c9f4ffa7d03ea5029f0d",
+        "code_lines": 44,
+        "doc_slots": [
+          [
+            12,
+            false,
+            "mod_doc"
+          ],
+          [
+            15,
+            false,
+            "mod_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            29,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/EvenChar.lean": {
+        "code_sha256": "a0eb19e595b331039d405a676564e8d1c9b1d37568e4714d20aaf71b31273e37",
+        "code_lines": 143,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            48,
+            false,
+            "decl_doc"
+          ],
+          [
+            68,
+            false,
+            "decl_doc"
+          ],
+          [
+            85,
+            false,
+            "decl_doc"
+          ],
+          [
+            98,
+            false,
+            "decl_doc"
+          ],
+          [
+            104,
+            false,
+            "decl_doc"
+          ],
+          [
+            118,
+            false,
+            "decl_doc"
+          ],
+          [
+            124,
+            false,
+            "decl_doc"
+          ],
+          [
+            133,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/EvenPoly.lean": {
+        "code_sha256": "28853002d85da2ec887b28583774294c1bbad89071e6c42d9b26a10449632dbb",
+        "code_lines": 164,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ],
+          [
+            87,
+            false,
+            "decl_doc"
+          ],
+          [
+            93,
+            false,
+            "decl_doc"
+          ],
+          [
+            112,
+            false,
+            "decl_doc"
+          ],
+          [
+            133,
+            false,
+            "decl_doc"
+          ],
+          [
+            150,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/FiniteFieldTools.lean": {
+        "code_sha256": "bee0cc5303764fd670d6a8d570eea97c1838b3113117440e7c34a6351e2cbd00",
+        "code_lines": 130,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            61,
+            false,
+            "decl_doc"
+          ],
+          [
+            103,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/IdempotentPoly.lean": {
+        "code_sha256": "9fa1473a7631ad5d9338e65186e536a7bc8a7212e29a94cbf792c4c000b82db8",
+        "code_lines": 152,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            71,
+            false,
+            "decl_doc"
+          ],
+          [
+            103,
+            false,
+            "decl_doc"
+          ],
+          [
+            138,
+            false,
+            "decl_doc"
+          ],
+          [
+            145,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/Idempotents.lean": {
+        "code_sha256": "f675576149f4f29a004f1d24e9c17b8198d35333c719236054769df76a17db42",
+        "code_lines": 119,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            47,
+            false,
+            "decl_doc"
+          ],
+          [
+            74,
+            false,
+            "decl_doc"
+          ],
+          [
+            86,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/Inseparable.lean": {
+        "code_sha256": "e499884721b9ae52d4c9e357c43bdad2c81a1b7f61cd92159282a3b1146078fd",
+        "code_lines": 39,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/KmsRemark.lean": {
+        "code_sha256": "a6ad553ef10851679895c567f3b7a0da2e32ace88b5fd6de18bdf45bd8891661",
+        "code_lines": 408,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "mod_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            52,
+            false,
+            "decl_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ],
+          [
+            67,
+            false,
+            "decl_doc"
+          ],
+          [
+            118,
+            false,
+            "decl_doc"
+          ],
+          [
+            162,
+            false,
+            "decl_doc"
+          ],
+          [
+            178,
+            false,
+            "mod_doc"
+          ],
+          [
+            190,
+            false,
+            "decl_doc"
+          ],
+          [
+            251,
+            false,
+            "decl_doc"
+          ],
+          [
+            280,
+            false,
+            "decl_doc"
+          ],
+          [
+            331,
+            false,
+            "mod_doc"
+          ],
+          [
+            331,
+            false,
+            "decl_doc"
+          ],
+          [
+            356,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/LineClassification.lean": {
+        "code_sha256": "d4cb275f734426dc88005c966b94e7fbb8b0b3a43c16c33817e45afa4d98a2dc",
+        "code_lines": 215,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            60,
+            false,
+            "mod_doc"
+          ],
+          [
+            110,
+            false,
+            "decl_doc"
+          ],
+          [
+            124,
+            false,
+            "decl_doc"
+          ],
+          [
+            136,
+            false,
+            "decl_doc"
+          ],
+          [
+            164,
+            false,
+            "decl_doc"
+          ],
+          [
+            173,
+            false,
+            "decl_doc"
+          ],
+          [
+            183,
+            false,
+            "decl_doc"
+          ],
+          [
+            195,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/MasterCount.lean": {
+        "code_sha256": "b9a4452e4c1f1e4c30a6e54eb6c8086829fdee4a117d01c1f9669a32a3c21974",
+        "code_lines": 303,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            39,
+            false,
+            "mod_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            99,
+            false,
+            "decl_doc"
+          ],
+          [
+            116,
+            false,
+            "mod_doc"
+          ],
+          [
+            116,
+            false,
+            "decl_doc"
+          ],
+          [
+            121,
+            false,
+            "decl_doc"
+          ],
+          [
+            140,
+            false,
+            "decl_doc"
+          ],
+          [
+            151,
+            false,
+            "decl_doc"
+          ],
+          [
+            173,
+            false,
+            "decl_doc"
+          ],
+          [
+            187,
+            false,
+            "mod_doc"
+          ],
+          [
+            187,
+            false,
+            "decl_doc"
+          ],
+          [
+            196,
+            false,
+            "decl_doc"
+          ],
+          [
+            205,
+            false,
+            "decl_doc"
+          ],
+          [
+            218,
+            false,
+            "decl_doc"
+          ],
+          [
+            233,
+            false,
+            "decl_doc"
+          ],
+          [
+            261,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/MdsTwo.lean": {
+        "code_sha256": "80efbb55ae83bc45c50c36a2b86b44ed8c04480a2d7d7483921ec2ffbe03039e",
+        "code_lines": 260,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "mod_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            33,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            47,
+            false,
+            "decl_doc"
+          ],
+          [
+            52,
+            false,
+            "mod_doc"
+          ],
+          [
+            54,
+            false,
+            "decl_doc"
+          ],
+          [
+            102,
+            false,
+            "decl_doc"
+          ],
+          [
+            132,
+            false,
+            "decl_doc"
+          ],
+          [
+            148,
+            false,
+            "decl_doc"
+          ],
+          [
+            188,
+            false,
+            "mod_doc"
+          ],
+          [
+            190,
+            false,
+            "decl_doc"
+          ],
+          [
+            192,
+            false,
+            "decl_doc"
+          ],
+          [
+            211,
+            false,
+            "decl_doc"
+          ],
+          [
+            217,
+            false,
+            "decl_doc"
+          ],
+          [
+            226,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/OddChar.lean": {
+        "code_sha256": "8068cd3333638d77c56d2c81eb26f0706a5313ad1c4410ece7ed7d4af71a31de",
+        "code_lines": 12,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/PolyCoeffs.lean": {
+        "code_sha256": "7253d91a221b0c2c42a7d1c83c3858e5ffe8a5a1351463fbd1eeb8c0b09880b1",
+        "code_lines": 55,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/PrimeSize.lean": {
+        "code_sha256": "16983fca7d0821d84f06e0d738a4bc35237a1f017de42874db10cb9b6c3dfc25",
+        "code_lines": 181,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            21,
+            false,
+            "decl_doc"
+          ],
+          [
+            63,
+            false,
+            "decl_doc"
+          ],
+          [
+            93,
+            false,
+            "decl_doc"
+          ],
+          [
+            112,
+            false,
+            "decl_doc"
+          ],
+          [
+            147,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/ProductCriterion.lean": {
+        "code_sha256": "50ec9b9e1ac2c7d3316240dfd7e0fb2643b9959dadd402f606421393384594a7",
+        "code_lines": 147,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            29,
+            false,
+            "decl_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            63,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            88,
+            false,
+            "decl_doc"
+          ],
+          [
+            94,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/ShiftAlgebra.lean": {
+        "code_sha256": "19714b81a37ce2beb74d0bc76ba3320c6c0bcd9b0ee20f3c91ca78dee0bb59f5",
+        "code_lines": 213,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            47,
+            false,
+            "decl_doc"
+          ],
+          [
+            50,
+            false,
+            "decl_doc"
+          ],
+          [
+            52,
+            false,
+            "decl_doc"
+          ],
+          [
+            81,
+            false,
+            "decl_doc"
+          ],
+          [
+            100,
+            false,
+            "decl_doc"
+          ],
+          [
+            105,
+            false,
+            "decl_doc"
+          ],
+          [
+            112,
+            false,
+            "decl_doc"
+          ],
+          [
+            122,
+            false,
+            "decl_doc"
+          ],
+          [
+            126,
+            false,
+            "decl_doc"
+          ],
+          [
+            131,
+            false,
+            "decl_doc"
+          ],
+          [
+            137,
+            false,
+            "decl_doc"
+          ],
+          [
+            150,
+            false,
+            "decl_doc"
+          ],
+          [
+            156,
+            false,
+            "decl_doc"
+          ],
+          [
+            164,
+            false,
+            "decl_doc"
+          ],
+          [
+            184,
+            false,
+            "decl_doc"
+          ],
+          [
+            199,
+            false,
+            "decl_doc"
+          ],
+          [
+            203,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/SmallSizes.lean": {
+        "code_sha256": "d59fccbd9da2d5dd8cea0313605bcdd75d0d29fca225e8e0b36c385654453428",
+        "code_lines": 369,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "mod_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            36,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "decl_doc"
+          ],
+          [
+            77,
+            false,
+            "mod_doc"
+          ],
+          [
+            77,
+            false,
+            "decl_doc"
+          ],
+          [
+            85,
+            false,
+            "decl_doc"
+          ],
+          [
+            98,
+            false,
+            "decl_doc"
+          ],
+          [
+            103,
+            false,
+            "decl_doc"
+          ],
+          [
+            110,
+            false,
+            "mod_doc"
+          ],
+          [
+            110,
+            false,
+            "decl_doc"
+          ],
+          [
+            134,
+            false,
+            "decl_doc"
+          ],
+          [
+            173,
+            false,
+            "decl_doc"
+          ],
+          [
+            230,
+            false,
+            "mod_doc"
+          ],
+          [
+            231,
+            false,
+            "decl_doc"
+          ],
+          [
+            245,
+            false,
+            "decl_doc"
+          ],
+          [
+            253,
+            false,
+            "decl_doc"
+          ],
+          [
+            273,
+            false,
+            "decl_doc"
+          ],
+          [
+            317,
+            false,
+            "decl_doc"
+          ],
+          [
+            354,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ToeplitzInvolutionCounts/Verify.lean": {
+        "code_sha256": "23758a5f7d768ae1b6f59de044fb966d8f69ffa688c3eba4878e7dd6e6eb045a",
+        "code_lines": 200,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            34,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "ToeplitzInvolutionCounts.IsToeplitz",
+      "role": "core",
+      "prose_ref": "Definition 18(1) (Toeplitz matrix predicate)",
+      "note": "Constant along diagonals via subtraction-free i + l = k + j"
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.toeplitzMatrix",
+      "role": "core",
+      "prose_ref": "Definition 18(1) (matrix from diagonal sequence c)",
+      "note": "Constructs (c(i - j)) using exact Int subtraction"
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.IsUpperTriangularToeplitz",
+      "role": "core",
+      "prose_ref": "Definition 18(2) (upper triangular subspace U)",
+      "note": "Toeplitz matrix vanishing strictly below the diagonal"
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.IsLowerTriangularToeplitz",
+      "role": "core",
+      "prose_ref": "Definition 18(2) (lower triangular subspace L)",
+      "note": "Toeplitz matrix vanishing strictly above the diagonal"
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.IsThetaCirculant",
+      "role": "core",
+      "prose_ref": "Definition 18(2) (theta-circulant subspace C_theta)",
+      "note": "Toeplitz with wrapped upper diagonals scaled by theta"
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.shiftMatrix",
+      "role": "core",
+      "prose_ref": "Definition 18(3) (theta-shift matrix Z_theta)",
+      "note": "Subdiagonal 1s with corner wrap entry theta"
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.involutionCount",
+      "role": "core",
+      "prose_ref": "Definition 18(4) (involution count phi(n, q))",
+      "note": "Cardinality of n x n Toeplitz matrices T with T^2 = 1"
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.idempotentCount",
+      "role": "core",
+      "prose_ref": "Definition 18(4) (idempotent count iota(n, q))",
+      "note": "Cardinality of n x n Toeplitz matrices T with T^2 = T"
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.numMonicIrreducibleFactors",
+      "role": "core",
+      "prose_ref": "Definition 18(4) (distinct monic irreducible factor count)",
+      "note": "Deduplicated cardinality of Mathlib normalizedFactors"
+    },
+    {
+      "name": "ToeplitzInvolutionCounts.IsMDS2",
+      "role": "core",
+      "prose_ref": "Proposition 26 (MDS 2 x 2 matrix)",
+      "note": "All four entries nonzero and the determinant M 0 0 * M 1 1 - M 0 1 * M 1 0 nonzero"
+    }
+  ],
+  "sanity_witnesses": [],
+  "theorem_signatures": [
+    {
+      "claim_id": "thm_odd_q",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_of_odd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of odd cardinality q and integer n >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_of_odd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_inseparable",
+      "decl": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable",
+      "applicability": "instantiable",
+      "assumptions_plain": "Odd finite field F, n = p^a m >= 1 with p not dividing m, and nonzero theta in F.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_even_even",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_of_even_of_even",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of even cardinality q and even integer n = 2t >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_of_even_of_even_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_even_odd",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_of_even_of_odd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of even cardinality q and odd integer n = 2t + 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_of_even_of_odd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_binary_even",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_two_of_even",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of cardinality 2 and even integer n = 2t with t >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_two_of_even_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_binary_rec",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_two_recurrence",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of cardinality 2.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_two_recurrence_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_binary_odd",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_two_of_odd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of cardinality 2 and odd integer n = 2t + 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_two_of_odd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_prime_char",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_char",
+      "applicability": "instantiable",
+      "assumptions_plain": "Odd finite field F and prime l equal to ringChar F.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_char_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_prime_dvd",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_prime_dvd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Odd finite field F, prime l != ringChar F, and q = l k + 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_prime_dvd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_prime_not_dvd",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_prime_not_dvd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Odd finite field F, prime l != ringChar F not dividing q - 1, o = orderOf (q : ZMod l), l = o s + 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_prime_not_dvd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_small_2",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_two_size",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of odd cardinality q.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_two_size_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_small_3",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_three_size",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of odd cardinality q.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_three_size_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_small_4",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_four_size",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of odd cardinality q.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_four_size_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_small_5",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_five_size",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of odd cardinality q.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_five_size_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_five_breakdown",
+      "decl": "ToeplitzInvolutionCounts.involutionCount_five_ne_extrapolation",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of odd cardinality q.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.involutionCount_five_ne_extrapolation_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_idempotent",
+      "decl": "ToeplitzInvolutionCounts.idempotentCount_eq",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F (odd or even) and integer n >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.idempotentCount_eq_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_idempotent_odd",
+      "decl": "ToeplitzInvolutionCounts.idempotentCount_eq_involutionCount_of_odd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of odd cardinality q and integer n >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.idempotentCount_eq_involutionCount_of_odd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_product",
+      "decl": "ToeplitzInvolutionCounts.toeplitz_mul_isToeplitz_iff",
+      "applicability": "instantiable",
+      "assumptions_plain": "Commutative ring R and integer n >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.toeplitz_mul_isToeplitz_iff_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_line_char",
+      "decl": "ToeplitzInvolutionCounts.isToeplitz_sq_iff",
+      "applicability": "instantiable",
+      "assumptions_plain": "Field F, integer n >= 2, and Toeplitz matrix T.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.isToeplitz_sq_iff_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_sq_count",
+      "decl": "ToeplitzInvolutionCounts.card_toeplitz_sq_toeplitz",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of cardinality q and integer n >= 2.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.card_toeplitz_sq_toeplitz_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_shift_algebra",
+      "decl": "ToeplitzInvolutionCounts.shiftMatrix_aeval",
+      "applicability": "instantiable",
+      "assumptions_plain": "Field F, integer n >= 1, and element theta in F.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.shiftMatrix_aeval_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_transpose",
+      "decl": "ToeplitzInvolutionCounts.transpose_lower_upper",
+      "applicability": "instantiable",
+      "assumptions_plain": "Field F and integer n >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.transpose_lower_upper_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_kms_n3",
+      "decl": "ToeplitzInvolutionCounts.kms_n3_breakdown",
+      "applicability": "unconditional",
+      "assumptions_plain": "Primes p >= 5 (ZMod p with Fact p.Prime) and two explicit 3 x 3 matrices over ZMod 7. Part (3) additionally assumes a 3 x 3 Toeplitz T over ZMod p with t0, t1, t-1 != 0 (Lean T 0 0, T 1 0, T 0 1), both corner equations t1^2 + 2 t0 t2 = 0 and t-1^2 + 2 t0 t-2 = 0 (that is, (T^2)_{2,0} = (T^2)_{0,2} = 0), and t0^2 + 2 t1 t-1 = 1.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_mds_two",
+      "decl": "ToeplitzInvolutionCounts.mds_two_breakdown",
+      "applicability": "instantiable",
+      "assumptions_plain": "A finite field F (Field F, Fintype F). Part (1) assumes CharP F 2 and concerns 2 x 2 matrices T over F, with IsMDS2 T meaning that all four entries and T 0 0 * T 1 1 - T 0 1 * T 1 0 are nonzero; part (2) assumes Fintype.card F = 4 and part (3) Fintype.card F = 8, from which Lean derives characteristic 2.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ToeplitzInvolutionCounts.mds_two_breakdown_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "ToeplitzInvolutionCounts.idempotentCount_eq",
+      "trap": "real_log_rpow",
+      "operand_key": "^ numMonicIrreducibleFactors",
+      "guarded_obligation": "Exact integer exponentiation in Z with Nat exponent",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level regex match on (2 : Z)^r; exact integer power, not Real.rpow."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.idempotentCount_eq",
+      "trap": "real_log_rpow",
+      "operand_key": "^ n",
+      "guarded_obligation": "Polynomial monomial power X^n in F[X] with Nat exponent",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level regex match on X^n in F[X]; exact polynomial power, not Real.rpow."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.idempotentCount_eq",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "guarded_obligation": "Exact polynomial subtraction X^n - C theta in F[X]",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Ring subtraction in F[X], never truncating Nat subtraction."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.idempotentCount_eq",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "Exact integer subtraction (2 : Z)^r - 2 in Z",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Exact subtraction in Z, never truncating Nat subtraction."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_char",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ℓ",
+      "guarded_obligation": "Polynomial monomial power X^l in F[X] with Nat exponent",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Exact polynomial power in F[X], not Real.rpow."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_char",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "guarded_obligation": "Exact polynomial subtraction X^l - C theta in F[X]",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Ring subtraction in F[X], never truncating Nat subtraction."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_of_odd",
+      "trap": "real_log_rpow",
+      "operand_key": "^ numMonicIrreducibleFactors",
+      "guarded_obligation": "Exact integer exponentiation in Z with Nat exponent",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level regex match on (2 : Z)^r; exact integer power, not Real.rpow."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_of_odd",
+      "trap": "real_log_rpow",
+      "operand_key": "^ n",
+      "guarded_obligation": "Polynomial monomial power X^n in F[X] with Nat exponent",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Exact polynomial power in F[X], not Real.rpow."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_of_odd",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "guarded_obligation": "Exact polynomial subtraction X^n - C theta in F[X]",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Ring subtraction in F[X], never truncating Nat subtraction."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_of_odd",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "Exact integer subtraction (2 : Z)^r - 2 in Z",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Exact subtraction in Z, never truncating Nat subtraction."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_prime_dvd",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "Exact integer subtraction 2^l - 2 in Z",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Elaborates in Z (matching LHS cast to Z); no Nat truncation."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_prime_not_dvd",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "Exact integer subtraction 2^(1+s) - 2 in Z",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Elaborates in Z (matching LHS cast to Z); no Nat truncation."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_two_of_even",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "Exact integer subtraction 3 * 2^t - 2 in Z",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Elaborates in Z (matching LHS cast to Z); no Nat truncation."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.involutionCount_two_of_odd",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Exact integer subtraction 2^(t+1) - 1 in Z",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Elaborates in Z (matching LHS cast to Z); no Nat truncation."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.shiftMatrix_aeval",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "guarded_obligation": "Exact polynomial subtraction X^n - C theta in F[X]",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Ring subtraction in F[X], never truncating Nat subtraction."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "guarded_obligation": "Exact polynomial subtraction X^n - C theta and X^m - C beta in F[X]",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Ring subtraction in F[X], never truncating Nat subtraction."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable",
+      "trap": "real_log_rpow",
+      "operand_key": "^ n",
+      "guarded_obligation": "Polynomial monomial power X^n in F[X] with Nat exponent",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Exact polynomial power in F[X], not Real.rpow."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable",
+      "trap": "real_log_rpow",
+      "operand_key": "^ m",
+      "guarded_obligation": "Polynomial monomial power X^m in F[X] with Nat exponent",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Exact polynomial power in F[X], not Real.rpow."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.kms_n3_breakdown",
+      "trap": "nat_sub",
+      "operand_key": "- 3",
+      "guarded_obligation": "Exact natural-number subtraction p - 3 under the hypothesis 5 <= p",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every occurrence of p - 3 in kms_n3_breakdown is under the hypothesis 5 <= p (prime p >= 5), so p - 3 >= 2 and the truncated Nat subtraction equals the integer one; the counts (p - 3)(p - 1) and 2(p - 1) are exactly the integers stated in Proposition 25."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.kms_n3_breakdown",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Exact natural-number subtraction p - 1 under the hypothesis 5 <= p",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every occurrence of p - 1 in kms_n3_breakdown is under the hypothesis 5 <= p (prime p >= 5), so p - 1 >= 4 and the truncated Nat subtraction equals the integer one; the counts (p - 3)(p - 1) and 2(p - 1) are exactly the integers stated in Proposition 25."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.mds_two_breakdown",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "Exact natural-number subtraction Fintype.card F - 2 for a field F",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A field has 0 != 1, so Fintype.card F >= 2 and the truncated Nat subtraction Fintype.card F - 2 equals the integer q - 2; the count (q - 2)(q - 1) in mds_two_breakdown is exactly the integer stated in Proposition 26."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.mds_two_breakdown",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Exact natural-number subtraction Fintype.card F - 1 for a field F",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A field has 0 != 1, so Fintype.card F >= 2 and the truncated Nat subtraction Fintype.card F - 1 equals the integer q - 1; the count (q - 2)(q - 1) in mds_two_breakdown is exactly the integer stated in Proposition 26."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.IsMDS2",
+      "trap": "nat_sub",
+      "operand_key": "- M",
+      "guarded_obligation": "Determinant M 0 0 * M 1 1 - M 0 1 * M 1 0 computed in the commutative ring F",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Ring subtraction in the commutative ring F (the determinant of a 2 x 2 matrix over F), never truncating Nat subtraction."
+    },
+    {
+      "decl": "ToeplitzInvolutionCounts.mds_two_breakdown",
+      "trap": "nat_div",
+      "operand_key": "/ T",
+      "guarded_obligation": "Field division (1 + T 0 0 ^ 2) / T 0 1 in F under the stated condition T 0 1 != 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Division in the field F, where T 0 1 != 0 is part of the same characterization, so c = (1 + a^2)/b is the field quotient of Proposition 26, never Nat floor division."
+    }
+  ],
+  "external_artifacts": [
+    {
+      "id": "compute",
+      "role": "hermetic exact-integer replay of every table, example, and count quoted in the paper",
+      "path": "compute.py",
+      "sha256": "13bc9bd491d2346695100442f002ffdec2729ee71c1587f8c81d0910aad6f734",
+      "input_files": [
+        {
+          "path": "ouropen_emit.py",
+          "sha256": "f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d"
+        }
+      ],
+      "discharged_hypothesis": "None: every formal statement is proved in Lean. The script independently replays the table of exact values, all plotted values of Figure 3, the worked examples, the exhaustive matrix enumerations, the factor-count cross-checks, and the counts of Propositions 25 and 26.",
+      "acceptance_predicate": "The script exits with status zero only when every recorded check passes (each failed check raises), and its standard output, bound by hash, is the single line beginning COMPUTE CHECK: PASS.",
+      "archive_status": "regenerable_deterministic",
+      "cwd": ".",
+      "checker_cmd": "env OUROPEN_NUMBERS_OUT=/dev/null python3 compute.py",
+      "checker_stdout_path": "compute.out",
+      "checker_stdout_sha256": "8ea40923f0b021387823ab57ab541af88d0316faa6f8f9c880114d21260e91b1",
+      "success_pattern": "^COMPUTE CHECK: PASS"
+    },
+    {
+      "id": "numbers",
+      "role": "canonical values emitted by compute.py and rendered in the manuscript",
+      "path": "numbers.json",
+      "sha256": "c0bddabd86d84c29c37bad08b74602d2f170a5ecbff5d1bff95c9d14d615f1bb",
+      "input_files": [
+        {
+          "path": "compute.py",
+          "sha256": "13bc9bd491d2346695100442f002ffdec2729ee71c1587f8c81d0910aad6f734"
+        }
+      ],
+      "discharged_hypothesis": "None: the file only carries the computed values that the manuscript prints, so that every printed number traces to the script.",
+      "acceptance_predicate": "Running compute.py regenerates the file byte for byte, and the number audit passes only when every number in the manuscript is either rendered from this file or bound in claims.toml.",
+      "archive_status": "regenerable_deterministic",
+      "checker_stdout_path": "compute.out",
+      "checker_stdout_sha256": "8ea40923f0b021387823ab57ab541af88d0316faa6f8f9c880114d21260e91b1",
+      "success_pattern": "^COMPUTE CHECK: PASS"
+    }
+  ],
+  "claims": [
+    {
+      "id": "thm_odd_q",
+      "tex_label": "thm:odd-q",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 1: phi(n, q) = 2 + sum_{theta != 0} (2^{r_n(theta)} - 2) for odd q and n >= 1",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_of_odd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount, numMonicIrreducibleFactors in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_inseparable",
+      "tex_label": "prop:inseparable",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Prop. 2: for odd q, n = p^a m >= 1 with p not dividing m, and theta != 0, a unique beta satisfies beta^{p^a} = theta; it is nonzero, x^n - theta = (x^m - beta)^{p^a}, x^m - beta is squarefree, and r_n(theta) counts its distinct monic irreducible factors",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.xPow_sub_C_inseparable",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definition numMonicIrreducibleFactors in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_even_even",
+      "tex_label": "thm:even-even",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 3: phi(2t, q) = (q + 1) q^t - q for even q and even n = 2t >= 2",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_of_even_of_even",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_even_odd",
+      "tex_label": "thm:even-odd",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 4: phi(2t + 1, q) = 2 q^t - 1 for even q and odd n = 2t + 1 >= 1",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_of_even_of_odd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_binary_even",
+      "tex_label": "cor:binary-even",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 5: phi(2t, 2) = 3 * 2^t - 2 for all t >= 1 (Conjecture 3.2 of Kucerovsky, Mousavand, and Sarraf)",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_two_of_even",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_binary_rec",
+      "tex_label": "cor:binary-rec",
+      "in_main": true,
+      "in_abstract": false,
+      "paper_claim": "Cor. 6: phi(2, 2) = 4 and phi(2(t+1), 2) = 2 phi(2t, 2) + 2 for t >= 1",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_two_recurrence",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_binary_odd",
+      "tex_label": "cor:binary-odd",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 7: phi(2t + 1, 2) = 2^{t+1} - 1 for all t >= 0",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_two_of_odd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_prime_char",
+      "tex_label": "thm:prime-char",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 8: r_p(theta) = 1 and phi(p, q) = 2 for odd q and prime l = p",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_char",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount, numMonicIrreducibleFactors in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_prime_dvd",
+      "tex_label": "thm:prime-dvd",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 9: phi(l, q) = 2 + k(2^l - 2) for odd q = l k + 1 and prime l != p",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_prime_dvd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_prime_not_dvd",
+      "tex_label": "thm:prime-not-dvd",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 10: phi(l, q) = 2 + (q-1)(2^{1+s} - 2) for odd q, prime l != p not dividing q-1, o = ord_l(q), l = o s + 1",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_prime_not_dvd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_small_2",
+      "tex_label": "cor:small-2",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 11: phi(2, q) = q + 1 for every odd prime power q",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_two_size",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_small_3",
+      "tex_label": "cor:small-3",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 12: phi(3, q) = 2q (p != 3) and 2 (p = 3) for odd prime power q",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_three_size",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_small_4",
+      "tex_label": "cor:small-4",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 13: phi(4, q) = 4q - 2 for every odd prime power q",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_four_size",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_small_5",
+      "tex_label": "cor:small-5",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 14: for odd prime power q, phi(5, q) = 6(q-1)+2 (q = +-1 mod 5), 2(q-1)+2 (q = +-2 mod 5), or 2 (p = 5)",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_five_size",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_five_breakdown",
+      "tex_label": "cor:five-breakdown",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 15: phi(5, q) != 8(q - 1) + 2 for every odd prime power q",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.involutionCount_five_ne_extrapolation",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_idempotent",
+      "tex_label": "prop:idempotent",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Prop. 16: iota(n, q) = 2 + sum_{theta != 0} (2^{r_n(theta)} - 2) for every q and n >= 1",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.idempotentCount_eq",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, idempotentCount, numMonicIrreducibleFactors in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_idempotent_odd",
+      "tex_label": "cor:idempotent-odd",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 17: iota(n, q) = phi(n, q) for every odd prime power q and n >= 1",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.idempotentCount_eq_involutionCount_of_odd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount, idempotentCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_product",
+      "tex_label": "lem:product",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 19: over a commutative ring and for n >= 1, the product AB of the n x n Toeplitz matrices A = (alpha_{i-j}) and B = (beta_{i-j}) is Toeplitz if and only if alpha_i beta_{-j} = alpha_{i-n} beta_{n-j} for 1 <= i, j <= n - 1",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.toeplitz_mul_isToeplitz_iff",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, toeplitzMatrix in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_line_char",
+      "tex_label": "lem:line-char",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 20: for an n x n Toeplitz matrix T over a field with n >= 2, T^2 is Toeplitz if and only if T lies in U, L, or C_theta for some theta != 0",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.isToeplitz_sq_iff",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, IsUpperTriangularToeplitz, IsLowerTriangularToeplitz, IsThetaCirculant in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_sq_count",
+      "tex_label": "prop:sq-count",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Prop. 21: #{T Toeplitz : T^2 Toeplitz} = q + (q + 1)(q^n - q) over F_q for n >= 2",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.card_toeplitz_sq_toeplitz",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definition IsToeplitz in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_shift_algebra",
+      "tex_label": "lem:shift-algebra",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 22: over a field, for n >= 1 and every theta, evaluation at Z_theta has kernel (x^n - theta) and image C_theta, and sends each constant a to a I",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.shiftMatrix_aeval",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, shiftMatrix, IsThetaCirculant in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_transpose",
+      "tex_label": "lem:transpose",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 23: over a field F and for n >= 1, transposition restricts to an F-algebra isomorphism L -> U fixing scalar matrices",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.transpose_lower_upper",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, IsLowerTriangularToeplitz, IsUpperTriangularToeplitz in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_kms_n3",
+      "tex_label": "prop:kms-n3",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Prop. 25: for primes p >= 5, exactly (p - 3)(p - 1) nonzero triples solve t0^2 + 2 t1 t-1 = 1 (equal to 2(p - 1) only at p = 5); two corner-completed Toeplitz matrices over F_7 satisfy it and both corner equations yet T^2 != I_3; for a 3 x 3 Toeplitz T over F_p with t0, t1, t-1 != 0, both corner equations t1^2 + 2 t0 t2 = 0 and t-1^2 + 2 t0 t-2 = 0, and t0^2 + 2 t1 t-1 = 1, T^2 = I_3 holds if and only if 9 t0^2 = 1, and T^2 = I_3 then forces t1 t-1 = 4 t0^2; a non-scalar T satisfies T^2 = I_3 exactly when t0, t1, t-1 != 0, both corner equations hold, t0^2 + 2 t1 t-1 = 1, and 9 t0^2 = 1; 9 t^2 = 1 has exactly the two solutions t = +-3^-1; and exactly 2(p - 1) non-scalar 3 x 3 Toeplitz involutions exist, so phi(3, p) = 2p",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.kms_n3_breakdown",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, involutionCount in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_mds_two",
+      "tex_label": "prop:mds-two",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Prop. 26: over a finite field of characteristic 2, a 2 x 2 Toeplitz matrix [[a, b], [c, a]] is involutory and MDS (all four entries and the determinant nonzero) exactly when a is neither 0 nor 1, b != 0, and c = (1 + a^2)/b, equivalently when it has the form [[r, (r + 1) b], [(r + 1) b^-1, r]] of Tuncay et al. with r not in {0, 1} and b != 0; there are exactly (q - 2)(q - 1) such matrices over F_q of characteristic 2, namely 6 over F_4, among them [[w, w], [1, w]] with w^2 + w + 1 = 0, and 42 over F_8",
+      "tier": "lean_kernel",
+      "lean_decl": "ToeplitzInvolutionCounts.mds_two_breakdown",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + Mathlib + the definitions IsToeplitz, IsMDS2 in Section 2 of the Companion Verification Dossier.",
+      "artifact_ids": []
+    }
+  ]
+}

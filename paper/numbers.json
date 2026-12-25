@@ -1,0 +1,2506 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "fig2_f3_n2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fig2_f2_n4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ex_r2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ex_phi42_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ex_r4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ex_phi43_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_replay",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_2_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_2_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_2_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_2_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_2_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_2_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_2_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_2_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_3_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_3_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_3_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_3_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_3_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_4_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_4_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_4_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_4_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_5_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_5_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_5_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_5_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_7_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_7_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_7_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_9_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_9_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table_case_brute_9_3",
+      "ok": true
+    },
+    {
+      "detail": "0 mismatches",
+      "name": "brute_phi_iota_lines",
+      "ok": true
+    },
+    {
+      "detail": "0 mismatches",
+      "name": "brute_square_count",
+      "ok": true
+    },
+    {
+      "detail": "0 mismatches",
+      "name": "brute_triangular_families",
+      "ok": true
+    },
+    {
+      "detail": "1 != 1",
+      "name": "plot_brute_2_1",
+      "ok": true
+    },
+    {
+      "detail": "4 != 4",
+      "name": "plot_brute_2_2",
+      "ok": true
+    },
+    {
+      "detail": "3 != 3",
+      "name": "plot_brute_2_3",
+      "ok": true
+    },
+    {
+      "detail": "10 != 10",
+      "name": "plot_brute_2_4",
+      "ok": true
+    },
+    {
+      "detail": "7 != 7",
+      "name": "plot_brute_2_5",
+      "ok": true
+    },
+    {
+      "detail": "22 != 22",
+      "name": "plot_brute_2_6",
+      "ok": true
+    },
+    {
+      "detail": "15 != 15",
+      "name": "plot_brute_2_7",
+      "ok": true
+    },
+    {
+      "detail": "46 != 46",
+      "name": "plot_brute_2_8",
+      "ok": true
+    },
+    {
+      "detail": "1 != 1",
+      "name": "plot_brute_4_1",
+      "ok": true
+    },
+    {
+      "detail": "16 != 16",
+      "name": "plot_brute_4_2",
+      "ok": true
+    },
+    {
+      "detail": "7 != 7",
+      "name": "plot_brute_4_3",
+      "ok": true
+    },
+    {
+      "detail": "76 != 76",
+      "name": "plot_brute_4_4",
+      "ok": true
+    },
+    {
+      "detail": "1 != 1",
+      "name": "plot_brute_8_1",
+      "ok": true
+    },
+    {
+      "detail": "64 != 64",
+      "name": "plot_brute_8_2",
+      "ok": true
+    },
+    {
+      "detail": "15 != 15",
+      "name": "plot_brute_8_3",
+      "ok": true
+    },
+    {
+      "detail": "2 != 2",
+      "name": "plot_brute_3_1",
+      "ok": true
+    },
+    {
+      "detail": "4 != 4",
+      "name": "plot_brute_3_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_3_2",
+      "ok": true
+    },
+    {
+      "detail": "2 != 2",
+      "name": "plot_brute_3_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_3_3",
+      "ok": true
+    },
+    {
+      "detail": "10 != 10",
+      "name": "plot_brute_3_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_3_4",
+      "ok": true
+    },
+    {
+      "detail": "6 != 6",
+      "name": "plot_brute_3_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_3_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_prime_3_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_prime_3_11",
+      "ok": true
+    },
+    {
+      "detail": "2 != 2",
+      "name": "plot_brute_5_1",
+      "ok": true
+    },
+    {
+      "detail": "6 != 6",
+      "name": "plot_brute_5_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_5_2",
+      "ok": true
+    },
+    {
+      "detail": "10 != 10",
+      "name": "plot_brute_5_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_5_3",
+      "ok": true
+    },
+    {
+      "detail": "18 != 18",
+      "name": "plot_brute_5_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_5_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_5_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_prime_5_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_prime_5_11",
+      "ok": true
+    },
+    {
+      "detail": "2 != 2",
+      "name": "plot_brute_7_1",
+      "ok": true
+    },
+    {
+      "detail": "8 != 8",
+      "name": "plot_brute_7_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_7_2",
+      "ok": true
+    },
+    {
+      "detail": "14 != 14",
+      "name": "plot_brute_7_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_7_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_7_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_7_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_prime_7_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_prime_7_11",
+      "ok": true
+    },
+    {
+      "detail": "2 != 2",
+      "name": "plot_brute_9_1",
+      "ok": true
+    },
+    {
+      "detail": "10 != 10",
+      "name": "plot_brute_9_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_9_2",
+      "ok": true
+    },
+    {
+      "detail": "2 != 2",
+      "name": "plot_brute_9_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_9_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_9_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_small_9_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_prime_9_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plot_prime_9_11",
+      "ok": true
+    },
+    {
+      "detail": "84",
+      "name": "plot_points_grid",
+      "ok": true
+    },
+    {
+      "detail": "6 does not divide 6",
+      "name": "spike_a_divides",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "spike_a_local_max",
+      "ok": true
+    },
+    {
+      "detail": "8 does not divide 8",
+      "name": "spike_b_divides",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "spike_b_local_max",
+      "ok": true
+    },
+    {
+      "detail": "0 Berlekamp vs DDF disagreements",
+      "name": "factor_disagreements_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_3_3_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_3_3_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_3_6_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_3_6_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_3_9_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_3_9_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_3_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_3_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_3_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_3_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_3_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_3_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_3_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_3_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_6_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_6_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_6_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_6_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_6_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_6_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_6_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_9_6_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_5_5_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_5_5_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_5_5_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_5_5_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_5_10_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_5_10_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_5_10_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_5_10_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_7_7_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_7_7_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_7_7_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_7_7_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_7_7_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_7_7_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_25_5_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "insep_27_6_26",
+      "ok": true
+    },
+    {
+      "detail": "0 mismatches",
+      "name": "prime_size_vs_theorem1",
+      "ok": true
+    },
+    {
+      "detail": "0 mismatches",
+      "name": "small_sizes_and_breakdown",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "iota_ne_phi_even",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "remark_domain_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "remark_domain_4",
+      "ok": true
+    },
+    {
+      "detail": "[4, 1, 2, 1]",
+      "name": "n4_orbits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "collapse_3_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "collapse_9_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "collapse_5_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "collapse_7_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "collapse_3_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "collapse_9_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prod_count_2_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prod_count_4_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prod_count_6_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prod_count_3_3",
+      "ok": true
+    },
+    {
+      "detail": "0 Lemma 19 disagreements",
+      "name": "prod_disagreements_zero",
+      "ok": true
+    },
+    {
+      "detail": "0 Lemma 22-23 failures",
+      "name": "alg_failures_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_triples_formula_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_valid_formula_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_nonscalar_direct_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_total_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_triples_formula_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_valid_formula_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_nonscalar_direct_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_total_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_triples_formula_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_valid_formula_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_nonscalar_direct_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_total_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_triples_formula_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_valid_formula_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_nonscalar_direct_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_total_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_excess",
+      "ok": true
+    },
+    {
+      "detail": "(1, 2, 6)",
+      "name": "kms_f7_313",
+      "ok": true
+    },
+    {
+      "detail": "(2, 1, 2)",
+      "name": "kms_f7_331",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_nine_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_nine_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_nine_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kms_nine_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mds_n2_formula_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mds_n2_formula_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mds_witness",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "factor_nmax",
+      "note": "input_param: largest n in the factor check",
+      "raw": "8"
+    },
+    {
+      "key": "kms_p0",
+      "note": "input_param: KMS enumeration prime",
+      "raw": "5"
+    },
+    {
+      "key": "kms_p1",
+      "note": "input_param: KMS enumeration prime",
+      "raw": "7"
+    },
+    {
+      "key": "kms_p2",
+      "note": "input_param: KMS enumeration prime",
+      "raw": "11"
+    },
+    {
+      "key": "kms_p3",
+      "note": "input_param: KMS enumeration prime",
+      "raw": "13"
+    },
+    {
+      "key": "mds_q0",
+      "note": "input_param: binary extension field size",
+      "raw": "4"
+    },
+    {
+      "key": "mds_q1",
+      "note": "input_param: binary extension field size",
+      "raw": "8"
+    },
+    {
+      "key": "n5_qa",
+      "note": "input_param: first n = 5 example field",
+      "raw": "3"
+    },
+    {
+      "key": "n5_qb",
+      "note": "input_param: second n = 5 example field",
+      "raw": "11"
+    },
+    {
+      "key": "plot_n_max",
+      "note": "input_param: largest n in Figure 3",
+      "raw": "12"
+    },
+    {
+      "key": "prime_qmax",
+      "note": "input_param: largest odd q checked",
+      "raw": "49"
+    },
+    {
+      "key": "spike_a_n",
+      "note": "input_param: Section 6.1 spike size",
+      "raw": "6"
+    },
+    {
+      "key": "spike_a_q",
+      "note": "input_param: Section 6.1 spike field",
+      "raw": "7"
+    },
+    {
+      "key": "spike_b_n",
+      "note": "input_param: Section 6.1 spike size",
+      "raw": "8"
+    },
+    {
+      "key": "spike_b_q",
+      "note": "input_param: Section 6.1 spike field",
+      "raw": "3"
+    },
+    {
+      "key": "table_n_max",
+      "note": "input_param: largest n in Table 2",
+      "raw": "10"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "phi_table": "2 & 1 & 4 & 3 & 10 & 7 & 22 & 15 & 46 & 31 & 94 \\\\\n3 & 2 & 4 & 2 & 10 & 6 & 4 & 6 & 34 & 2 & 22 \\\\\n4 & 1 & 16 & 7 & 76 & 31 & 316 & 127 & 1276 & 511 & 5116 \\\\\n5 & 2 & 6 & 10 & 18 & 2 & 42 & 10 & 66 & 26 & 6 \\\\\n7 & 2 & 8 & 14 & 26 & 14 & 74 & 2 & 134 & 62 & 62 \\\\\n9 & 2 & 10 & 2 & 34 & 50 & 10 & 50 & 274 & 2 & 370 \\\\",
+    "phi_table_header": "$q \\backslash n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\\\"
+  },
+  "values": {
+    "alg_failures": {
+      "auxiliary": false,
+      "key": "alg_failures",
+      "note": "Lemma 22-23 failures",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "alg_pairs": {
+      "auxiliary": false,
+      "key": "alg_pairs",
+      "note": "ordered polynomial pairs for Lemmas 22-23",
+      "ratio": null,
+      "raw": "6976",
+      "tex": "6976",
+      "word": "six thousand nine hundred seventy-six"
+    },
+    "binomials": {
+      "auxiliary": false,
+      "key": "binomials",
+      "note": "binomials x^n - theta",
+      "ratio": null,
+      "raw": "944",
+      "tex": "944",
+      "word": "nine hundred forty-four"
+    },
+    "brute_mats": {
+      "auxiliary": false,
+      "key": "brute_mats",
+      "note": "matrices squared",
+      "ratio": null,
+      "raw": "317853",
+      "tex": "317{,}853",
+      "word": "three hundred seventeen thousand eight hundred fifty-three"
+    },
+    "brute_max_size": {
+      "auxiliary": false,
+      "key": "brute_max_size",
+      "note": "largest q^(2n-1) enumerated",
+      "ratio": null,
+      "raw": "78125",
+      "tex": "78{,}125",
+      "word": "seventy-eight thousand one hundred twenty-five"
+    },
+    "brute_pairs": {
+      "auxiliary": false,
+      "key": "brute_pairs",
+      "note": "(q, n) pairs enumerated exhaustively",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "brute_qmax": {
+      "auxiliary": false,
+      "key": "brute_qmax",
+      "note": "largest q enumerated",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "extrap_5_qa": {
+      "auxiliary": false,
+      "key": "extrap_5_qa",
+      "note": "8(qa - 1) + 2",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "extrap_5_qb": {
+      "auxiliary": false,
+      "key": "extrap_5_qb",
+      "note": "8(qb - 1) + 2",
+      "ratio": null,
+      "raw": "82",
+      "tex": "82",
+      "word": "eighty-two"
+    },
+    "factor_disagreements": {
+      "auxiliary": false,
+      "key": "factor_disagreements",
+      "note": "Berlekamp vs DDF disagreements",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "factor_fields": {
+      "auxiliary": false,
+      "key": "factor_fields",
+      "note": "fields in the factor check",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "factor_nmax": {
+      "auxiliary": false,
+      "key": "factor_nmax",
+      "note": "input_param: largest n in the factor check",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "full_mats": {
+      "auxiliary": false,
+      "key": "full_mats",
+      "note": "full matrices",
+      "ratio": null,
+      "raw": "14635",
+      "tex": "14{,}635",
+      "word": "fourteen thousand six hundred thirty-five"
+    },
+    "full_pairs": {
+      "auxiliary": false,
+      "key": "full_pairs",
+      "note": "pairs with full Lemma 20 enumeration",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "insep_triples": {
+      "auxiliary": false,
+      "key": "insep_triples",
+      "note": "odd-q inseparable triples (q, n, theta)",
+      "ratio": null,
+      "raw": "86",
+      "tex": "86",
+      "word": "eighty-six"
+    },
+    "iota_2_2": {
+      "auxiliary": false,
+      "key": "iota_2_2",
+      "note": "iota(2, 2)",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "kms_invol0": {
+      "auxiliary": false,
+      "key": "kms_invol0",
+      "note": "non-scalar involutions at p = 5",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "kms_invol1": {
+      "auxiliary": false,
+      "key": "kms_invol1",
+      "note": "non-scalar involutions at p = 7",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "kms_invol2": {
+      "auxiliary": false,
+      "key": "kms_invol2",
+      "note": "non-scalar involutions at p = 11",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "kms_invol3": {
+      "auxiliary": false,
+      "key": "kms_invol3",
+      "note": "non-scalar involutions at p = 13",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "kms_p0": {
+      "auxiliary": false,
+      "key": "kms_p0",
+      "note": "input_param: KMS enumeration prime",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "kms_p1": {
+      "auxiliary": false,
+      "key": "kms_p1",
+      "note": "input_param: KMS enumeration prime",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "kms_p2": {
+      "auxiliary": false,
+      "key": "kms_p2",
+      "note": "input_param: KMS enumeration prime",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "kms_p3": {
+      "auxiliary": false,
+      "key": "kms_p3",
+      "note": "input_param: KMS enumeration prime",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "kms_triples0": {
+      "auxiliary": false,
+      "key": "kms_triples0",
+      "note": "nonzero triples at p = 5",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "kms_triples1": {
+      "auxiliary": false,
+      "key": "kms_triples1",
+      "note": "nonzero triples at p = 7",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "kms_triples2": {
+      "auxiliary": false,
+      "key": "kms_triples2",
+      "note": "nonzero triples at p = 11",
+      "ratio": null,
+      "raw": "80",
+      "tex": "80",
+      "word": "eighty"
+    },
+    "kms_triples3": {
+      "auxiliary": false,
+      "key": "kms_triples3",
+      "note": "nonzero triples at p = 13",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "mds_n2_count0": {
+      "auxiliary": false,
+      "key": "mds_n2_count0",
+      "note": "2 x 2 MDS Toeplitz involutions over F_4",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "mds_n2_count1": {
+      "auxiliary": false,
+      "key": "mds_n2_count1",
+      "note": "2 x 2 MDS Toeplitz involutions over F_8",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "mds_q0": {
+      "auxiliary": false,
+      "key": "mds_q0",
+      "note": "input_param: binary extension field size",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "mds_q1": {
+      "auxiliary": false,
+      "key": "mds_q1",
+      "note": "input_param: binary extension field size",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "n4_tuple_sum": {
+      "auxiliary": false,
+      "key": "n4_tuple_sum",
+      "note": "sum over a four-tuple",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "n5_qa": {
+      "auxiliary": false,
+      "key": "n5_qa",
+      "note": "input_param: first n = 5 example field",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "n5_qb": {
+      "auxiliary": false,
+      "key": "n5_qb",
+      "note": "input_param: second n = 5 example field",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "odd_tri_involutions": {
+      "auxiliary": false,
+      "key": "odd_tri_involutions",
+      "note": "non-scalar triangular involutions, odd q",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "phi_2_2": {
+      "auxiliary": false,
+      "key": "phi_2_2",
+      "note": "phi(2, 2)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "phi_2_3": {
+      "auxiliary": false,
+      "key": "phi_2_3",
+      "note": "phi(2, 3)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "phi_4_2": {
+      "auxiliary": false,
+      "key": "phi_4_2",
+      "note": "phi(4, 2)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "phi_4_3": {
+      "auxiliary": false,
+      "key": "phi_4_3",
+      "note": "phi(4, 3)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "phi_5_qa": {
+      "auxiliary": false,
+      "key": "phi_5_qa",
+      "note": "phi(5, qa)",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "phi_5_qb": {
+      "auxiliary": false,
+      "key": "phi_5_qb",
+      "note": "phi(5, qb)",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "plot_brute_points": {
+      "auxiliary": false,
+      "key": "plot_brute_points",
+      "note": "plotted values also enumerated",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "plot_formula_points": {
+      "auxiliary": true,
+      "key": "plot_formula_points",
+      "note": "odd-q plotted values vs Cors 11-14, Thms 8-10",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "plot_n_max": {
+      "auxiliary": false,
+      "key": "plot_n_max",
+      "note": "input_param: largest n in Figure 3",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "plot_phi_2_1": {
+      "auxiliary": true,
+      "key": "plot_phi_2_1",
+      "note": "phi(1, 2), Figure 3",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "plot_phi_2_10": {
+      "auxiliary": true,
+      "key": "plot_phi_2_10",
+      "note": "phi(10, 2), Figure 3",
+      "ratio": null,
+      "raw": "94",
+      "tex": "94",
+      "word": "ninety-four"
+    },
+    "plot_phi_2_11": {
+      "auxiliary": true,
+      "key": "plot_phi_2_11",
+      "note": "phi(11, 2), Figure 3",
+      "ratio": null,
+      "raw": "63",
+      "tex": "63",
+      "word": "sixty-three"
+    },
+    "plot_phi_2_12": {
+      "auxiliary": true,
+      "key": "plot_phi_2_12",
+      "note": "phi(12, 2), Figure 3",
+      "ratio": null,
+      "raw": "190",
+      "tex": "190",
+      "word": "one hundred ninety"
+    },
+    "plot_phi_2_2": {
+      "auxiliary": true,
+      "key": "plot_phi_2_2",
+      "note": "phi(2, 2), Figure 3",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "plot_phi_2_3": {
+      "auxiliary": true,
+      "key": "plot_phi_2_3",
+      "note": "phi(3, 2), Figure 3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "plot_phi_2_4": {
+      "auxiliary": true,
+      "key": "plot_phi_2_4",
+      "note": "phi(4, 2), Figure 3",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "plot_phi_2_5": {
+      "auxiliary": true,
+      "key": "plot_phi_2_5",
+      "note": "phi(5, 2), Figure 3",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "plot_phi_2_6": {
+      "auxiliary": true,
+      "key": "plot_phi_2_6",
+      "note": "phi(6, 2), Figure 3",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "plot_phi_2_7": {
+      "auxiliary": true,
+      "key": "plot_phi_2_7",
+      "note": "phi(7, 2), Figure 3",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "plot_phi_2_8": {
+      "auxiliary": true,
+      "key": "plot_phi_2_8",
+      "note": "phi(8, 2), Figure 3",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "plot_phi_2_9": {
+      "auxiliary": true,
+      "key": "plot_phi_2_9",
+      "note": "phi(9, 2), Figure 3",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "plot_phi_3_1": {
+      "auxiliary": true,
+      "key": "plot_phi_3_1",
+      "note": "phi(1, 3), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_phi_3_10": {
+      "auxiliary": true,
+      "key": "plot_phi_3_10",
+      "note": "phi(10, 3), Figure 3",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "plot_phi_3_11": {
+      "auxiliary": true,
+      "key": "plot_phi_3_11",
+      "note": "phi(11, 3), Figure 3",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "plot_phi_3_12": {
+      "auxiliary": true,
+      "key": "plot_phi_3_12",
+      "note": "phi(12, 3), Figure 3",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "plot_phi_3_2": {
+      "auxiliary": true,
+      "key": "plot_phi_3_2",
+      "note": "phi(2, 3), Figure 3",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "plot_phi_3_3": {
+      "auxiliary": true,
+      "key": "plot_phi_3_3",
+      "note": "phi(3, 3), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_phi_3_4": {
+      "auxiliary": true,
+      "key": "plot_phi_3_4",
+      "note": "phi(4, 3), Figure 3",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "plot_phi_3_5": {
+      "auxiliary": true,
+      "key": "plot_phi_3_5",
+      "note": "phi(5, 3), Figure 3",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "plot_phi_3_6": {
+      "auxiliary": true,
+      "key": "plot_phi_3_6",
+      "note": "phi(6, 3), Figure 3",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "plot_phi_3_7": {
+      "auxiliary": true,
+      "key": "plot_phi_3_7",
+      "note": "phi(7, 3), Figure 3",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "plot_phi_3_8": {
+      "auxiliary": true,
+      "key": "plot_phi_3_8",
+      "note": "phi(8, 3), Figure 3",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "plot_phi_3_9": {
+      "auxiliary": true,
+      "key": "plot_phi_3_9",
+      "note": "phi(9, 3), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_phi_4_1": {
+      "auxiliary": true,
+      "key": "plot_phi_4_1",
+      "note": "phi(1, 4), Figure 3",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "plot_phi_4_10": {
+      "auxiliary": true,
+      "key": "plot_phi_4_10",
+      "note": "phi(10, 4), Figure 3",
+      "ratio": null,
+      "raw": "5116",
+      "tex": "5116",
+      "word": "five thousand one hundred sixteen"
+    },
+    "plot_phi_4_11": {
+      "auxiliary": true,
+      "key": "plot_phi_4_11",
+      "note": "phi(11, 4), Figure 3",
+      "ratio": null,
+      "raw": "2047",
+      "tex": "2047",
+      "word": "two thousand forty-seven"
+    },
+    "plot_phi_4_12": {
+      "auxiliary": true,
+      "key": "plot_phi_4_12",
+      "note": "phi(12, 4), Figure 3",
+      "ratio": null,
+      "raw": "20476",
+      "tex": "20{,}476",
+      "word": "twenty thousand four hundred seventy-six"
+    },
+    "plot_phi_4_2": {
+      "auxiliary": true,
+      "key": "plot_phi_4_2",
+      "note": "phi(2, 4), Figure 3",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "plot_phi_4_3": {
+      "auxiliary": true,
+      "key": "plot_phi_4_3",
+      "note": "phi(3, 4), Figure 3",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "plot_phi_4_4": {
+      "auxiliary": true,
+      "key": "plot_phi_4_4",
+      "note": "phi(4, 4), Figure 3",
+      "ratio": null,
+      "raw": "76",
+      "tex": "76",
+      "word": "seventy-six"
+    },
+    "plot_phi_4_5": {
+      "auxiliary": true,
+      "key": "plot_phi_4_5",
+      "note": "phi(5, 4), Figure 3",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "plot_phi_4_6": {
+      "auxiliary": true,
+      "key": "plot_phi_4_6",
+      "note": "phi(6, 4), Figure 3",
+      "ratio": null,
+      "raw": "316",
+      "tex": "316",
+      "word": "three hundred sixteen"
+    },
+    "plot_phi_4_7": {
+      "auxiliary": true,
+      "key": "plot_phi_4_7",
+      "note": "phi(7, 4), Figure 3",
+      "ratio": null,
+      "raw": "127",
+      "tex": "127",
+      "word": "one hundred twenty-seven"
+    },
+    "plot_phi_4_8": {
+      "auxiliary": true,
+      "key": "plot_phi_4_8",
+      "note": "phi(8, 4), Figure 3",
+      "ratio": null,
+      "raw": "1276",
+      "tex": "1276",
+      "word": "one thousand two hundred seventy-six"
+    },
+    "plot_phi_4_9": {
+      "auxiliary": true,
+      "key": "plot_phi_4_9",
+      "note": "phi(9, 4), Figure 3",
+      "ratio": null,
+      "raw": "511",
+      "tex": "511",
+      "word": "five hundred eleven"
+    },
+    "plot_phi_5_1": {
+      "auxiliary": true,
+      "key": "plot_phi_5_1",
+      "note": "phi(1, 5), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_phi_5_10": {
+      "auxiliary": true,
+      "key": "plot_phi_5_10",
+      "note": "phi(10, 5), Figure 3",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "plot_phi_5_11": {
+      "auxiliary": true,
+      "key": "plot_phi_5_11",
+      "note": "phi(11, 5), Figure 3",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "plot_phi_5_12": {
+      "auxiliary": true,
+      "key": "plot_phi_5_12",
+      "note": "phi(12, 5), Figure 3",
+      "ratio": null,
+      "raw": "330",
+      "tex": "330",
+      "word": "three hundred thirty"
+    },
+    "plot_phi_5_2": {
+      "auxiliary": true,
+      "key": "plot_phi_5_2",
+      "note": "phi(2, 5), Figure 3",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "plot_phi_5_3": {
+      "auxiliary": true,
+      "key": "plot_phi_5_3",
+      "note": "phi(3, 5), Figure 3",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "plot_phi_5_4": {
+      "auxiliary": true,
+      "key": "plot_phi_5_4",
+      "note": "phi(4, 5), Figure 3",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "plot_phi_5_5": {
+      "auxiliary": true,
+      "key": "plot_phi_5_5",
+      "note": "phi(5, 5), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_phi_5_6": {
+      "auxiliary": true,
+      "key": "plot_phi_5_6",
+      "note": "phi(6, 5), Figure 3",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "plot_phi_5_7": {
+      "auxiliary": true,
+      "key": "plot_phi_5_7",
+      "note": "phi(7, 5), Figure 3",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "plot_phi_5_8": {
+      "auxiliary": true,
+      "key": "plot_phi_5_8",
+      "note": "phi(8, 5), Figure 3",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "plot_phi_5_9": {
+      "auxiliary": true,
+      "key": "plot_phi_5_9",
+      "note": "phi(9, 5), Figure 3",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "plot_phi_7_1": {
+      "auxiliary": true,
+      "key": "plot_phi_7_1",
+      "note": "phi(1, 7), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_phi_7_10": {
+      "auxiliary": true,
+      "key": "plot_phi_7_10",
+      "note": "phi(10, 7), Figure 3",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "plot_phi_7_11": {
+      "auxiliary": true,
+      "key": "plot_phi_7_11",
+      "note": "phi(11, 7), Figure 3",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "plot_phi_7_12": {
+      "auxiliary": true,
+      "key": "plot_phi_7_12",
+      "note": "phi(12, 7), Figure 3",
+      "ratio": null,
+      "raw": "590",
+      "tex": "590",
+      "word": "five hundred ninety"
+    },
+    "plot_phi_7_2": {
+      "auxiliary": true,
+      "key": "plot_phi_7_2",
+      "note": "phi(2, 7), Figure 3",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "plot_phi_7_3": {
+      "auxiliary": true,
+      "key": "plot_phi_7_3",
+      "note": "phi(3, 7), Figure 3",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "plot_phi_7_4": {
+      "auxiliary": true,
+      "key": "plot_phi_7_4",
+      "note": "phi(4, 7), Figure 3",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "plot_phi_7_5": {
+      "auxiliary": true,
+      "key": "plot_phi_7_5",
+      "note": "phi(5, 7), Figure 3",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "plot_phi_7_6": {
+      "auxiliary": true,
+      "key": "plot_phi_7_6",
+      "note": "phi(6, 7), Figure 3",
+      "ratio": null,
+      "raw": "74",
+      "tex": "74",
+      "word": "seventy-four"
+    },
+    "plot_phi_7_7": {
+      "auxiliary": true,
+      "key": "plot_phi_7_7",
+      "note": "phi(7, 7), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_phi_7_8": {
+      "auxiliary": true,
+      "key": "plot_phi_7_8",
+      "note": "phi(8, 7), Figure 3",
+      "ratio": null,
+      "raw": "134",
+      "tex": "134",
+      "word": "one hundred thirty-four"
+    },
+    "plot_phi_7_9": {
+      "auxiliary": true,
+      "key": "plot_phi_7_9",
+      "note": "phi(9, 7), Figure 3",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "plot_phi_8_1": {
+      "auxiliary": true,
+      "key": "plot_phi_8_1",
+      "note": "phi(1, 8), Figure 3",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "plot_phi_8_10": {
+      "auxiliary": true,
+      "key": "plot_phi_8_10",
+      "note": "phi(10, 8), Figure 3",
+      "ratio": null,
+      "raw": "294904",
+      "tex": "294{,}904",
+      "word": "two hundred ninety-four thousand nine hundred four"
+    },
+    "plot_phi_8_11": {
+      "auxiliary": true,
+      "key": "plot_phi_8_11",
+      "note": "phi(11, 8), Figure 3",
+      "ratio": null,
+      "raw": "65535",
+      "tex": "65{,}535",
+      "word": "sixty-five thousand five hundred thirty-five"
+    },
+    "plot_phi_8_12": {
+      "auxiliary": true,
+      "key": "plot_phi_8_12",
+      "note": "phi(12, 8), Figure 3",
+      "ratio": null,
+      "raw": "2359288",
+      "tex": "2{,}359{,}288",
+      "word": null
+    },
+    "plot_phi_8_2": {
+      "auxiliary": true,
+      "key": "plot_phi_8_2",
+      "note": "phi(2, 8), Figure 3",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "plot_phi_8_3": {
+      "auxiliary": true,
+      "key": "plot_phi_8_3",
+      "note": "phi(3, 8), Figure 3",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "plot_phi_8_4": {
+      "auxiliary": true,
+      "key": "plot_phi_8_4",
+      "note": "phi(4, 8), Figure 3",
+      "ratio": null,
+      "raw": "568",
+      "tex": "568",
+      "word": "five hundred sixty-eight"
+    },
+    "plot_phi_8_5": {
+      "auxiliary": true,
+      "key": "plot_phi_8_5",
+      "note": "phi(5, 8), Figure 3",
+      "ratio": null,
+      "raw": "127",
+      "tex": "127",
+      "word": "one hundred twenty-seven"
+    },
+    "plot_phi_8_6": {
+      "auxiliary": true,
+      "key": "plot_phi_8_6",
+      "note": "phi(6, 8), Figure 3",
+      "ratio": null,
+      "raw": "4600",
+      "tex": "4600",
+      "word": "four thousand six hundred"
+    },
+    "plot_phi_8_7": {
+      "auxiliary": true,
+      "key": "plot_phi_8_7",
+      "note": "phi(7, 8), Figure 3",
+      "ratio": null,
+      "raw": "1023",
+      "tex": "1023",
+      "word": "one thousand twenty-three"
+    },
+    "plot_phi_8_8": {
+      "auxiliary": true,
+      "key": "plot_phi_8_8",
+      "note": "phi(8, 8), Figure 3",
+      "ratio": null,
+      "raw": "36856",
+      "tex": "36{,}856",
+      "word": "thirty-six thousand eight hundred fifty-six"
+    },
+    "plot_phi_8_9": {
+      "auxiliary": true,
+      "key": "plot_phi_8_9",
+      "note": "phi(9, 8), Figure 3",
+      "ratio": null,
+      "raw": "8191",
+      "tex": "8191",
+      "word": "eight thousand one hundred ninety-one"
+    },
+    "plot_phi_9_1": {
+      "auxiliary": true,
+      "key": "plot_phi_9_1",
+      "note": "phi(1, 9), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_phi_9_10": {
+      "auxiliary": true,
+      "key": "plot_phi_9_10",
+      "note": "phi(10, 9), Figure 3",
+      "ratio": null,
+      "raw": "370",
+      "tex": "370",
+      "word": "three hundred seventy"
+    },
+    "plot_phi_9_11": {
+      "auxiliary": true,
+      "key": "plot_phi_9_11",
+      "note": "phi(11, 9), Figure 3",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "plot_phi_9_12": {
+      "auxiliary": true,
+      "key": "plot_phi_9_12",
+      "note": "phi(12, 9), Figure 3",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "plot_phi_9_2": {
+      "auxiliary": true,
+      "key": "plot_phi_9_2",
+      "note": "phi(2, 9), Figure 3",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "plot_phi_9_3": {
+      "auxiliary": true,
+      "key": "plot_phi_9_3",
+      "note": "phi(3, 9), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_phi_9_4": {
+      "auxiliary": true,
+      "key": "plot_phi_9_4",
+      "note": "phi(4, 9), Figure 3",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "plot_phi_9_5": {
+      "auxiliary": true,
+      "key": "plot_phi_9_5",
+      "note": "phi(5, 9), Figure 3",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "plot_phi_9_6": {
+      "auxiliary": true,
+      "key": "plot_phi_9_6",
+      "note": "phi(6, 9), Figure 3",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "plot_phi_9_7": {
+      "auxiliary": true,
+      "key": "plot_phi_9_7",
+      "note": "phi(7, 9), Figure 3",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "plot_phi_9_8": {
+      "auxiliary": true,
+      "key": "plot_phi_9_8",
+      "note": "phi(8, 9), Figure 3",
+      "ratio": null,
+      "raw": "274",
+      "tex": "274",
+      "word": "two hundred seventy-four"
+    },
+    "plot_phi_9_9": {
+      "auxiliary": true,
+      "key": "plot_phi_9_9",
+      "note": "phi(9, 9), Figure 3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "plot_points": {
+      "auxiliary": false,
+      "key": "plot_points",
+      "note": "plotted values in Figure 3",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "prime_pairs": {
+      "auxiliary": false,
+      "key": "prime_pairs",
+      "note": "(ell, q) pairs checked",
+      "ratio": null,
+      "raw": "98",
+      "tex": "98",
+      "word": "ninety-eight"
+    },
+    "prime_qmax": {
+      "auxiliary": false,
+      "key": "prime_qmax",
+      "note": "input_param: largest odd q checked",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "prod_disagreements": {
+      "auxiliary": false,
+      "key": "prod_disagreements",
+      "note": "Lemma 19 disagreements",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "prod_pairs": {
+      "auxiliary": false,
+      "key": "prod_pairs",
+      "note": "ordered Toeplitz pairs for Lemma 19",
+      "ratio": null,
+      "raw": "22859",
+      "tex": "22{,}859",
+      "word": "twenty-two thousand eight hundred fifty-nine"
+    },
+    "small_qs": {
+      "auxiliary": false,
+      "key": "small_qs",
+      "note": "odd prime powers q <= prime_qmax",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "spike_a_n": {
+      "auxiliary": false,
+      "key": "spike_a_n",
+      "note": "input_param: Section 6.1 spike size",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "spike_a_phi": {
+      "auxiliary": false,
+      "key": "spike_a_phi",
+      "note": "phi(6, 7)",
+      "ratio": null,
+      "raw": "74",
+      "tex": "74",
+      "word": "seventy-four"
+    },
+    "spike_a_q": {
+      "auxiliary": false,
+      "key": "spike_a_q",
+      "note": "input_param: Section 6.1 spike field",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "spike_b_n": {
+      "auxiliary": false,
+      "key": "spike_b_n",
+      "note": "input_param: Section 6.1 spike size",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "spike_b_phi": {
+      "auxiliary": false,
+      "key": "spike_b_phi",
+      "note": "phi(8, 3)",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "spike_b_q": {
+      "auxiliary": false,
+      "key": "spike_b_q",
+      "note": "input_param: Section 6.1 spike field",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "table_n_max": {
+      "auxiliary": false,
+      "key": "table_n_max",
+      "note": "input_param: largest n in Table 2",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    }
+  }
+}
