@@ -76,6 +76,142 @@ sources:
     location: "https://oeis.org/A000225"
     relationship: background
     note: "Mersenne numbers 2^(t+1) - 1 matching phi(2t+1, 2); inspected in full, no Toeplitz involution attribution."
+  - title: "Rank statistics for a family of elliptic curves over a function field"
+    authors:
+      - "C. Pomerance"
+      - "I. E. Shparlinski"
+    id: "arXiv:0903.2866"
+    type: paper
+    location: "https://arxiv.org/abs/0903.2866"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Pure Appl. Math. Q. 6(1) (2010), 21-40. Read in full as arXiv v1. The proofs of Theorems 1 and 2 bound the number of irreducible factors of x^n - 1 over F_q from below, on average and for almost all n. Background to an open question of the companion preprint; it treats no Toeplitz matrices."
+  - title: "On the construction of near-MDS matrices"
+    authors:
+      - "K. C. Gupta"
+      - "S. K. Pandey"
+      - "S. Samanta"
+    id: "arXiv:2306.12791"
+    type: paper
+    location: "https://arxiv.org/abs/2306.12791"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Cryptogr. Commun. 16(2) (2024), 249-283. Read in full as arXiv v2, whose numbering is cited. Theorem 9 (p. 28) shows that Toeplitz involutory matrices of order n > 4 over F_{2^r} are not near-MDS. It gives no counts."
+  - title: "On powers and roots of triangular Toeplitz matrices"
+    authors:
+      - "I. Krim"
+      - "M. T. Mezeddek"
+      - "A. Smail"
+    id: "https://www.math.nthu.edu.tw/~amen/2022/AMEN-210120.pdf"
+    type: paper
+    location: "https://www.math.nthu.edu.tw/~amen/2022/AMEN-210120.pdf"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Appl. Math. E-Notes 22 (2022), 322-330. Read in full. Treats powers and real roots of triangular Toeplitz matrices, without involutions."
+  - title: "Noncirculant Toeplitz matrices all of whose powers are Toeplitz"
+    authors:
+      - "K. Griffin"
+      - "J. L. Stuart"
+      - "M. J. Tsatsomeros"
+    id: "doi:10.1007/s10587-008-0078-8"
+    type: paper
+    location: "https://doi.org/10.1007/s10587-008-0078-8"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Czechoslovak Math. J. 58(4) (2008), 1185-1193. Read in full. Theorem 13 (p. 1192) proves that every complex polynomial in the matrix M_n(a, b, c) is Toeplitz. It gives no classification of Toeplitz matrices with Toeplitz powers and no count over a finite field."
+  - title: "Block Toeplitz products of block Toeplitz matrices"
+    authors:
+      - "D. L. Zimmerman"
+    id: "doi:10.1080/03081088908817940"
+    type: paper
+    location: "https://doi.org/10.1080/03081088908817940"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Linear and Multilinear Algebra 25(3) (1989), 185-190. Background on products of block Toeplitz matrices, credited through Khan and Timotin (arXiv:1811.04252). The article itself is unread."
+  - title: "Correction"
+    authors:
+      - "Author(s) cited in companion paper"
+    id: "doi:10.1080/25742558.2018.1520444"
+    type: paper
+    location: "https://doi.org/10.1080/25742558.2018.1520444"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Cogent Mathematics & Statistics 5 (2018), 1520444. Publisher's correction notice for the 2016 article above, cited by title because its metadata name no author. It could not be reached and is unread."
+  - title: "On rank properties of Toeplitz matrices over finite fields"
+    authors:
+      - "E. Kaltofen"
+      - "A. Lobo"
+    id: "doi:10.1145/236869.237081"
+    type: paper
+    location: "https://doi.org/10.1145/236869.237081"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Proc. ISSAC 1996, ACM, 241-249. Read in full. Theorem 4 (p. 246) counts the nonsingular n x n Toeplitz matrices over F_q as (q - 1)q^{2n-2}, a fact the authors credit to Daykin (1960). It treats no involutions or idempotents."
+  - title: "Lightweight diffusion layer: importance of Toeplitz matrices"
+    authors:
+      - "S. Sarkar"
+      - "H. Syed"
+    id: "doi:10.13154/tosc.v2016.i1.95-113"
+    type: paper
+    location: "https://doi.org/10.13154/tosc.v2016.i1.95-113"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "IACR Trans. Symmetric Cryptol. 2016(1), 95-113. Read in full. Theorem 1 (p. 99) states that no n x n Toeplitz matrix over F_{2^m} is both MDS and involutory; its proof uses an entry that is off-diagonal only for n >= 3. Companion Proposition 26 (MdsTwo.lean) counts the size-2 exceptions."
+  - title: "The matrix equation X^2 - I = 0 over a finite field"
+    authors:
+      - "J. H. Hodges"
+    id: "doi:10.2307/2308579"
+    type: paper
+    location: "https://doi.org/10.2307/2308579"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Amer. Math. Monthly 65(7) (1958), 518-520. Background on general involutory matrices over finite fields. The article is unread."
+  - title: "Cryptographically significant MDS matrices over finite fields: a brief survey and some generalized results"
+    authors:
+      - "K. C. Gupta"
+      - "S. K. Pandey"
+      - "I. G. Ray"
+      - "S. Samanta"
+    id: "doi:10.3934/amc.2019045"
+    type: paper
+    location: "https://doi.org/10.3934/amc.2019045"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Adv. Math. Commun. 13(4) (2019), 779-843. Only the landing page was read; the full text is behind a login. Background on Toeplitz MDS matrices."
+  - title: "Primitive idempotents and constacyclic codes over finite chain rings"
+    authors:
+      - "Mohammed Elhassani Charkani"
+      - "Joël Kabore"
+    id: "doi:10.56947/gjom.v8i2.434"
+    type: paper
+    location: "https://doi.org/10.56947/gjom.v8i2.434"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Read in full (published version, Section 3, Proposition 3.1 and Theorem 3.2). Proposition 3.1 and Theorem 3.2 imply the finite-field count of idempotents via subset sums of primitive orthogonal idempotents. In IdempotentPoly.lean, this package independently proves the same count by a CRT bijection with subsets of primary factors. The sum across Toeplitz algebras in Proposition 16 is proved in the companion preprint."
+  - title: "On Some Algebraic Properties of Block Toeplitz Matrices with Commuting Entries"
+    authors:
+      - "Muhammad Ahsan Khan"
+      - "Ameur Yagoub"
+    id: "doi:10.7153/oam-2022-16-61"
+    type: paper
+    location: "https://doi.org/10.7153/oam-2022-16-61"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "2022. Found in a logged search and not cited in the companion preprint. Only the abstract was read. It treats block Toeplitz matrices with entries in a commutative algebra and mentions no count over a finite field."
+  - title: "A new hybrid method combining search and direct based construction ideas to generate all 4 x 4 involutory maximum distance separable (MDS) matrices over binary field extensions"
+    authors:
+      - "G. Tuncay"
+      - "F. Büyüksaraçoğlu Sakallı"
+      - "M. Kurt Pehlivanoğlu"
+      - "G. G. Yılmazgüç"
+      - "S. Akleylek"
+      - "M. T. Sakallı"
+    id: "doi:10.7717/peerj-cs.1577"
+    type: paper
+    location: "https://doi.org/10.7717/peerj-cs.1577"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "PeerJ Comput. Sci. 9 (2023), e1577. Read in full. Remark 2 and Lemma 3 give the form of every 2 x 2 involutory MDS matrix over F_{2^m}. Companion Proposition 26 proves in Lean that the Toeplitz case has exactly this form and counts it."
 
 related_formalizations: []
 
